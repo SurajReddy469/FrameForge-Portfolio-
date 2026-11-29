@@ -9,13 +9,8 @@ export default function Footer() {
             <h3 className="text-xl font-normal font-gallery uppercase tracking-[0.12em] mb-4 text-[#111111]">
               CANVAS & CURATOR
             </h3>
-            <p className="text-xs text-[#666666] font-light leading-relaxed mb-4">
-              Curating limited edition museum-grade fine art editions and rare original works. Operating between Mayfair, London and SoHo, New York.
-            </p>
-            <div className="text-[11px] text-[#888888] space-y-1">
-              <p>Mayfair: 14 Cork Street, London W1S 3NS</p>
-              <p>SoHo: 420 West Broadway, New York, NY 10012</p>
-            </div>
+            <p className="text-xs text-[#666666] font-light leading-relaxed mb-4">A fictional fine-art storefront concept built by FStack to demonstrate artwork discovery, framing selection, and wall-scale visualization.</p>
+            <p className="text-[11px] text-[#888888]">Portfolio demo. No real editions are sold.</p>
           </div>
 
           <div>
@@ -44,31 +39,18 @@ export default function Footer() {
 
           <div>
             <h4 className="text-xs uppercase tracking-[0.2em] font-medium text-[#111111] mb-4">
-              Curator's Dispatch
+              Demo information
             </h4>
             <p className="text-xs text-[#666666] font-light leading-relaxed mb-4">
-              Receive private invitations to collector preview salons 48 hours before public edition launches.
+              This portfolio sample uses fictional artwork and simulated checkout activity.
             </p>
-            <form onSubmit={(e) => { e.preventDefault(); alert("Enrolled in Curator's Dispatch."); }} className="flex flex-col gap-2">
-              <input
-                type="email"
-                placeholder="collector@residence.com"
-                required
-                className="bg-[#fafafa] border border-[#e5e5e5] px-3.5 py-2.5 text-xs text-[#111111] placeholder-[#999999] focus:outline-none focus:border-[#111111]"
-              />
-              <button
-                type="submit"
-                className="bg-[#111111] text-white py-2.5 text-xs uppercase tracking-widest font-medium hover:bg-[#333333] transition-colors"
-              >
-                Join Private Roster
-              </button>
-            </form>
+            <p className="text-xs text-[#666666] font-light leading-relaxed">Newsletter signup is not connected. No email addresses are collected.</p>
           </div>
         </div>
 
         <div className="border-t border-[#e5e5e5] pt-8 flex flex-col sm:flex-row justify-between items-center text-[10px] text-[#888888] uppercase tracking-widest gap-4">
           <div>
-            &copy; {new Date().getFullYear()} CANVAS & CURATOR FINE ART LTD. ALL RIGHTS RESERVED.
+            &copy; {new Date().getFullYear()} CANVAS & CURATOR — FICTIONAL PORTFOLIO CONCEPT BY FSTACK.
           </div>
           <div className="flex gap-6">
             <a href="#" className="hover:text-[#111111]">Provenance Policy</a>

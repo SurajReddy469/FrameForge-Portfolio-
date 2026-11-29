@@ -1,4 +1,4 @@
-require('dotenv').config();
+﻿require('dotenv').config();
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const MenuItem = require('../models/MenuItem');
@@ -9,7 +9,7 @@ const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/20
 
 const sampleUsers = [
   {
-    name: 'FrameForge Admin',
+    name: 'FStack Admin',
     email: 'admin@gourmethaven.com',
     password: process.env.ADMIN_SEED_PASSWORD || 'admin123',
     role: 'admin',

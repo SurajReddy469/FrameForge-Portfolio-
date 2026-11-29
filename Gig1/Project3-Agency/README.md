@@ -1,6 +1,6 @@
-# ApexMedia — Digital Product Studio & Enterprise Client Portal
+﻿# ApexMedia — Digital Product Studio & Enterprise Client Portal
 > **Portfolio 1 • Gig 1: Custom Web Application Development • Project 3 of 5**  
-> **Brand & Engineering Lead:** FrameForge (Full-Stack MERN Specialist, India)  
+> **Brand & Engineering Lead:** FStack (Full-Stack MERN Specialist, India)  
 > **Architecture Highlights:** Security hardening, in-memory resilience, algorithmic scope calculation, and automated verification suites.
 
 ---
@@ -11,7 +11,7 @@
 ---
 
 ## 🚀 Live Services & Architecture Ports
-- **Live Vercel Production:** 🔗 [frameforge-apexmedia.vercel.app](https://frameforge-apexmedia.vercel.app/)
+- **Live Vercel Production:** 🔗 [FStack-apexmedia.vercel.app](https://FStack-apexmedia.vercel.app/)
 - **Backend API:** `http://localhost:5002` (Health: `http://localhost:5002/api/health`)
 - **Frontend Client:** `http://localhost:5175` (Vite + React 19 + Tailwind CSS)
 - **Concurrent Portfolio Ports:**

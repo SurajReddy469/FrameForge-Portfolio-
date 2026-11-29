@@ -1,0 +1,8 @@
+{
+  "intervalSec": 15,
+  "latencyThresholdMs": 2500,
+  "deepAssets": true,
+  "paused": false,
+  "webhookUrl": "",
+  "customTargets": []
+}

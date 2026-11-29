@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { HeartPulse, PhoneCall, Clock, MapPin, ShieldCheck, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -120,7 +120,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-slate-800/80 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
-          <p>© {new Date().getFullYear()} MediCare Plus CarePoint Clinic. Fictional medical center concept created for FrameForge technical portfolio.</p>
+          <p>© {new Date().getFullYear()} MediCare Plus CarePoint Clinic. Fictional medical center concept created for FStack technical portfolio.</p>
           <div className="flex items-center gap-4 text-slate-400">
             <span>Demo Patient Intake Portal</span>
             <span className="w-1.5 h-1.5 rounded-full bg-teal-500"></span>

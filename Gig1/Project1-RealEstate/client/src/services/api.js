@@ -1,4 +1,4 @@
-import axios from 'axios';
+﻿import axios from 'axios';
 import { initialMockProperties, initialMockInquiries } from '../data/mockProperties';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
@@ -263,7 +263,7 @@ export const authService = {
           success: true,
           data: {
             _id: 'admin-1',
-            name: 'FrameForge Admin',
+            name: 'FStack Admin',
             email: 'admin@urbannest.com',
             role: 'admin',
             avatar: DEFAULT_AVATAR,

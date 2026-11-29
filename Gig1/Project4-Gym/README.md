@@ -1,6 +1,6 @@
-# FitPulse — Elite Fitness Club Management & Interactive Class Booking Platform
+﻿# FitPulse — Elite Fitness Club Management & Interactive Class Booking Platform
 > **Portfolio 1 • Gig 1: Custom Web Application Development • Project 4 of 5**  
-> **Brand & Engineering Lead:** FrameForge (Full-Stack MERN Specialist, India)  
+> **Brand & Engineering Lead:** FStack (Full-Stack MERN Specialist, India)  
 > **Architecture Highlights:** Atomic capacity safety, role hardening, digital QR pass issuance, and automated integration testing.
 
 ---
@@ -11,7 +11,7 @@
 ---
 
 ## 🚀 Live Services & Architecture Ports
-- **Live Vercel Production:** 🔗 [frameforge-fitpulse.vercel.app](https://frameforge-fitpulse.vercel.app/)
+- **Live Vercel Production:** 🔗 [FStack-fitpulse.vercel.app](https://FStack-fitpulse.vercel.app/)
 - **Backend API:** `http://localhost:5003` (Health: `http://localhost:5003/api/health`)
 - **Frontend Client:** `http://localhost:5176` (Vite + React 19 + Tailwind CSS)
 - **Concurrent Portfolio Ports:**

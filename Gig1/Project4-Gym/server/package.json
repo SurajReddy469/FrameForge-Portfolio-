@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "fitpulse-server",
   "version": "1.0.0",
-  "description": "FitPulse Gym Management & Class Booking Platform API - FrameForge Portfolio",
+  "description": "FitPulse Gym Management & Class Booking Platform API - FStack Portfolio",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

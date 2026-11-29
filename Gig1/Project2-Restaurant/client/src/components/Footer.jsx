@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { UtensilsCrossed, Clock, MapPin, Phone, Mail, Award, Heart } from 'lucide-react';
 
@@ -104,7 +104,7 @@ const Footer = () => {
 
         {/* Bottom Credits */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-4">
-          <p>© {new Date().getFullYear()} GourmetHaven Fine Dining. Crafted with precision for FrameForge Portfolio.</p>
+          <p>© {new Date().getFullYear()} GourmetHaven Fine Dining. Crafted with precision for FStack Portfolio.</p>
           <div className="flex items-center gap-4 text-stone-400">
             <span>Demo Data • Illustrative Project</span>
             <span>•</span>

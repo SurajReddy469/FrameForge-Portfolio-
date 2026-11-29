@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "medicare-plus-server",
   "version": "1.0.0",
   "description": "MediCare Plus Medical Clinic & Appointment Booking Platform Backend API",
@@ -9,7 +9,7 @@
     "test": "node --test tests/*.test.js"
   },
   "keywords": ["mern", "healthcare", "appointment-booking", "clinic", "express", "mongodb"],
-  "author": "FrameForge",
+  "author": "FStack",
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",

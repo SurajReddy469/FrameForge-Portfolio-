@@ -44,7 +44,7 @@ export default function CheckoutModal({ isOpen, onClose, cart = [], totalAmount 
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'roastery@oslo-coffee.no',
+      email: 'demo@example.invalid',
       firstName: 'Astrid',
       lastName: 'Lind',
       address: 'Grünerløkka 22',

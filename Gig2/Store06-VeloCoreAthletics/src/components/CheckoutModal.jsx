@@ -44,7 +44,7 @@ export default function CheckoutModal({ isOpen, onClose, cart = [], totalAmount 
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'racer@veloracing.com',
+      email: 'demo@example.invalid',
       firstName: 'Julian',
       lastName: 'Alaphilippe',
       address: '1440 Pine Street',

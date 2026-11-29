@@ -44,7 +44,7 @@ export default function CheckoutModal({ isOpen, onClose, cart = [], totalAmount 
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'client@kyoto-botanica.jp',
+      email: 'demo@example.invalid',
       firstName: 'Mei',
       lastName: 'Takahashi',
       address: '14 Gion-machi Minamigawa',

@@ -1,4 +1,4 @@
-require('dotenv').config();
+﻿require('dotenv').config();
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const Project = require('../models/Project');
@@ -9,7 +9,7 @@ const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/20
 
 const sampleUsers = [
   {
-    name: 'FrameForge Principal',
+    name: 'FStack Principal',
     email: 'admin@apexmedia.com',
     password: 'admin123',
     role: 'admin',

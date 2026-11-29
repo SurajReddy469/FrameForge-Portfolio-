@@ -1,10 +1,10 @@
-# UrbanNest – Full-Stack MERN Real Estate Marketplace
+﻿# UrbanNest – Full-Stack MERN Real Estate Marketplace
 
-> **FrameForge Portfolio Showcase – Gig 1: Full-Stack Website Development**  
+> **FStack Portfolio Showcase – Gig 1: Full-Stack Website Development**  
 > Modern luxury real estate portal engineered with React, Node.js, Express, and MongoDB.
 >
-> 🌐 **Live Production:** [frameforge-hub.vercel.app/properties](https://frameforge-hub.vercel.app/properties) *(Mirror: [frame-forge-portfolio.vercel.app](https://frame-forge-portfolio.vercel.app))*  
-> 🏛️ **FrameForge Hub:** [frameforge-hub.vercel.app](https://frameforge-hub.vercel.app)
+> 🌐 **Live Production:** [FStack-hub.vercel.app/properties](https://FStack-hub.vercel.app/properties) *(Mirror: [fstack-portfolio.vercel.app](https://fstack-portfolio.vercel.app))*  
+> 🏛️ **FStack Hub:** [FStack-hub.vercel.app](https://FStack-hub.vercel.app)
 
 ---
 
@@ -162,7 +162,7 @@ Demo credential buttons are for offline preview only; they do not authenticate w
 **Suggested Title:** I will build a responsive full-stack real estate and business website using MERN stack.
 
 ### Portfolio Showcase Description:
-> *"Need a custom, high-converting real estate portal or business website built to scale? UrbanNest demonstrates FrameForge's end-to-end full-stack capabilities. Featuring a modern responsive design inspired by luxury architecture, fast multi-criteria property search, lead capture inquiry forms, and a password-protected broker dashboard with real-time inventory management. Built with clean React.js, Express, Node.js, and MongoDB without bloated templates."*
+> *"Need a custom, high-converting real estate portal or business website built to scale? UrbanNest demonstrates FStack's end-to-end full-stack capabilities. Featuring a modern responsive design inspired by luxury architecture, fast multi-criteria property search, lead capture inquiry forms, and a password-protected broker dashboard with real-time inventory management. Built with clean React.js, Express, Node.js, and MongoDB without bloated templates."*
 
 ### Key Deliverables Demonstrated:
 1. Fast, responsive layout optimized for mobile, tablet, and 4K displays.

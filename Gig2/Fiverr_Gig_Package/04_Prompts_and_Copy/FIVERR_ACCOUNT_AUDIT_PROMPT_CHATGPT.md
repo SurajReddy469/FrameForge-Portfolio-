@@ -1,4 +1,4 @@
-# 🔍 ChatGPT Master Fiverr Account Audit & Optimization Prompt
+﻿# 🔍 ChatGPT Master Fiverr Account Audit & Optimization Prompt
 
 Use this prompt in ChatGPT (GPT-4o or Claude 3.5 Sonnet) to perform an exhaustive, top-to-bottom audit of your entire Fiverr seller profile, gigs, pricing, and portfolio.
 
@@ -14,7 +14,7 @@ I want you to conduct an exhaustive, rigorous 360-degree audit of my entire Five
 ---
 
 ### 👤 MY ACCOUNT CONTEXT:
-- Fiverr Username: frameforgehq (Suraj Reddy)
+- Fiverr Username: FStackhq (Suraj Reddy)
 - Niche: Full-Stack Web Development, Modern E-Commerce Engineering & Technical Bug Fixing
 - Core Tech Stack: React 18, Vite, Node.js, Express.js, MongoDB, Tailwind CSS, Web Audio API, Vercel
 - Unique Value Proposition (UVP): Sub-0.8s load times, zero template bloat, custom interactive sensory features (audio engines, optical loupe, radar charts), 100% mobile-first UI, and 100/100 Lighthouse scores.

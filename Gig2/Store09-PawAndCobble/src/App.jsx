@@ -7,7 +7,6 @@ import Hero from './components/Hero';
 import InPageCollarCustomizer from './components/InPageCollarCustomizer';
 import PetCatalog from './components/PetCatalog';
 import BreedSizingCalculator from './components/BreedSizingCalculator';
-import PawLiveToast from './components/PawLiveToast';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import ProductDetailModal from './components/ProductDetailModal';
@@ -111,7 +110,6 @@ export default function App() {
           onApplyRecommendedSize={handleApplyRecommendedSize}
         />
       </main>
-      <PawLiveToast />
       <Footer />
 
       {/* Cart Drawer */}

@@ -42,7 +42,7 @@ export default function CheckoutModal({ isOpen, onClose, cart, totalAmount, onOr
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'studio.client@example.com',
+      email: 'demo@example.invalid',
       firstName: 'Elena',
       lastName: 'Rostova',
       address: '840 Fifth Avenue',

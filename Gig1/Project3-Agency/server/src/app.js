@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const { generalLimiter } = require('./utils/rateLimiter');
@@ -43,7 +43,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     service: 'ApexMedia Digital Agency & Client Engagement Platform API',
-    brand: 'FrameForge Portfolio',
+    brand: 'FStack Portfolio',
     environment: process.env.NODE_ENV || 'development',
     timestamp: new Date().toISOString()
   });

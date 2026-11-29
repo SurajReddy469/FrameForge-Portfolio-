@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+﻿const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const { sampleUsers } = require('../utils/seeder');
@@ -11,7 +11,7 @@ const inMemoryUsers = sampleUsers.map((u, idx) => ({
 const generateToken = (id, email, role, membershipTier, classCredits) => {
   return jwt.sign(
     { id, email, role, membershipTier, classCredits },
-    process.env.JWT_SECRET || 'fitpulse_super_secret_jwt_key_2026_frameforge',
+    process.env.JWT_SECRET || 'fitpulse_super_secret_jwt_key_2026_FStack',
     { expiresIn: '30d' }
   );
 };

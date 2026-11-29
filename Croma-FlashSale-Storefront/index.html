@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Croma Flash Sale | Premium Electronics & Tech Lightning Deals</title>
+  <meta name="description" content="Exclusive 24-Hour Flash Sale on premium smartphones, laptops, 4K OLED TVs, audio gear and smart appliances in an all-white luxury retail showroom.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            croma: {
+              teal: '#00877b',
+              dark: '#00665c',
+              light: '#e6f6f4'
+            },
+            flash: {
+              red: '#e11d48',
+              light: '#ffe4e6'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-slate-900 min-h-screen flex flex-col">
+
+  <!-- ================= TOP FLASH URGENCY TICKER ================= -->
+  <div class="bg-slate-950 text-white text-xs font-semibold py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        <span class="font-bold text-rose-400 uppercase tracking-wider text-[11px]">Flash Sale Live</span>
+        <span class="hidden sm:inline text-slate-400">|</span>
+        <span class="text-slate-200">Deals refresh in:</span>
+        <div class="inline-flex items-center gap-1 font-mono font-bold text-amber-400 text-xs bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+          <span class="timer-hours">03</span>h : 
+          <span class="timer-mins">41</span>m : 
+          <span class="timer-secs">28</span>s : 
+          <span class="timer-ms text-slate-400">90</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] text-slate-300">
+        <span class="flex items-center gap-1 text-emerald-400 font-medium">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          2-Hour Express Delivery Active
+        </span>
+        <span class="hidden md:inline text-slate-500">•</span>
+        <span class="hidden md:inline">100% Genuine Tata Enterprise Guarantee</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN HEADER (ALL-WHITE) ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-6">
+        <a href="#" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white font-extrabold shadow-sm shadow-teal-600/30">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-black tracking-tight text-slate-900">cro<span class="text-teal-600">m</span>a</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-200">
+                FLASH
+              </span>
+            </div>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-1">A TATA Enterprise</span>
+          </div>
+        </a>
+
+        <!-- Location Pincode Trigger -->
+        <button onclick="openPincodeModal()" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700 hover:border-slate-300 transition">
+          <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span id="header-location" class="font-medium">Deliver to: 400001 (Mumbai)</span>
+          <span class="text-teal-600 font-bold ml-1">Edit</span>
+        </button>
+      </div>
+
+      <!-- Live Search Bar with Instant Dropdown -->
+      <div class="flex-1 max-w-xl mx-2 relative">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="search-input"
+            placeholder="Search Apple M3, iPhone 16, Sony ANC, OLED TVs, Dyson..." 
+            class="w-full bg-slate-50 hover:bg-white focus:bg-white text-xs text-slate-900 pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10 transition shadow-inner"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <!-- Live Instant Search Dropdown -->
+        <div id="search-dropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-xl border border-slate-200 shadow-xl z-50 p-2 overflow-hidden">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- User & Cart Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Bank Offers Quick Pill -->
+        <button onclick="scrollToBankOffers()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 transition">
+          <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Bank Deals
+        </button>
+
+        <!-- Cart Button -->
+        <button 
+          onclick="toggleCart(true)"
+          class="relative p-2.5 rounded-xl border border-slate-200 hover:border-slate-800 bg-white text-slate-800 transition active:scale-95 flex items-center gap-2"
+          aria-label="Open Cart"
+        >
+          <svg class="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="text-xs font-bold hidden sm:inline">Bag</span>
+          <span id="cart-badge" style="display:none;" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-md">
+            0
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= HERO BILLBOARD (ALL-WHITE MINIMALIST) ================= -->
+  <section class="border-b border-slate-200 bg-gradient-to-b from-slate-50/50 to-white py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Alert Ribbon -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-600 text-white shadow-sm shadow-rose-600/30">
+            ⚡ 24-Hour Mega Event
+          </span>
+          <span class="text-xs font-bold text-slate-500">Official Brand Markdowns & Cashbacks</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+          <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+          <span>Verified Stock Guaranteed • Instant Dispatch</span>
+        </div>
+      </div>
+
+      <!-- Hero Card Banner -->
+      <div class="relative bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-teal-50 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-rose-50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Left Text Content -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold mb-4">
+              <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Tata Neu Rewards: Flat 5% NeuCoins on All Purchases
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.1] mb-4">
+              Lightning Deals on <br class="hidden sm:inline">
+              <span class="text-teal-600">Premium Tech.</span> Up to 65% Off.
+            </h1>
+            
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6 max-w-xl">
+              Grab authentic flagships from Apple, Sony, Samsung, LG, and Dyson at lowest market prices with instant bank cashbacks and 2-hour express door delivery.
+            </p>
+
+            <!-- Ticking Flash Boxes -->
+            <div class="flex items-center gap-3 mb-6">
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center min-w-[70px]">
+                <div class="timer-hours text-2xl font-black font-mono text-slate-900">03</div>
+                <div class="text-[10px] uppercase font-bold text-slate-400">Hours</div>
+              </div>
+              <div class="text-xl font-bold text-slate-300">:</div>
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center min-w-[70px]">
+                <div class="timer-mins text-2xl font-black font-mono text-slate-900">41</div>
+                <div class="text-[10px] uppercase font-bold text-slate-400">Minutes</div>
+              </div>
+              <div class="text-xl font-bold text-slate-300">:</div>
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center min-w-[70px]">
+                <div class="timer-secs text-2xl font-black font-mono text-rose-600">28</div>
+                <div class="text-[10px] uppercase font-bold text-slate-400">Seconds</div>
+              </div>
+              <div class="text-xl font-bold text-slate-300">:</div>
+              <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-center min-w-[70px]">
+                <div class="timer-ms text-2xl font-black font-mono text-rose-600">90</div>
+                <div class="text-[10px] uppercase font-bold text-rose-500">Milli</div>
+              </div>
+            </div>
+
+            <!-- CTA Row -->
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#deals-section" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold rounded-xl transition shadow-md shadow-teal-600/20 flex items-center gap-2">
+                Explore All Lightning Deals
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <button onclick="applyCoupon('FLASH10')" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition border border-slate-200 flex items-center gap-1.5">
+                <span>Code: <strong class="text-teal-700">FLASH10</strong> (Extra 10% Off)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Showcase Graphic (Clean White Product Grid) -->
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-6 relative">
+              <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-rose-500 text-white">
+                Deal of the Day
+              </span>
+              <img 
+                src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=80" 
+                alt="MacBook Air M3 Starlight" 
+                class="w-full h-56 object-contain mb-4"
+              />
+              <div class="border-t border-slate-200 pt-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-slate-900">Apple MacBook Air 15" M3</h3>
+                    <p class="text-xs text-slate-500">16GB RAM • 512GB SSD • Starlight</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-base font-extrabold text-slate-900 font-mono">₹1,19,990</span>
+                    <span class="text-xs text-slate-400 line-through block font-mono">₹1,54,900</span>
+                  </div>
+                </div>
+                <button onclick="buyNow('macbook-air-m3')" class="w-full mt-3 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  ⚡ Claim at Flash Price
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= BANK OFFERS & DISCOUNTS STRIP ================= -->
+  <section id="bank-offers-section" class="border-b border-slate-200 bg-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Instant Bank Cashback & Payment Deals</h2>
+          <p class="text-xs text-slate-500">Save additional up to ₹8,000 at checkout with leading partner banks</p>
+        </div>
+        <span class="px-2.5 py-1 rounded text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
+          Auto-Applied at Payment
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Bank 1 -->
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3 hover:border-slate-300 transition">
+          <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-xs text-blue-900 flex-shrink-0 shadow-sm">
+            HDFC
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Flat 10% Instant Discount</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Up to ₹5,000 on HDFC Bank Credit & Debit Cards</div>
+            <span class="inline-block mt-2 text-[10px] font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Min. Order ₹15,000</span>
+          </div>
+        </div>
+
+        <!-- Bank 2 -->
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3 hover:border-slate-300 transition">
+          <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-xs text-amber-700 flex-shrink-0 shadow-sm">
+            ICICI
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Up to ₹6,000 Cashback</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Instant rebate on ICICI Net Banking & Card EMI</div>
+            <span class="inline-block mt-2 text-[10px] font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">No Cost EMI Avail</span>
+          </div>
+        </div>
+
+        <!-- Bank 3 -->
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3 hover:border-slate-300 transition">
+          <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-xs text-purple-900 flex-shrink-0 shadow-sm">
+            NEU
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">5% NeuCoins Unlimited</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">1 NeuCoin = ₹1 on Tata Neu ecosystem purchases</div>
+            <span class="inline-block mt-2 text-[10px] font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Tata Card Holder</span>
+          </div>
+        </div>
+
+        <!-- Bank 4 -->
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3 hover:border-slate-300 transition">
+          <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-xs text-rose-800 flex-shrink-0 shadow-sm">
+            SWAP
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Exchange Bonus up to ₹10K</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Exchange your old laptop or phone with doorstep pickup</div>
+            <span class="inline-block mt-2 text-[10px] font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">Instant Diagnostic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FLASH DEALS SECTION ================= -->
+  <section id="deals-section" class="py-10 bg-white flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-pulse"></span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Active Flash Drop</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Today's Lightning Deals</h2>
+        </div>
+        <div class="text-xs text-slate-500">
+          Showing real-time stock allocation • Prices expire when stock counter hits 0
+        </div>
+      </div>
+
+      <!-- Category Filter Pills Bar -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar" id="categories-pills">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Product Cards Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CROMA TRUST & SERVICE PILLARS ================= -->
+  <section class="border-t border-slate-200 bg-slate-50 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-teal-600 shadow-sm flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">100% Genuine Guarantee</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Direct manufacturer sourcing with verified brand warranty across India.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-teal-600 shadow-sm flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Express 2-Hour Delivery</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Order before 6 PM for same-day delivery or pick up at your nearest Croma hub.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-teal-600 shadow-sm flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">15-Day Easy Replacement</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">No-questions-asked replacement for any technical defect or transit issue.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-teal-600 shadow-sm flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Croma ZipCare Protection</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Optional extended warranty, accidental damage cover, and home installation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MINIMALIST ALL-WHITE FOOTER ================= -->
+  <footer class="border-t border-slate-200 bg-white py-12 text-slate-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-teal-600 flex items-center justify-center text-white font-extrabold text-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="text-lg font-black tracking-tight text-slate-900">cro<span class="text-teal-600">m</span>a</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            India's premier omnichannel electronics retailer by Infiniti Retail Ltd. (A Tata Enterprise). Demonstrating an all-white luxury flash sale architecture.
+          </p>
+          <div class="text-[11px] text-slate-400">
+            Concept & Implementation by <strong>FStack Architecture</strong>.
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Popular Categories</h4>
+          <ul class="space-y-2 text-xs text-slate-500">
+            <li><a href="#deals-section" onclick="selectCategory('phones')" class="hover:text-teal-600 transition">Smartphones & 5G</a></li>
+            <li><a href="#deals-section" onclick="selectCategory('laptops')" class="hover:text-teal-600 transition">Laptops & Macs</a></li>
+            <li><a href="#deals-section" onclick="selectCategory('audio')" class="hover:text-teal-600 transition">Wireless Headphones</a></li>
+            <li><a href="#deals-section" onclick="selectCategory('tv')" class="hover:text-teal-600 transition">OLED 4K Smart TVs</a></li>
+            <li><a href="#deals-section" onclick="selectCategory('appliances')" class="hover:text-teal-600 transition">Dyson Care & Appliances</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Customer Support</h4>
+          <ul class="space-y-2 text-xs text-slate-500">
+            <li>1800-258-3636 (24/7 Helpline)</li>
+            <li>customersupport@croma.com</li>
+            <li>ZipCare Warranty Registration</li>
+            <li>Track Express Order</li>
+            <li>Store Locator (500+ Hubs)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Flash Drop Alerts</h4>
+          <p class="text-xs text-slate-500 mb-3">Subscribe to secret midnight price cuts & exclusive bank coupons.</p>
+          <div class="flex items-center gap-2">
+            <input type="email" placeholder="Enter your email" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
+            <button onclick="showToast('Subscribed!', 'You will receive priority flash sale access.')" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition flex-shrink-0">
+              Join
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <div>&copy; 2026 Croma • Infiniti Retail Ltd. Fictional Showcase Portfolio Concept by FStack.</div>
+        <div class="flex items-center gap-4">
+          <span>Privacy Policy</span>
+          <span>•</span>
+          <span>Terms of Sale</span>
+          <span>•</span>
+          <span>Security & Compliance</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING COMPARE BAR ================= -->
+  <div id="compare-floating-bar" class="fixed bottom-6 inset-x-0 mx-auto max-w-xl z-40 compare-bar px-4">
+    <div class="bg-slate-900/95 backdrop-blur-md text-white p-3.5 rounded-2xl shadow-2xl flex items-center justify-between gap-4 border border-slate-800">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+        <span class="text-xs font-bold">Compare Shortlist (<span id="compare-count">0/3</span>)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="clearCompare()" class="text-xs text-slate-400 hover:text-white transition px-2 py-1">Clear</button>
+        <button onclick="openCompareModal()" class="px-4 py-1.5 bg-teal-500 hover:bg-teal-600 text-slate-950 font-extrabold text-xs rounded-lg transition shadow-sm">
+          Compare Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COMPARE MODAL ================= -->
+  <div id="compare-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target === this) closeCompareModal()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full modal-content overflow-hidden relative max-h-[90vh] overflow-y-auto" id="compare-content">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- ================= PINCODE METRO SELECTOR MODAL ================= -->
+  <div id="pincode-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" onclick="if(event.target === this) closePincodeModal()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full modal-content p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Check Delivery & Store Pickup</h3>
+          <p class="text-xs text-slate-500">Locates nearest Croma express fulfillment hub</p>
+        </div>
+        <button onclick="closePincodeModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+      </div>
+
+      <div class="flex gap-2 mb-4">
+        <input 
+          type="text" 
+          id="pincode-input-field" 
+          placeholder="Enter 6-digit PIN" 
+          maxlength="6"
+          class="flex-1 text-xs px-3 py-2.5 font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-teal-600"
+        />
+        <button onclick="verifyPincodeFromModal()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-bold transition">
+          Verify
+        </button>
+      </div>
+
+      <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Quick Select Metro Cities</div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <button onclick="selectMetroPincode('400001')" class="p-2 border border-slate-200 rounded-lg text-left hover:border-teal-600 hover:bg-teal-50 transition">
+          <strong class="block text-slate-900">Mumbai</strong>
+          <span class="text-[10px] text-slate-500 font-mono">400001 • Lower Parel Hub</span>
+        </button>
+        <button onclick="selectMetroPincode('110001')" class="p-2 border border-slate-200 rounded-lg text-left hover:border-teal-600 hover:bg-teal-50 transition">
+          <strong class="block text-slate-900">Delhi NCR</strong>
+          <span class="text-[10px] text-slate-500 font-mono">110001 • Connaught Place</span>
+        </button>
+        <button onclick="selectMetroPincode('560001')" class="p-2 border border-slate-200 rounded-lg text-left hover:border-teal-600 hover:bg-teal-50 transition">
+          <strong class="block text-slate-900">Bengaluru</strong>
+          <span class="text-[10px] text-slate-500 font-mono">560001 • Indiranagar Hub</span>
+        </button>
+        <button onclick="selectMetroPincode('500081')" class="p-2 border border-slate-200 rounded-lg text-left hover:border-teal-600 hover:bg-teal-50 transition">
+          <strong class="block text-slate-900">Hyderabad</strong>
+          <span class="text-[10px] text-slate-500 font-mono">500081 • Jubilee Hills Hub</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 drawer-backdrop" onclick="toggleCart(false)"></div>
+  <div id="cart-drawer-panel" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl drawer-panel flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
+      <div class="flex items-center gap-2">
+        <h3 class="text-base font-extrabold text-slate-900">Your Flash Bag</h3>
+        <span id="cart-drawer-count" class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">0 items</span>
+      </div>
+      <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-4 sm:p-5">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Coupon Box -->
+    <div class="p-4 bg-slate-50 border-t border-slate-200">
+      <div class="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Apply Flash Coupon</div>
+      <div class="flex gap-2">
+        <input 
+          type="text" 
+          id="coupon-input" 
+          placeholder="Try FLASH10 or CROMA2000" 
+          class="flex-1 text-xs px-3 py-2 uppercase font-mono rounded-lg border border-slate-200 bg-white focus:outline-none focus:border-teal-600"
+        />
+        <button onclick="applyCoupon()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-bold transition">
+          Apply
+        </button>
+      </div>
+    </div>
+
+    <!-- Order Summary & Checkout -->
+    <div class="p-4 sm:p-5 border-t border-slate-200 bg-white space-y-2">
+      <div class="flex justify-between text-xs text-slate-500">
+        <span>Cart MRP Subtotal:</span>
+        <span id="cart-subtotal" class="font-mono font-semibold text-slate-800">₹0</span>
+      </div>
+      <div class="flex justify-between text-xs text-emerald-600">
+        <span>Flash Coupon Savings:</span>
+        <span id="cart-discount" class="font-mono font-semibold">- ₹0</span>
+      </div>
+      <div class="flex justify-between text-xs text-teal-700">
+        <span>ZipCare Warranty Plan:</span>
+        <span id="cart-zipcare" class="font-mono font-semibold">+ ₹0</span>
+      </div>
+      <div class="flex justify-between text-xs text-slate-500">
+        <span>Express Shipping (2-Hour):</span>
+        <span class="font-mono font-semibold text-emerald-600">FREE</span>
+      </div>
+      <div class="pt-2 border-t border-slate-200 flex justify-between text-base font-extrabold text-slate-900">
+        <span>Net Total:</span>
+        <span id="cart-total" class="font-mono text-slate-900">₹0</span>
+      </div>
+
+      <button 
+        onclick="openCheckout()" 
+        class="w-full mt-3 py-3.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold uppercase tracking-wider rounded-xl transition shadow-md shadow-teal-600/20 active:scale-95 flex items-center justify-center gap-2"
+      >
+        <span>Proceed to Express Checkout</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ================= QUICK VIEW MODAL ================= -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" onclick="if(event.target === this) closeQuickView()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full modal-content overflow-hidden relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="quickview-content">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CHECKOUT MODAL WITH LIVE GATEWAYS ================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" onclick="if(event.target === this) closeCheckout()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full modal-content overflow-hidden relative max-h-[90vh] overflow-y-auto">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Express Doorstep Checkout</h3>
+          <p class="text-xs text-slate-500">100% Encrypted via Tata Payments Gateway</p>
+        </div>
+        <button onclick="autofillDemoCheckout()" class="px-3 py-1 bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-bold rounded-lg border border-teal-200 transition">
+          ⚡ 1-Click Demo Fill
+        </button>
+      </div>
+
+      <form onsubmit="submitCheckout(event)" class="p-5 space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Full Name</label>
+          <input type="text" id="cust-name" required placeholder="e.g. Aarav Sharma" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-teal-600 bg-slate-50 focus:bg-white">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Mobile Number</label>
+            <input type="tel" id="cust-phone" required placeholder="+91 98765 43210" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-teal-600 bg-slate-50 focus:bg-white font-mono">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Email Address</label>
+            <input type="email" id="cust-email" required placeholder="aarav@example.com" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-teal-600 bg-slate-50 focus:bg-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Delivery Address</label>
+          <input type="text" id="cust-address" required placeholder="Flat/House No, Building, Street" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-teal-600 bg-slate-50 focus:bg-white">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">City</label>
+            <input type="text" id="cust-city" required placeholder="Mumbai" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-teal-600 bg-slate-50 focus:bg-white">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Pincode</label>
+            <input type="text" id="cust-pincode" required placeholder="400001" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-teal-600 bg-slate-50 focus:bg-white font-mono">
+          </div>
+        </div>
+
+        <!-- Payment Mode Selection -->
+        <div class="pt-2">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">Select Payment Mode</label>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <label class="p-2 border border-slate-200 hover:border-teal-600 rounded-lg flex flex-col items-center justify-center cursor-pointer text-slate-700 font-bold">
+              <input type="radio" name="pay-mode" value="upi" checked onchange="handlePaymentModeChange('upi')" class="hidden">
+              <span>UPI / QR</span>
+              <span class="text-[10px] text-teal-600 font-normal">Instant 2% Neu</span>
+            </label>
+            <label class="p-2 border border-slate-200 hover:border-teal-600 rounded-lg flex flex-col items-center justify-center cursor-pointer text-slate-700 font-bold">
+              <input type="radio" name="pay-mode" value="card" onchange="handlePaymentModeChange('card')" class="hidden">
+              <span>Credit Card</span>
+              <span class="text-[10px] text-slate-400">10% HDFC/ICICI</span>
+            </label>
+            <label class="p-2 border border-slate-200 hover:border-teal-600 rounded-lg flex flex-col items-center justify-center cursor-pointer text-slate-700 font-bold">
+              <input type="radio" name="pay-mode" value="emi" onchange="handlePaymentModeChange('emi')" class="hidden">
+              <span>No Cost EMI</span>
+              <span class="text-[10px] text-slate-400">0% Interest</span>
+            </label>
+          </div>
+
+          <!-- Dynamic UPI Details -->
+          <div id="payment-upi-details" class="mt-3 p-3 bg-teal-50/50 border border-teal-100 rounded-xl flex items-center gap-4">
+            <!-- Simulated QR -->
+            <div class="w-16 h-16 bg-white border border-slate-200 rounded-lg p-1 flex items-center justify-center flex-shrink-0">
+              <svg class="w-14 h-14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-5 0h2v3h-2v-3zm2 3h2v2h-2v-2zm-2 2h2v3h-2v-3zm4-2h2v2h-2v-2zm0 3h3v2h-3v-2z"/>
+              </svg>
+            </div>
+            <div class="text-xs">
+              <span class="font-bold text-slate-900 block">Scan with any UPI App</span>
+              <span class="text-[11px] text-slate-500 block">Google Pay • PhonePe • Paytm • BHIM</span>
+              <span class="text-[10px] font-mono text-teal-800 bg-teal-100/70 px-1.5 py-0.5 rounded mt-1 inline-block">VPA: croma.flash@hdfcbank</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Card Details -->
+          <div id="payment-card-details" style="display:none;" class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500 block mb-0.5">Card Number</label>
+              <input type="text" placeholder="4532 •••• •••• 8921" value="4532 9841 2048 8921" class="w-full text-xs p-2 rounded border border-slate-200 font-mono">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-bold uppercase text-slate-500 block mb-0.5">Expiry Date</label>
+                <input type="text" placeholder="MM/YY" value="08/29" class="w-full text-xs p-2 rounded border border-slate-200 font-mono">
+              </div>
+              <div>
+                <label class="text-[10px] font-bold uppercase text-slate-500 block mb-0.5">CVV</label>
+                <input type="password" placeholder="•••" value="421" class="w-full text-xs p-2 rounded border border-slate-200 font-mono">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic EMI Tenure Details -->
+          <div id="payment-emi-details" style="display:none;" class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+            <span class="text-[10px] font-bold uppercase text-slate-500 block mb-1.5">Select EMI Tenure</span>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex justify-between items-center p-2 rounded border border-teal-500 bg-teal-50/50 cursor-pointer">
+                <span><input type="radio" name="emi-tenure" checked> <strong>3 Months</strong> (No Cost)</span>
+                <span class="font-mono font-bold text-teal-900">₹39,996/mo</span>
+              </label>
+              <label class="flex justify-between items-center p-2 rounded border border-slate-200 cursor-pointer">
+                <span><input type="radio" name="emi-tenure"> <strong>6 Months</strong> (No Cost)</span>
+                <span class="font-mono font-bold text-slate-800">₹19,998/mo</span>
+              </label>
+              <label class="flex justify-between items-center p-2 rounded border border-slate-200 cursor-pointer">
+                <span><input type="radio" name="emi-tenure"> <strong>12 Months</strong> (No Cost)</span>
+                <span class="font-mono font-bold text-slate-800">₹9,999/mo</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex gap-3">
+          <button type="button" onclick="closeCheckout()" class="flex-1 py-3 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-extrabold uppercase tracking-wider transition shadow-md shadow-teal-600/20">
+            Confirm & Pay
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= 3D SECURE BANK OTP MODAL ================= -->
+  <div id="otp-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full modal-content p-6 text-center">
+      <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-700 border border-blue-200 mx-auto flex items-center justify-center font-bold text-sm mb-3">
+        3D
+      </div>
+      <h3 class="text-sm font-extrabold text-slate-900">Bank 3D-Secure Verification</h3>
+      <p class="text-xs text-slate-500 mt-1">One-Time Password has been sent to your registered mobile ending in <strong>•••210</strong></p>
+
+      <div class="my-4">
+        <input type="text" id="otp-input-field" placeholder="Enter 6-digit OTP" maxlength="6" class="w-full text-center text-lg tracking-widest font-mono p-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-600">
+        <button type="button" onclick="autofillOtp()" class="mt-2 text-[11px] font-bold text-blue-600 hover:underline">
+          ⚡ 1-Click Auto-fill OTP (849201)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="document.getElementById('otp-modal').classList.remove('open')" class="py-2.5 border border-slate-200 text-slate-600 rounded-lg text-xs font-bold">Cancel</button>
+        <button onclick="verifyOtpAndComplete()" class="py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold">Authorize Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RECEIPT & INVOICE MODAL ================= -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target === this) closeReceipt()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full modal-content overflow-hidden relative" id="receipt-content">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ================= SOCIAL PROOF FLOATING TOAST ================= -->
+  <div id="social-proof-toast">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- ================= TOAST CONTAINER ================= -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script>
+    function scrollToBankOffers() {
+      const el = document.getElementById("bank-offers-section");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

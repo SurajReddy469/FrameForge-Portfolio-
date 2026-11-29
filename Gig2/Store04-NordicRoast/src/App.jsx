@@ -9,7 +9,6 @@ import FlavorWheelExplorer from './components/FlavorWheelExplorer';
 import ProductDetailModal from './components/ProductDetailModal';
 import BrewRatioTimerModal from './components/BrewRatioTimerModal';
 import InPageBrewCalculator from './components/InPageBrewCalculator';
-import RoasteryLiveToast from './components/RoasteryLiveToast';
 import CheckoutModal from './components/CheckoutModal';
 import CartDrawer from './components/CartDrawer';
 import Footer from './components/Footer';
@@ -137,7 +136,6 @@ export default function App() {
       />
 
       {/* Small-Batch Harvest Roast Alerts */}
-      <RoasteryLiveToast />
         <ScrollProgress accent="#a67c52" />
 </div>
   );

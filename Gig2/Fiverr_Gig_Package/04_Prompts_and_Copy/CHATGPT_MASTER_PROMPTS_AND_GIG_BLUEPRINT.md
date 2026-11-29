@@ -1,4 +1,4 @@
-# 🤖 ChatGPT Master Prompts & Complete Gig Design Blueprint
+﻿# 🤖 ChatGPT Master Prompts & Complete Gig Design Blueprint
 
 Use these prompts in ChatGPT (GPT-4o, ChatGPT Plus, or Claude) to create, optimize, design, and close sales for your new Fiverr E-Commerce Gig.
 
@@ -14,7 +14,7 @@ Act as a world-class Fiverr Top Rated Freelancer, E-Commerce Architect, and Conv
 I am launching a new Fiverr Gig offering custom, modern, high-converting luxury e-commerce website development using React.js, Tailwind CSS, and modern frontend architecture (an ultra-fast, zero-bloat alternative to slow Shopify/WordPress templates).
 
 Here are the key details of my business and portfolio:
-- Agency/Brand Name: FrameForge
+- Agency/Brand Name: FStack
 - Tech Stack: React 18, Vite, Tailwind CSS, Lucide Icons, Web Audio API, Canvas Confetti
 - Hosting: Free production deployment on Vercel Edge Network (<0.8s load times, 100/100 Lighthouse performance)
 - Central Portfolio Hub: https://gig2-flagship-hub.vercel.app

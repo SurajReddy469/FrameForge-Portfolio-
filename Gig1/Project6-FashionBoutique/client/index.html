@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbfaf5">
+  <meta name="description" content="Shop Muse Dept., a playful wardrobe of sun-washed stripes, easy tailoring and colorful accessories.">
+  <title>Muse Dept. — Clothing & Accessories</title>
+  <link rel="icon" type="image/svg+xml" href="assets/flower.svg">
+  <link rel="preload" href="assets/campaign.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/sans-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="notice"><span aria-hidden="true">✳</span> <span id="announcement">Checkout paused · You can still save your bag</span> <span aria-hidden="true">✳</span></div>
+  <header class="site-header">
+    <button class="icon-btn mobile-menu" data-open="menu" aria-label="Open navigation"><svg><use href="#i-menu"/></svg></button>
+    <a class="wordmark" href="#home" aria-label="Muse Dept. home">MUSE DEPT<span>.</span><sup>™</sup></a>
+    <nav class="desktop-nav" aria-label="Shop navigation"><a href="#shop/new">New in</a><a href="#shop/clothing">Clothing</a><a href="#shop/accessories">Accessories</a><a href="#shop/weekend">The edit</a><button data-open="journal" style="font-size:inherit;font-weight:inherit;cursor:pointer;padding:0;background:none;border:0;">Journal</button></nav>
+    <div class="tools">
+      <button class="icon-btn" data-open="search" aria-label="Search products"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn favorite-nav" data-open="saved" aria-label="Saved pieces"><svg><use href="#i-heart"/></svg><i class="saved-dot" hidden></i></button>
+      <button class="icon-btn bag-btn" data-open="bag" aria-label="Shopping bag, 0 items"><svg><use href="#i-bag"/></svg><span id="bag-count">0</span></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    <a class="wordmark" href="#home" aria-label="Muse Dept. home">MUSE DEPT<span>.</span><sup>™</sup></a>
+    <div class="footer-links"><button data-open="about">About Muse Dept.</button><button data-open="journal">Journal</button><button data-open="sustainability">Sustainability</button><button data-open="shipping">Shipping</button><a href="/manage">Store management</a><span>USD $</span></div>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title"><div id="panel-inner"></div></dialog>
+  <div class="announce" id="notice-live" role="status" aria-live="polite"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 4.7 4.7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 5.4a5.2 5.2 0 0 0-7.4 0L12 6.6l-1.1-1.2a5.2 5.2 0 0 0-7.4 7.3L12 21l8.5-8.3a5.2 5.2 0 0 0 0-7.3Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.7 8.2h14.6l1 12.7H3.7l1-12.7Z"/><path d="M8.2 9V6.3a3.8 3.8 0 0 1 7.6 0V9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+</body>
+</html>

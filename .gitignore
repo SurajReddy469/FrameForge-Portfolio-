@@ -44,3 +44,4 @@ Thumbs.db
 .system_generated/
 scratch/
 .vercel/
+portfolio-monitor/data/state.json

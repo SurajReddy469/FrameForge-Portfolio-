@@ -37,7 +37,7 @@ export default function CheckoutModal({ isOpen, onClose, cart, totalAmount, onOr
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'oliver.trailpup@adventurehound.com',
+      email: 'demo@example.invalid',
       firstName: 'Oliver',
       lastName: 'Bennett',
       address: '742 Evergreen Trail, Cabin 4',

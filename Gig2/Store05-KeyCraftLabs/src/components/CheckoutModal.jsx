@@ -44,7 +44,7 @@ export default function CheckoutModal({ isOpen, onClose, cart = [], totalAmount 
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'engineer@keycraftlabs.de',
+      email: 'demo@example.invalid',
       firstName: 'Maximilian',
       lastName: 'Weber',
       address: 'Industriestraße 48',

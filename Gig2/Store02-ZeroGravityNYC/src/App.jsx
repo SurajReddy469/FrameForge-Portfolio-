@@ -11,7 +11,6 @@ import DropPassModal from './components/DropPassModal';
 import CheckoutModal from './components/CheckoutModal';
 import CartDrawer from './components/CartDrawer';
 import DrapeSilhouetteShowcase from './components/DrapeSilhouetteShowcase';
-import { CyberDropLiveToast } from './components/CyberSoundEffects';
 import Footer from './components/Footer';
 import { PRODUCTS } from './data/streetwearData';
 
@@ -147,8 +146,6 @@ export default function App() {
         }}
       />
 
-      {/* Live Drop Alert Toasts */}
-      <CyberDropLiveToast />
         <ScrollProgress accent="#ccff00" />
 </div>
   );

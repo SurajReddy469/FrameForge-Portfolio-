@@ -7,17 +7,17 @@ export default function TopGalleryBar() {
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#a68b55]"></span>
           <span className="font-light text-[#cccccc]">
-            Museum Archival Guarantee: 100% Acid-Free Rag & Tru Vue® UV Anti-Reflective Glass
+            Fictional gallery concept by FStack
           </span>
         </div>
         <div className="flex items-center gap-6 text-[11px] text-[#999999]">
-          <span className="hidden md:inline">London & New York Gallery Inquiries</span>
+          <span className="hidden md:inline">Portfolio concept demo</span>
           <span>•</span>
           <a href="#wall-preview" className="hover:text-white transition-colors underline decoration-[#555555]">
             Interactive Wall Visualizer
           </a>
           <span>•</span>
-          <span className="font-medium text-[#cccccc]">Curator Direct: +44 20 7946 0991</span>
+          <span className="font-medium text-[#cccccc]">No real contact or orders</span>
         </div>
       </div>
     </div>

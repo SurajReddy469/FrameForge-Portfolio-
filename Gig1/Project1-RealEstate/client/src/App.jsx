@@ -7,7 +7,6 @@ import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CompareModal from './components/CompareModal';
-const PortfolioHubPage = lazy(() => import('./pages/PortfolioHubPage'));
 const HomePage = lazy(() => import('./pages/HomePage'));
 const PropertiesPage = lazy(() => import('./pages/PropertiesPage'));
 const PropertyDetailPage = lazy(() => import('./pages/PropertyDetailPage'));
@@ -30,8 +29,8 @@ function App() {
                 <main className="flex-1">
                   <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-sm text-slate-500">Loading page…</div>}>
                     <Routes>
-                      <Route path="/" element={<PortfolioHubPage />} />
-                      <Route path="/demo/urbannest" element={<HomePage />} />
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/demo/urbannest" element={<Navigate to="/" replace />} />
                       <Route path="/properties" element={<PropertiesPage />} />
                       <Route path="/properties/:id" element={<PropertyDetailPage />} />
                       <Route path="/login" element={<LoginPage />} />

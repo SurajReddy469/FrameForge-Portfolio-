@@ -1,6 +1,6 @@
-# MediCare Plus – CarePoint Clinical Appointment & Patient Intake Platform
-> **FrameForge Portfolio Flagship — Gig 1: Full-Stack MERN Application Development (Project 5)**  
-> 🌐 **Live Vercel Production:** 🔗 [frameforge-medicare.vercel.app](https://frameforge-medicare.vercel.app/)
+﻿# MediCare Plus – CarePoint Clinical Appointment & Patient Intake Platform
+> **FStack Portfolio Flagship — Gig 1: Full-Stack MERN Application Development (Project 5)**  
+> 🌐 **Live Vercel Production:** 🔗 [FStack-medicare.vercel.app](https://FStack-medicare.vercel.app/)
 
 ![MediCare Plus Header](https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80)
 
@@ -25,7 +25,7 @@
 
 | Layer | Technology | Dedicated Port / Protocol |
 | :--- | :--- | :--- |
-| **Live Production** | Vercel Serverless Edge CDN | [frameforge-medicare.vercel.app](https://frameforge-medicare.vercel.app/) |
+| **Live Production** | Vercel Serverless Edge CDN | [FStack-medicare.vercel.app](https://FStack-medicare.vercel.app/) |
 | **Frontend SPA** | React 18, Vite 5, Tailwind CSS, Lucide Icons, Canvas Confetti | `http://localhost:5177` |
 | **Backend REST API** | Node.js, Express, JWT, BcryptJS, Express-Rate-Limit, Supertest | `http://localhost:5004` |
 | **Database** | MongoDB & Mongoose (with automated dual-engine fallback) | `mongodb://127.0.0.1:27017/medicare_plus_db` |

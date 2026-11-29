@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SENTINEL // Portfolio Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    if (localStorage.getItem("watchdog.theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <header class="nav-shell">
+    <div class="wrap nav-inner">
+      <div class="nav-left">
+        <a class="sentinel-brand" href="#top" id="brand-home">
+          <span class="sentinel-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v4M12 12l5-3"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <div>
+            <strong>SENTINEL</strong>
+            <small>PORTFOLIO MONITOR</small>
+          </div>
+        </a>
+
+        <nav class="page-nav" aria-label="Sentinel sections">
+          <button type="button" class="nav-tab" data-view="control" aria-pressed="true">Dashboard</button>
+          <button type="button" class="nav-tab" data-view="incidents" aria-pressed="false">Incidents <span id="nav-inc-count">(0)</span></button>
+          <button type="button" class="nav-tab" data-view="logs" aria-pressed="false">Logs</button>
+          <button type="button" class="nav-tab" data-view="architecture" aria-pressed="false">Pipeline</button>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <div class="live-chip" id="sse-pill" data-state="connecting">
+          <i></i>
+          <span id="sse-label">CONNECTING</span>
+        </div>
+        <span class="countdown-mono" id="next-sweep-pill">NEXT --</span>
+        <select id="interval-select" class="ctrl-select" aria-label="Interval">
+          <option value="15">15s</option>
+          <option value="30">30s</option>
+          <option value="60" selected>60s</option>
+          <option value="300">5m</option>
+          <option value="900">15m</option>
+        </select>
+        <button type="button" class="ctrl-btn" id="btn-pause">Pause</button>
+        <button type="button" class="ctrl-btn primary" id="btn-sweep">Sweep ↻</button>
+        <button type="button" class="ctrl-btn" id="btn-add-target">+ Add</button>
+        <button type="button" class="ctrl-btn" id="btn-settings">Settings</button>
+        <button type="button" class="ctrl-btn" id="btn-theme">☀ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap app-main">
+    <!-- VIEW 1: DASHBOARD -->
+    <section class="view-pane" data-pane="control">
+      <div class="hero-grid">
+        <div class="observatory-card" id="status-banner" data-health="INITIALIZING">
+          <div class="radar-dial" aria-label="Health">
+            <svg viewBox="0 0 120 120">
+              <circle class="radar-track" cx="60" cy="60" r="50"/>
+              <circle class="radar-fill" id="radar-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+            </svg>
+            <div class="radar-center">
+              <strong id="dial-pct">--%</strong>
+              <span id="dial-sub">--/--</span>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <div class="hero-kicker">LIVE STATUS</div>
+            <h1 id="banner-title">Scanning…</h1>
+            <div class="hero-actions">
+              <a class="ctrl-btn" href="http://localhost:8080/FStack-Portfolio/Suraj-Portfolio.html" target="_blank" rel="noopener">Local Portfolio ↗</a>
+              <a class="ctrl-btn" href="https://fstack-portfolio.vercel.app" target="_blank" rel="noopener">Cloud Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="breakdown-card" aria-label="Hosts">
+          <div class="bd-head">
+            <span>HOSTS</span>
+            <span id="bd-sweep-tag">SWEEP #0</span>
+          </div>
+          <div class="bd-bars">
+            <div>
+              <div class="bd-row-label"><span>Cloud</span><strong id="bd-cloud-txt">-- / --</strong></div>
+              <div class="bd-track"><div class="bd-fill" id="bd-cloud-bar" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="bd-row-label"><span>Local</span><strong id="bd-local-txt">-- / --</strong></div>
+              <div class="bd-track"><div class="bd-fill" id="bd-local-bar" style="width:0%"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="kpi-strip" aria-label="Metrics">
+        <article class="kpi-tile">
+          <span>Online</span>
+          <strong id="kpi-up">-- / --</strong>
+        </article>
+        <article class="kpi-tile">
+          <span>Uptime</span>
+          <strong id="kpi-uptime">--%</strong>
+        </article>
+        <article class="kpi-tile">
+          <span>Avg Latency</span>
+          <strong id="kpi-latency">-- ms</strong>
+        </article>
+        <article class="kpi-tile">
+          <span>Incidents</span>
+          <strong id="kpi-incidents">0</strong>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Filters">
+        <div class="filter-pills" role="group" aria-label="Filter">
+          <button type="button" class="fpill" data-group="all" aria-pressed="true">All <span id="cnt-all">(0)</span></button>
+          <button type="button" class="fpill" data-group="project" aria-pressed="false">Projects <span id="cnt-project">(0)</span></button>
+          <button type="button" class="fpill" data-group="local" aria-pressed="false">Local <span id="cnt-local">(0)</span></button>
+          <button type="button" class="fpill" data-group="custom" aria-pressed="false">Custom <span id="cnt-custom">(0)</span></button>
+          <button type="button" class="fpill is-alert" data-group="issues" aria-pressed="false">Issues <span id="cnt-issues">(0)</span></button>
+        </div>
+
+        <div class="toolbar-tools">
+          <select id="hosting-filter" class="ctrl-select" aria-label="Host">
+            <option value="all">Host: All</option>
+            <option value="cloud">Cloud</option>
+            <option value="local">Local</option>
+          </select>
+          <div class="view-switch" role="group" aria-label="View">
+            <button type="button" data-layout="grid" aria-pressed="true">Cards</button>
+            <button type="button" data-layout="table" aria-pressed="false">Matrix</button>
+          </div>
+          <input type="search" id="search-input" class="search-box" placeholder="Search…">
+        </div>
+      </section>
+
+      <section id="fleet-grid-wrap">
+        <div class="fleet-grid" id="targets-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="fleet-table-wrap" class="table-wrap" hidden>
+        <table class="fleet-table">
+          <thead>
+            <tr>
+              <th>Site</th>
+              <th>Status</th>
+              <th>Host</th>
+              <th>HTTP</th>
+              <th>Latency</th>
+              <th>Assets</th>
+              <th>Uptime</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="targets-tbody"></tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- VIEW 2: INCIDENTS -->
+    <section class="view-pane" data-pane="incidents" hidden>
+      <div class="ops-split">
+        <article class="panel-box" style="grid-column:1/-1">
+          <div class="panel-head">
+            <h2>Incidents</h2>
+            <span class="tag-badge tag-pending" id="incident-badge">0 open</span>
+          </div>
+          <div class="panel-scroll" style="max-height:640px" id="incident-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LOGS -->
+    <section class="view-pane" data-pane="logs" hidden>
+      <article class="panel-box">
+        <div class="panel-head">
+          <h2>Logs</h2>
+          <span class="tag-badge tag-up">LIVE</span>
+        </div>
+        <div class="panel-scroll" style="max-height:640px" id="log-feed"></div>
+      </article>
+    </section>
+
+    <!-- VIEW 4: PIPELINE -->
+    <section class="view-pane" data-pane="architecture" hidden>
+      <div class="arch-hero">
+        <div class="hero-kicker">PIPELINE</div>
+        <h2>Sentinel Steps</h2>
+
+        <div class="pipeline-grid">
+          <article class="pipe-card">
+            <span class="pipe-step">01 · SYNC</span>
+            <h3>Discovery</h3>
+            <div class="pipe-stat" id="arch-stat-sync">26 sites</div>
+          </article>
+          <article class="pipe-card">
+            <span class="pipe-step">02 · PROBE</span>
+            <h3>Health</h3>
+            <div class="pipe-stat" id="arch-stat-lat">-- ms avg</div>
+          </article>
+          <article class="pipe-card">
+            <span class="pipe-step">03 · ASSETS</span>
+            <h3>Assets</h3>
+            <div class="pipe-stat" id="arch-stat-assets">ON</div>
+          </article>
+          <article class="pipe-card">
+            <span class="pipe-step">04 · ALERTS</span>
+            <h3>Incidents</h3>
+            <div class="pipe-stat" id="arch-stat-inc">0 open</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inspector Modal -->
+  <dialog id="inspect-dialog" class="modal">
+    <div class="modal-head">
+      <div>
+        <small id="ins-meta" style="color:var(--accent);font-family:var(--font-mono)">INSPECT</small>
+        <h2 id="ins-title">Site</h2>
+      </div>
+      <div class="modal-head-actions">
+        <button type="button" class="ctrl-btn primary" id="ins-recheck">Probe ↻</button>
+        <a class="ctrl-btn" id="ins-open" href="#" target="_blank" rel="noopener">Open ↗</a>
+        <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="modal-body" id="ins-body"></div>
+  </dialog>
+
+  <!-- Add URL Modal -->
+  <dialog id="add-dialog" class="modal modal-sm">
+    <div class="modal-head">
+      <h2>Add URL</h2>
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+    </div>
+    <form id="add-form" class="modal-form">
+      <label>Name
+        <input name="name" required maxlength="60" placeholder="Site name">
+      </label>
+      <label>URL
+        <input name="url" type="url" required placeholder="https://example.vercel.app">
+      </label>
+      <label>Tag
+        <input name="meta" maxlength="48" placeholder="Next.js · Staging">
+      </label>
+      <label>Match Text
+        <input name="expectText" maxlength="80" placeholder="Optional">
+      </label>
+      <p class="form-msg" id="add-msg"></p>
+      <div class="modal-foot">
+        <button type="submit" class="ctrl-btn primary">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-dialog" class="modal modal-sm">
+    <div class="modal-head">
+      <h2>Settings</h2>
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+    </div>
+    <form id="settings-form" class="modal-form">
+      <label>Latency Limit (ms)
+        <input name="latencyThresholdMs" type="number" min="300" max="15000" step="100" value="2500">
+      </label>
+      <label class="check-row">
+        <input name="deepAssets" type="checkbox" checked>
+        <span>Check Assets</span>
+      </label>
+      <label class="check-row">
+        <input id="browser-notify" type="checkbox">
+        <span>Browser Alerts</span>
+      </label>
+      <label>Webhook URL
+        <input name="webhookUrl" type="url" placeholder="https://...">
+      </label>
+      <p class="form-msg" id="settings-msg"></p>
+      <div class="modal-foot">
+        <button type="button" class="ctrl-btn" id="btn-test-webhook">Test</button>
+        <button type="submit" class="ctrl-btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>

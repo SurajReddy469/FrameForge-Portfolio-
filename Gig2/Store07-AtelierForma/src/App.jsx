@@ -7,7 +7,6 @@ import Hero from './components/Hero';
 import InPageLightingRoomViewer from './components/InPageLightingRoomViewer';
 import FurnitureCatalog from './components/FurnitureCatalog';
 import MaterialSwatchSelector from './components/MaterialSwatchSelector';
-import AtelierLiveToast from './components/AtelierLiveToast';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import ProductDetailModal from './components/ProductDetailModal';
@@ -87,7 +86,6 @@ export default function App() {
         />
         <MaterialSwatchSelector />
       </main>
-      <AtelierLiveToast />
       <Footer />
 
       {/* Cart Drawer */}

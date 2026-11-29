@@ -1,4 +1,4 @@
-# FrameForge – Full-Stack MERN Portfolio & Production Suite
+﻿# FStack – Full-Stack MERN Portfolio & Production Suite
 
 ![Node.js](https://img.shields.io/badge/Node.js-v20%2B-green?logo=node.js)
 ![React](https://img.shields.io/badge/React-18%2F19-blue?logo=react)
@@ -16,12 +16,13 @@ Production-grade full-stack MERN (MongoDB, Express.js, React, Node.js + Tailwind
 
 | # | Project Name | Domain / Niche | Live Vercel Production URL | Local Port |
 | :-: | :--- | :--- | :--- | :---: |
-| **1** | **FrameForge Hub & UrbanNest** | Portfolio Hub & Real Estate | 🔗 [frameforge-hub.vercel.app](https://frameforge-hub.vercel.app) *(Mirror: [frame-forge-portfolio.vercel.app](https://frame-forge-portfolio.vercel.app))* | `:5000` / `:5173` |
-| **2** | **GourmetHaven** | Fine Dining & Reservations | 🔗 [frameforge-gourmethaven.vercel.app](https://frameforge-gourmethaven.vercel.app) | `:5001` / `:5174` |
-| **3** | **ApexMedia** | Digital Agency & CRM | 🔗 [frameforge-apexmedia.vercel.app](https://frameforge-apexmedia.vercel.app) | `:5002` / `:5175` |
-| **4** | **FitPulse** | Gym & Studio Management | 🔗 [frameforge-fitpulse.vercel.app](https://frameforge-fitpulse.vercel.app) | `:5003` / `:5176` |
-| **5** | **MediCare Plus** | Medical Clinic & Booking | 🔗 [frameforge-medicare.vercel.app](https://frameforge-medicare.vercel.app) | `:5004` / `:5177` |
-| **6** | **NovaCloud** | B2B AI Cloud SaaS | 🔗 [frameforge-novacloud.vercel.app](https://frameforge-novacloud.vercel.app) | `:5180` |
+| **1** | **FStack Hub & UrbanNest** | Portfolio Hub & Real Estate | 🔗 [FStack-hub.vercel.app](https://FStack-hub.vercel.app) *(Mirror: [fstack-portfolio.vercel.app](https://fstack-portfolio.vercel.app))* | `:5000` / `:5173` |
+| **2** | **GourmetHaven** | Fine Dining & Reservations | 🔗 [FStack-gourmethaven.vercel.app](https://FStack-gourmethaven.vercel.app) | `:5001` / `:5174` |
+| **3** | **ApexMedia** | Digital Agency & CRM | 🔗 [FStack-apexmedia.vercel.app](https://FStack-apexmedia.vercel.app) | `:5002` / `:5175` |
+| **4** | **FitPulse** | Gym & Studio Management | 🔗 [FStack-fitpulse.vercel.app](https://FStack-fitpulse.vercel.app) | `:5003` / `:5176` |
+| **5** | **MediCare Plus** | Medical Clinic & Booking | 🔗 [FStack-medicare.vercel.app](https://FStack-medicare.vercel.app) | `:5004` / `:5177` |
+| **6** | **Muse Dept.** | Luxury Fashion Boutique & E-Commerce | 🔗 [Gig 1 Flagship](file:///c:/Users/Ch.Suraj%20Reddy/Desktop/Portfolio-1/Gig1/Project6-FashionBoutique) | `:8000` |
+| **7** | **NovaCloud** | B2B AI Cloud SaaS | 🔗 [FStack-novacloud.vercel.app](https://FStack-novacloud.vercel.app) | `:5180` |
 
 ---
 
@@ -94,4 +95,4 @@ Output directory: `dist`
 ---
 
 ## 📄 License
-ISC License – Built with engineering excellence for FrameForge Portfolio.
+ISC License – Built with engineering excellence for FStack Portfolio.

@@ -1,10 +1,10 @@
-# FrameForge Hub & UrbanNest Client Application
+﻿# FStack Hub & UrbanNest Client Application
 
-Frontend Single-Page Application (SPA) housing the **FrameForge Portfolio Hub** (`/`) and **UrbanNest Luxury Real Estate Marketplace** (`/properties`).
+Frontend Single-Page Application (SPA) housing the **FStack Portfolio Hub** (`/`) and **UrbanNest Luxury Real Estate Marketplace** (`/properties`).
 
 ## 🚀 Live Production
-- **Portfolio Hub:** [https://frameforge-hub.vercel.app](https://frameforge-hub.vercel.app)
-- **UrbanNest:** [https://frameforge-hub.vercel.app/properties](https://frameforge-hub.vercel.app/properties)
+- **Portfolio Hub:** [https://FStack-hub.vercel.app](https://FStack-hub.vercel.app)
+- **UrbanNest:** [https://FStack-hub.vercel.app/properties](https://FStack-hub.vercel.app/properties)
 
 ## 🛠️ Stack
 - React 19 + Vite 8

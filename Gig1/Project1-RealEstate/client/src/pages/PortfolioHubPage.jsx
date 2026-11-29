@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const configuredFiverrUrl = import.meta.env.VITE_FIVERR_PROFILE_URL;
 const FIVERR_PROFILE_URL = configuredFiverrUrl && !/^https:\/\/www\.fiverr\.com\/?$/i.test(configuredFiverrUrl)
   ? configuredFiverrUrl
-  : 'https://www.fiverr.com/sellers/frameforgehq/';
+  : 'https://www.fiverr.com/sellers/fstackhq/';
 import {
   Code2,
   Layers,
@@ -22,6 +22,7 @@ import {
   Briefcase,
   Dumbbell,
   HeartPulse,
+  ShoppingBag,
   ChevronDown,
   ChevronUp
 } from 'lucide-react';
@@ -109,7 +110,7 @@ export default function PortfolioHubPage() {
         'Order tracking demonstration with kitchen preparation stages'
       ],
       techStack: ['React 19', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS v4'],
-      demoUrl: 'https://frameforge-gourmethaven.vercel.app/',
+      demoUrl: 'https://FStack-gourmethaven.vercel.app/',
       internalRoute: false,
       badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
       icon: UtensilsCrossed,
@@ -130,7 +131,7 @@ export default function PortfolioHubPage() {
         'Strict RBAC administrative principal login with session persistence'
       ],
       techStack: ['React 18', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS v3'],
-      demoUrl: 'https://frameforge-apexmedia.vercel.app/',
+      demoUrl: 'https://FStack-apexmedia.vercel.app/',
       internalRoute: false,
       badgeColor: 'bg-blue-50 text-blue-800 border-blue-200',
       icon: Briefcase,
@@ -151,7 +152,7 @@ export default function PortfolioHubPage() {
         'Facility photography gallery covering Barbell Turf and Recovery Lounge'
       ],
       techStack: ['React 18', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS v3'],
-      demoUrl: 'https://frameforge-fitpulse.vercel.app/',
+      demoUrl: 'https://FStack-fitpulse.vercel.app/',
       internalRoute: false,
       badgeColor: 'bg-rose-50 text-rose-800 border-rose-200',
       icon: Dumbbell,
@@ -172,12 +173,33 @@ export default function PortfolioHubPage() {
         'Receptionist desk management workflow with attendance status transitions'
       ],
       techStack: ['React 18', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS v3'],
-      demoUrl: 'https://frameforge-medicare.vercel.app/',
+      demoUrl: 'https://FStack-medicare.vercel.app/',
       internalRoute: false,
       badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
       icon: HeartPulse,
       accentColor: 'text-teal-600',
       iconBg: 'bg-teal-50 border-teal-200'
+    },
+    {
+      id: 'musedept',
+      title: 'Muse Dept. — Parisian Fashion Boutique & Storefront',
+      industry: 'Luxury Fashion & E-Commerce',
+      tagline: 'Zero-framework sub-300ms boutique, interactive size guide, promo discounts, and order fulfillment.',
+      purpose: 'Engineered for high-end fashion and lifestyle brands seeking an editorial, sun-washed aesthetic with instant zero-lag page transitions, promo codes, and owner inventory control.',
+      features: [
+        'Pure Vanilla ES2022+ architecture with zero runtime bloat (sub-300ms TTI)',
+        'Slide-over interactive shopping bag with promo code engine (MUSE10 & FREESHIP)',
+        'Interactive Size & Fit Guide with detailed garment measurements and model fit notes',
+        'End-to-end checkout drawer with simulated card validation and order confirmation slips (MD-XXXXX)',
+        'Live owner store management dashboard (/manage) with real-time inventory adjustments and tracking updates'
+      ],
+      techStack: ['Vanilla JavaScript', 'HTML5 Dialogs', 'CSS3 Variables', 'Cloudflare Worker', 'D1 Database'],
+      demoUrl: 'http://localhost:8000',
+      internalRoute: false,
+      badgeColor: 'bg-rose-50 text-rose-800 border-rose-200',
+      icon: ShoppingBag,
+      accentColor: 'text-rose-600',
+      iconBg: 'bg-rose-50 border-rose-200'
     }
   ];
 
@@ -219,8 +241,8 @@ export default function PortfolioHubPage() {
         'Inspect the reservations schedule queue and live kitchen takeaway orders.'
       ],
       highlight: 'Slide-over cart state with server-side tax/discount calculation and responsive drawer animation.',
-      customerUrl: 'https://frameforge-gourmethaven.vercel.app/menu',
-      adminUrl: 'https://frameforge-gourmethaven.vercel.app/login',
+      customerUrl: 'https://FStack-gourmethaven.vercel.app/menu',
+      adminUrl: 'https://FStack-gourmethaven.vercel.app/login',
       internal: false
     },
     {
@@ -240,8 +262,8 @@ export default function PortfolioHubPage() {
         'Export pipeline data with 1-click RFC 4180 CSV export.'
       ],
       highlight: 'Algorithmic scope calculator, lead pipeline stage management, and client-side CSV parsing.',
-      customerUrl: 'https://frameforge-apexmedia.vercel.app/',
-      adminUrl: 'https://frameforge-apexmedia.vercel.app/login',
+      customerUrl: 'https://FStack-apexmedia.vercel.app/',
+      adminUrl: 'https://FStack-apexmedia.vercel.app/login',
       internal: false
     },
     {
@@ -261,8 +283,8 @@ export default function PortfolioHubPage() {
         'Monitor live studio roster capacities and member check-in verification logs.'
       ],
       highlight: 'Atomic spot reservation preventing overbooking, dynamic capacity bars, and QR code SVG generation.',
-      customerUrl: 'https://frameforge-fitpulse.vercel.app/schedule',
-      adminUrl: 'https://frameforge-fitpulse.vercel.app/login',
+      customerUrl: 'https://FStack-fitpulse.vercel.app/schedule',
+      adminUrl: 'https://FStack-fitpulse.vercel.app/login',
       internal: false
     },
     {
@@ -282,8 +304,29 @@ export default function PortfolioHubPage() {
         'Open receptionist calendar overview to update attendance triage status (Scheduled -> Checked In -> Completed).'
       ],
       highlight: 'Multi-doctor calendar slot conflict resolution, multi-step intake validation, and printable confirmation slips.',
-      customerUrl: 'https://frameforge-medicare.vercel.app/book',
-      adminUrl: 'https://frameforge-medicare.vercel.app/login',
+      customerUrl: 'https://FStack-medicare.vercel.app/book',
+      adminUrl: 'https://FStack-medicare.vercel.app/login',
+      internal: false
+    },
+    {
+      id: 'musedept',
+      name: '6. Muse Dept.',
+      title: 'Muse Dept. — Luxury Fashion Boutique & Storefront',
+      industry: 'Luxury Fashion & E-Commerce',
+      tagline: 'Sun-washed Parisian fashion boutique with instant zero-lag catalog, interactive size guide, and owner inventory management.',
+      customerSteps: [
+        'Browse #shop/clothing and click The Cabana Shirt to view details and customer reviews.',
+        'Click "Size & Fit Guide" to inspect the garment measurement matrix and model stats.',
+        'Select your size, add to bag, enter promo code MUSE10 for 10% off, and complete checkout to generate an order confirmation slip (MD-XXXXX).'
+      ],
+      adminSteps: [
+        'Open /manage (Store Management) to inspect total available inventory across the 8-piece collection.',
+        'Update stock units for any garment and save immediately.',
+        'View the Orders & fulfillment queue to inspect customer shipping addresses and dispatch tracking numbers.'
+      ],
+      highlight: 'Sub-300ms zero-framework performance, accessible native HTML5 dialogs, and integrated owner inventory portal.',
+      customerUrl: 'http://localhost:8000',
+      adminUrl: 'http://localhost:8000/manage.html',
       internal: false
     }
   ];
@@ -329,7 +372,7 @@ export default function PortfolioHubPage() {
         <div className="max-w-5xl mx-auto text-center relative z-10 space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-100/80 text-emerald-800 border border-emerald-300 shadow-xs backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
-            <span>FrameForge Engineering • Custom Full-Stack Web Development</span>
+            <span>FStack Architecture • Custom Full-Stack Web Development</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]">
@@ -991,7 +1034,7 @@ export default function PortfolioHubPage() {
                   <p><strong>Selected Deliverables:</strong> {quoteSuccess.deliverables.join(', ')}</p>
                 </div>
                 <p className="text-xs text-slate-600">
-                  For a real project inquiry, use the Fiverr message link below. This demo reference is not delivered to FrameForge.
+                  For a real project inquiry, use the Fiverr message link below. This demo reference is not delivered to FStack.
                 </p>
                 <button
                   onClick={() => setQuoteSuccess(null)}

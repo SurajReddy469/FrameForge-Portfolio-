@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+﻿const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const User = require('../models/User');
 
@@ -112,7 +112,7 @@ exports.login = async (req, res) => {
         success: true,
         data: {
           _id: 'admin-apex',
-          name: 'FrameForge Principal',
+          name: 'FStack Principal',
           email: 'admin@apexmedia.com',
           role: 'admin',
           avatar: DEFAULT_AVATAR,

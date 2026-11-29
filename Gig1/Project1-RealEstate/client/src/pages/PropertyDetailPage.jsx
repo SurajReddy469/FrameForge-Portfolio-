@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
   propertyService, 
@@ -76,17 +76,17 @@ const PropertyDetailPage = () => {
         const res = await propertyService.getById(id);
         if (res && res.data) {
           setProperty(res.data);
-          document.title = `${res.data.title} – UrbanNest | FrameForge Luxury`;
+          document.title = `${res.data.title} – UrbanNest | FStack Luxury`;
         } else {
           const match = initialMockProperties.find(p => p._id === id || p.id === id) || initialMockProperties[0];
           setProperty(match);
-          document.title = `${match.title} – UrbanNest | FrameForge Luxury`;
+          document.title = `${match.title} – UrbanNest | FStack Luxury`;
         }
       } catch (err) {
         console.warn('Fallback applied for property detail', err);
         const match = initialMockProperties.find(p => p._id === id || p.id === id) || initialMockProperties[0];
         setProperty(match);
-        document.title = `${match.title} – UrbanNest | FrameForge Luxury`;
+        document.title = `${match.title} – UrbanNest | FStack Luxury`;
       } finally {
         setLoading(false);
       }
@@ -94,7 +94,7 @@ const PropertyDetailPage = () => {
     fetchProperty();
 
     return () => {
-      document.title = 'UrbanNest – Luxury & Modern Real Estate | FrameForge';
+      document.title = 'UrbanNest – Luxury & Modern Real Estate | FStack';
     };
   }, [id]);
 

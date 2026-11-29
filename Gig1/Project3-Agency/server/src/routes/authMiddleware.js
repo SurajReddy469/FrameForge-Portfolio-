@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+﻿const jwt = require('jsonwebtoken');
 
 exports.protect = async (req, res, next) => {
   let token;
@@ -12,7 +12,7 @@ exports.protect = async (req, res, next) => {
 
   // Support evaluation mock tokens
   if (token === 'mock-jwt-admin-token') {
-    req.user = { id: 'admin-apex', _id: 'admin-apex', role: 'admin', name: 'FrameForge Principal' };
+    req.user = { id: 'admin-apex', _id: 'admin-apex', role: 'admin', name: 'FStack Principal' };
     return next();
   }
   if (token === 'mock-jwt-user-token') {

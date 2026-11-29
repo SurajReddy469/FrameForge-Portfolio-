@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Croma Flash Sale | Store Operations & Admin Dashboard</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            croma: {
+              teal: '#00877b',
+              dark: '#00665c',
+              light: '#e6f6f4'
+            },
+            flash: {
+              red: '#e11d48',
+              light: '#ffe4e6'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans">
+
+  <!-- ================= ADMIN TOP NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      
+      <!-- Brand & Hub Status -->
+      <div class="flex items-center gap-6">
+        <a href="admin.html" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white font-extrabold shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-black tracking-tight text-slate-900">cro<span class="text-teal-600">m</span>a</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-slate-900 text-white tracking-wider">
+                ADMIN DESK
+              </span>
+            </div>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-1">Tata Omnichannel Ops</span>
+          </div>
+        </a>
+
+        <!-- Live Status Pill -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-800">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Flash Drop #4: LIVE</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" target="_blank" class="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-800 bg-white text-xs font-bold text-slate-700 transition flex items-center gap-1.5 shadow-sm">
+          <span>View Live Storefront</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+
+        <!-- Admin Profile -->
+        <div class="flex items-center gap-2 pl-3 border-l border-slate-200">
+          <div class="w-8 h-8 rounded-full bg-teal-100 border border-teal-200 text-teal-800 flex items-center justify-center font-bold text-xs">
+            OP
+          </div>
+          <div class="hidden md:block text-left">
+            <span class="text-xs font-bold text-slate-900 block leading-none">Operations Lead</span>
+            <span class="text-[10px] text-slate-400">admin@croma.com</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sub-Nav Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100 flex items-center gap-2 overflow-x-auto py-2">
+      <button onclick="switchTab('analytics')" class="admin-tab active px-4 py-2 rounded-lg text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 transition flex items-center gap-1.5 whitespace-nowrap" id="tab-btn-analytics">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Overview & Revenue
+      </button>
+      <button onclick="switchTab('inventory')" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap" id="tab-btn-inventory">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        Flash Inventory & Pricing (<span id="admin-inventory-count">12</span>)
+      </button>
+      <button onclick="switchTab('orders')" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap" id="tab-btn-orders">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        Customer Orders & Dispatch (<span id="admin-orders-count">0</span>)
+      </button>
+      <button onclick="switchTab('coupons')" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap" id="tab-btn-coupons">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+        Coupons & Promotions
+      </button>
+      <button onclick="switchTab('settings')" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap" id="tab-btn-settings">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Store Controls
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT CONTAINER ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- 1. OVERVIEW & ANALYTICS TAB -->
+    <section id="tab-analytics" class="tab-content space-y-8">
+      
+      <!-- Key Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+            <span>Today's Flash Revenue</span>
+            <span class="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">+24.5%</span>
+          </div>
+          <div class="text-2xl font-black text-slate-900 font-mono" id="stat-revenue">₹48,92,450</div>
+          <p class="text-[11px] text-slate-400 mt-1">Average order value: ₹34,453</p>
+        </div>
+
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+            <span>Orders Placed</span>
+            <span class="text-teal-700 font-bold bg-teal-50 px-2 py-0.5 rounded">98% Paid</span>
+          </div>
+          <div class="text-2xl font-black text-slate-900 font-mono" id="stat-orders">142 Orders</div>
+          <p class="text-[11px] text-slate-400 mt-1">94% opted for 2-hour delivery</p>
+        </div>
+
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+            <span>Inventory Claimed</span>
+            <span class="text-rose-600 font-bold bg-rose-50 px-2 py-0.5 rounded">85% Sold</span>
+          </div>
+          <div class="text-2xl font-black text-slate-900 font-mono" id="stat-claimed">384 / 450 Units</div>
+          <p class="text-[11px] text-slate-400 mt-1">66 flash units remaining in stock</p>
+        </div>
+
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+            <span>ZipCare Warranty Upsell</span>
+            <span class="text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded">₹1,94,922</span>
+          </div>
+          <div class="text-2xl font-black text-slate-900 font-mono" id="stat-zipcare">78 Plans Added</div>
+          <p class="text-[11px] text-slate-400 mt-1">54.9% attach rate on Apple & Sony</p>
+        </div>
+      </div>
+
+      <!-- Live Operations Strip & Hourly Performance -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Sales Velocity Chart (Simulated Hourly Bar) -->
+        <div class="lg:col-span-2 p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Hourly Sales Velocity (₹ Lakhs)</h3>
+              <p class="text-xs text-slate-500">Real-time GMV surge across flash windows</p>
+            </div>
+            <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200">
+              Live Drop #4 Active
+            </span>
+          </div>
+
+          <div class="h-48 flex items-end gap-3 pt-6 pb-2 border-b border-slate-100">
+            <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+              <span class="text-[10px] font-mono text-slate-400">₹4.2L</span>
+              <div class="w-full bg-slate-200 rounded-t-md" style="height: 35%;"></div>
+              <span class="text-[10px] font-bold text-slate-500">10 AM</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+              <span class="text-[10px] font-mono text-slate-400">₹6.8L</span>
+              <div class="w-full bg-slate-200 rounded-t-md" style="height: 52%;"></div>
+              <span class="text-[10px] font-bold text-slate-500">11 AM</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+              <span class="text-[10px] font-mono text-slate-400">₹9.5L</span>
+              <div class="w-full bg-slate-200 rounded-t-md" style="height: 70%;"></div>
+              <span class="text-[10px] font-bold text-slate-500">12 PM</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+              <span class="text-[10px] font-mono text-slate-400">₹7.1L</span>
+              <div class="w-full bg-slate-200 rounded-t-md" style="height: 55%;"></div>
+              <span class="text-[10px] font-bold text-slate-500">01 PM</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+              <span class="text-[10px] font-mono font-bold text-teal-600">₹14.8L</span>
+              <div class="w-full bg-teal-600 rounded-t-md shadow-md shadow-teal-600/30" style="height: 100%;"></div>
+              <span class="text-[10px] font-extrabold text-teal-800">02 PM ★</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end opacity-40">
+              <span class="text-[10px] font-mono text-slate-400">Proj</span>
+              <div class="w-full bg-slate-200 rounded-t-md border-t-2 border-dashed border-teal-500" style="height: 80%;"></div>
+              <span class="text-[10px] font-bold text-slate-500">06 PM</span>
+            </div>
+          </div>
+          <div class="flex justify-between items-center text-xs text-slate-500 pt-3">
+            <span>Peak Velocity: <strong>02:00 PM Lightning Drop</strong> (MacBook Air & iPhone 16 surge)</span>
+            <span class="font-bold text-slate-900 font-mono">Total: ₹48.92 Lakhs</span>
+          </div>
+        </div>
+
+        <!-- Regional Hub Dispatch Velocity -->
+        <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 mb-1">Top Metro Fulfillment Hubs</h3>
+            <p class="text-xs text-slate-500 mb-4">Express door deliveries within 120 mins</p>
+            
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between font-bold mb-1">
+                  <span>Mumbai (Palladium Hub)</span>
+                  <span class="font-mono text-teal-700">46 Orders (32%)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-600 rounded-full" style="width: 32%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1">
+                  <span>Bengaluru (Indiranagar)</span>
+                  <span class="font-mono text-teal-700">38 Orders (27%)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-600 rounded-full" style="width: 27%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1">
+                  <span>Delhi NCR (Connaught Place)</span>
+                  <span class="font-mono text-teal-700">31 Orders (22%)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-600 rounded-full" style="width: 22%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1">
+                  <span>Hyderabad (Jubilee Hills)</span>
+                  <span class="font-mono text-teal-700">27 Orders (19%)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-600 rounded-full" style="width: 19%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
+            <span>Average Dispatch Latency:</span>
+            <span class="font-bold text-emerald-700">18 minutes</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2. INVENTORY & PRICING TAB -->
+    <section id="tab-inventory" class="tab-content hidden space-y-6">
+      
+      <!-- Action Bar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <input 
+            type="text" 
+            id="admin-search-inventory" 
+            placeholder="Search SKU or Product title..." 
+            class="text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600 min-w-[260px]"
+            oninput="filterAdminInventory()"
+          />
+          <select id="admin-filter-category" onchange="filterAdminInventory()" class="text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none">
+            <option value="all">All Categories</option>
+            <option value="laptops">Laptops</option>
+            <option value="phones">Phones</option>
+            <option value="audio">Audio</option>
+            <option value="tv">4K OLED TVs</option>
+            <option value="appliances">Appliances</option>
+            <option value="gaming">Gaming</option>
+          </select>
+        </div>
+
+        <button onclick="openAddProductModal()" class="w-full sm:w-auto px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Add Flash Product
+        </button>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-bold">
+              <tr>
+                <th class="p-3.5">Product</th>
+                <th class="p-3.5">Category</th>
+                <th class="p-3.5">Flash Price</th>
+                <th class="p-3.5">MRP</th>
+                <th class="p-3.5">Discount</th>
+                <th class="p-3.5">Stock Allocation</th>
+                <th class="p-3.5">Status</th>
+                <th class="p-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-inventory-table" class="divide-y divide-slate-100 font-medium text-slate-800">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 3. ORDERS & FULFILLMENT TAB -->
+    <section id="tab-orders" class="tab-content hidden space-y-6">
+      
+      <!-- Top Action Strip -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Live Customer Orders</h3>
+          <p class="text-xs text-slate-500">Orders placed on storefront update this desk automatically</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportOrdersCSV()" class="px-3.5 py-2 bg-white border border-slate-200 hover:border-slate-800 rounded-lg text-xs font-bold text-slate-700 transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Export Orders (CSV)
+          </button>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-bold">
+              <tr>
+                <th class="p-3.5">Order ID</th>
+                <th class="p-3.5">Customer & Phone</th>
+                <th class="p-3.5">Pincode Hub</th>
+                <th class="p-3.5">Items</th>
+                <th class="p-3.5">Amount</th>
+                <th class="p-3.5">Payment</th>
+                <th class="p-3.5">Fulfillment Stage</th>
+                <th class="p-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-table" class="divide-y divide-slate-100 font-medium text-slate-800">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. COUPONS TAB -->
+    <section id="tab-coupons" class="tab-content hidden space-y-6">
+      <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Active Flash Sale Promo Codes</h3>
+          <p class="text-xs text-slate-500">Configure cart discounts, minimum spend thresholds and limits</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="coupons-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 5. STORE SETTINGS TAB -->
+    <section id="tab-settings" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-2xl space-y-6">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">Flash Sale Master Controls</h3>
+          <p class="text-xs text-slate-500">Configure global event parameters, ticking timer durations, and demo state</p>
+        </div>
+
+        <div class="space-y-4 pt-4 border-t border-slate-100">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Top Urgency Announcement Ticker</label>
+            <input type="text" id="setting-ticker-text" value="⚡ FLASH SALE LIVE • DEALS REFRESH IN 03:41:28 • 2-HOUR EXPRESS ACTIVE" class="w-full text-xs p-2.5 rounded-lg border border-slate-200">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Reset Sale Timer (Hours)</label>
+              <input type="number" id="setting-timer-hours" value="4" class="w-full text-xs p-2.5 rounded-lg border border-slate-200">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Express Delivery Cutoff</label>
+              <input type="text" value="06:00 PM" class="w-full text-xs p-2.5 rounded-lg border border-slate-200">
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <button onclick="resetDemoData()" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-lg transition">
+              Reset All Inventory & Orders to Default
+            </button>
+            <button onclick="saveStoreSettings()" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition shadow-sm">
+              Save Settings
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= ADD / EDIT PRODUCT MODAL ================= -->
+  <div id="product-modal" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target === this) closeProductModal()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full modal-content p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        <h3 class="text-sm font-extrabold text-slate-900" id="product-modal-title">Add New Flash Product</h3>
+        <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <form onsubmit="saveProduct(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Product Title</label>
+          <input type="text" id="p-title" required placeholder="e.g. Apple MacBook Pro M4 16-inch" class="w-full p-2.5 rounded-lg border border-slate-200">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Category</label>
+            <select id="p-category" class="w-full p-2.5 rounded-lg border border-slate-200">
+              <option value="laptops">Laptops</option>
+              <option value="phones">Phones</option>
+              <option value="audio">Audio</option>
+              <option value="tv">4K TVs</option>
+              <option value="appliances">Appliances</option>
+              <option value="gaming">Gaming</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Brand</label>
+            <input type="text" id="p-brand" required placeholder="Apple, Sony, etc." class="w-full p-2.5 rounded-lg border border-slate-200">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Flash Sale Price (₹)</label>
+            <input type="number" id="p-price" required placeholder="89990" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">MRP Original (₹)</label>
+            <input type="number" id="p-mrp" required placeholder="119990" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Total Stock Allocation</label>
+            <input type="number" id="p-stock" required value="40" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Stock Claimed</label>
+            <input type="number" id="p-claimed" required value="10" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Image URL</label>
+          <input type="url" id="p-image" required placeholder="https://images.unsplash.com/..." class="w-full p-2.5 rounded-lg border border-slate-200">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Overview Description</label>
+          <textarea id="p-overview" rows="2" placeholder="Brief technical summary..." class="w-full p-2.5 rounded-lg border border-slate-200"></textarea>
+        </div>
+
+        <div class="pt-4 flex gap-3">
+          <button type="button" onclick="closeProductModal()" class="flex-1 py-2.5 border border-slate-200 rounded-lg font-bold">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg font-bold">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Admin Scripts -->
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171715">
+  <meta name="description" content="Explore STRIDE Athletics running, training, and lifestyle footwear. Find your next pair in the latest rotation.">
+  <title>STRIDE Athletics | Performance Footwear</title>
+  <link rel="icon" href="assets/stride-mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/motion-campaign.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="assets/roboto-900italic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="/catalog-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 49 30"><path fill="currentColor" stroke="none" d="M0 24 22 4h12L12 24H0Zm15 0L37 4h12L27 24H15Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.1"/><path d="m16 16 4.8 4.8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.2 4.8a5.3 5.3 0 0 0-7.5 0l-.7.7-.7-.7a5.3 5.3 0 0 0-7.5 7.5L12 20.5l8.2-8.2a5.3 5.3 0 0 0 0-7.5Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.8 7.5h14.4l1 13H3.8l1-13Z"/><path d="M8.7 8V6a3.3 3.3 0 0 1 6.6 0v2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6m-10 0h10v10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h12v11H10M14.5 10h4l3 3v4h-2.8M3 17h1.6"/><circle cx="7" cy="17" r="2.2"/><circle cx="16.5" cy="17" r="2.2"/></symbol>
+  </svg>
+  <aside class="announcement"><button data-info="shipping"><svg class="icon"><use href="#i-truck"/></svg>Free shipping on orders $150+</button></aside>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="STRIDE Athletics home"><svg class="brand-mark"><use href="#i-mark"/></svg><span>STRIDE</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop/new">New Arrivals</a><a href="#shop/running">Running</a><a href="#shop/training">Training</a><a href="#shop/lifestyle">Lifestyle</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-button" data-open="search" aria-label="Search footwear"><svg class="icon"><use href="#i-search"/></svg></button>
+        <button class="icon-button" data-open="favorites" aria-label="Open favorites"><svg class="icon"><use href="#i-heart"/></svg><span class="count" id="saved-count" hidden></span></button>
+        <button class="icon-button" data-open="bag" aria-label="Open shopping bag"><svg class="icon"><use href="#i-bag"/></svg><span class="count" id="bag-count" hidden></span></button>
+        <button class="icon-button mobile-menu" data-open="menu" aria-label="Open navigation menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home-view">
+      <section class="hero" aria-labelledby="campaign-title">
+        <img class="hero-img" src="assets/motion-campaign.webp" alt="Cream Velocity R1 running shoe with black side stripes and an ember heel, suspended over an orange running track." fetchpriority="high">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="campaign-label"><span class="campaign-dash"></span>VELOCITY R1 COLLECTION</div>
+            <h1 id="campaign-title">MADE FOR<br>MOTION<span>.</span></h1>
+            <p>Light on your feet. Ready for the long run.</p>
+            <button class="button hero-button" data-product="velocity-r1">Shop Velocity R1 <svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <section class="shelf content-width" aria-labelledby="trending-title">
+        <div class="section-head"><h2 id="trending-title">Trending Now</h2><a class="text-link" href="#shop/all">Shop all <svg class="icon"><use href="#i-diagonal"/></svg></a></div>
+        <div class="product-grid" id="featured-grid"></div>
+      </section>
+      <section class="collections content-width" aria-labelledby="collection-title">
+        <div class="section-head"><h2 id="collection-title">Shop by Activity</h2></div>
+        <div class="collection-grid" id="collection-grid"></div>
+      </section>
+    </div>
+    <section id="catalog-view" class="catalog content-width" hidden aria-labelledby="catalog-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Footwear</span></nav>
+      <div class="catalog-heading"><h1 id="catalog-title">All Footwear</h1><span id="catalog-count"></span></div>
+      <div class="catalog-controls"><nav aria-label="Filter footwear" id="filters" class="filters"></nav><label class="sort">Sort by <select id="sort"><option value="featured">Featured</option><option value="ascending">Price: low to high</option><option value="descending">Price: high to low</option><option value="name">Name: A to Z</option></select></label></div>
+      <div class="product-grid" id="catalog-grid"></div>
+    </section>
+  </main>
+  <footer><div class="footer-inner content-width">
+    <a class="brand" href="#home" aria-label="STRIDE Athletics home"><svg class="brand-mark"><use href="#i-mark"/></svg><span>STRIDE</span></a>
+    <nav aria-label="Store information"><button data-info="shipping">Shipping &amp; returns</button><button data-info="size">Size guide</button><button data-info="about">About STRIDE</button><a id="admin-link" href="/admin" hidden>Store admin</a></nav>
+    <small>© 2026 STRIDE Athletics</small>
+  </div></footer>
+  <dialog id="panel" aria-labelledby="panel-title"><div id="panel-content"></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

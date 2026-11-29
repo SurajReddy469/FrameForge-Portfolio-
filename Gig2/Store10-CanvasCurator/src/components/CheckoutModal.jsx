@@ -36,7 +36,7 @@ export default function CheckoutModal({ isOpen, onClose, cart, totalAmount, onOr
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'curator@guggenheim-patrons.org',
+      email: 'demo@example.invalid',
       firstName: 'Julian',
       lastName: 'Vane',
       address: '1080 Fifth Avenue, Floor 18',

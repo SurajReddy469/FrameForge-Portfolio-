@@ -1,4 +1,4 @@
-import dotenv from 'dotenv';
+﻿import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 import Property from '../models/Property.js';
@@ -10,7 +10,7 @@ const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/20
 
 const sampleUsers = [
   {
-    name: 'FrameForge Admin',
+    name: 'FStack Admin',
     email: 'admin@urbannest.com',
     password: process.env.SEED_ADMIN_PASSWORD,
     role: 'admin',

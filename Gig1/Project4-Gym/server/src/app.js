@@ -1,4 +1,4 @@
-require('dotenv').config();
+﻿require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
@@ -37,7 +37,7 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
     service: 'FitPulse Gym Management & Interactive Class Booking Platform API',
-    brand: 'FrameForge Portfolio',
+    brand: 'FStack Portfolio',
     environment: process.env.NODE_ENV || 'development',
     timestamp: new Date().toISOString()
   });

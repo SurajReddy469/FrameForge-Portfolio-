@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7ef">
+<meta name="description" content="FStack by Chikku Reddy — Web development studio featuring live websites and digital storefronts.">
+<title>Contact — FStack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>if(localStorage.getItem("fstack.theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
+<link rel="stylesheet" href="fstack.css">
+</head>
+<body id="top">
+<div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="Suraj-Portfolio.html" aria-label="FStack home"><span class="brand-mark" aria-hidden="true">F<span>.</span></span>FStack</a>
+  <nav aria-label="Main navigation"><a href="Suraj-Portfolio.html">Home</a><a href="work.html">Work</a><a href="cases.html">Case Studies</a><a href="services.html">Services</a><a href="about.html">About</a><a href="reviews.html">Reviews</a><a class="nav-cta" href="contact.html" aria-current="page">Contact</a></nav>
+</header>
+<main id="main">
+<section class="wrap page-banner"><p class="eyebrow"><i></i>Get in Touch</p><h1>Start a <em>project.</em></h1><p>Share your goals, budget, and timeline below—or reach out directly for a fast response.</p></section>
+<section class="wrap contact-grid">
+  <aside class="contact-aside">
+    <div class="contact-card">
+      <span class="avail-pill"><i></i>Replies within 4 hours</span>
+      <h2 style="font:500 32px/1.1 var(--serif);margin:14px 0 8px">Direct studio contact</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:14px">Prefer email or quick chat? Copy Chikku’s email or ask the FStack assistant for a live build recommendation.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <button type="button" class="text-link" id="copy-email-btn">surajreddychalamalla@gmail.com (Click to copy)</button>
+        <button type="button" class="btn-outline" id="contact-open-chat" style="padding:9px 15px;font-size:13px">Chat with Ask FStack ↗</button>
+      </div>
+    </div>
+    <div class="contact-card">
+      <span class="mini">What happens next</span>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6">1. You send your brief.<br>2. Chikku replies with a clear scope, fixed timeline, and live demo plan.<br>3. We launch in 5–10 days.</p>
+    </div>
+  </aside>
+  <div class="contact-card">
+    <form id="inline-brief-form">
+      <div class="form-pair">
+        <label>Your name<input name="name" autocomplete="name" required maxlength="80" placeholder="Alex Morgan"></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="alex@brand.com"></label>
+      </div>
+      <label>Website type
+        <select name="kind">
+          <option>Online store</option>
+          <option>Business website</option>
+          <option>Interactive product website</option>
+          <option>Full-stack web app &amp; admin</option>
+        </select>
+      </label>
+      <div style="font-size:13px;font-weight:650">Estimated budget</div>
+      <div class="pill-group" role="group" aria-label="Estimated budget" data-pill-group="budget">
+        <button type="button" class="choice-pill" aria-pressed="false">&lt; $500</button>
+        <button type="button" class="choice-pill" aria-pressed="true">$500 – $1,500</button>
+        <button type="button" class="choice-pill" aria-pressed="false">$1,500+</button>
+      </div>
+      <div style="font-size:13px;font-weight:650">Target timeline</div>
+      <div class="pill-group" role="group" aria-label="Target timeline" data-pill-group="timeline">
+        <button type="button" class="choice-pill" aria-pressed="true">ASAP (5–7 days)</button>
+        <button type="button" class="choice-pill" aria-pressed="false">2–3 weeks</button>
+        <button type="button" class="choice-pill" aria-pressed="false">Flexible</button>
+      </div>
+      <label>Project details<textarea name="goals" id="inline-goals" rows="4" required maxlength="1500" placeholder="Tell Chikku what you want visitors to see or do..."></textarea><div class="char-count" id="inline-char-count">0 / 1500</div></label>
+      <div class="form-actions">
+        <button class="btn solid" type="submit">Send project brief ↗</button>
+        <button class="text-link" type="button" id="inline-copy-brief">Copy brief</button>
+      </div>
+      <div class="brief-receipt" id="inline-receipt" hidden role="status">
+        <strong>Brief ready ✓</strong>
+        <p id="inline-receipt-text" style="font-size:13px;color:var(--muted);margin:6px 0 0"></p>
+      </div>
+    </form>
+  </div>
+</section>
+<section class="wrap faq-list">
+  <p class="eyebrow" style="margin-bottom:14px"><i></i>Frequently asked</p>
+  <details class="faq-item" open><summary>How quickly can a website be launched?</summary><p>Editorial sites and storefronts typically ship in 5–10 days, while full-stack web apps with custom admin consoles take 2–3 weeks.</p></details>
+  <details class="faq-item"><summary>Do I get a store or content admin dashboard?</summary><p>Yes—builds like Muse Dept. and STRIDE Athletics include dedicated owner consoles to manage products, inventory, and orders.</p></details>
+  <details class="faq-item"><summary>Can you host and deploy it for me?</summary><p>Yes, every project is ready for Vercel, Cloudflare Pages/Workers, or your preferred custom domain.</p></details>
+</section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="Suraj-Portfolio.html"><span class="brand-mark" aria-hidden="true">F<span>.</span></span>FStack</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<dialog id="brief-dialog" aria-labelledby="brief-title">
+  <div class="dialog-bar"><div><span class="mini">Project enquiry</span><h2 id="brief-title">Tell me about your project.</h2></div><button type="button" class="close" aria-label="Close enquiry" data-close>×</button></div>
+  <form id="brief-form">
+    <div class="form-pair"><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label>Your email<input name="email" type="email" autocomplete="email" required maxlength="150"></label></div>
+    <label>Website type<select name="kind"><option>Business website</option><option>Online store</option><option>Interactive product website</option><option>Something else</option></select></label>
+    <label>Project details<textarea name="goals" id="brief-goals" rows="4" required maxlength="1500" placeholder="What would you like visitors to see or do?"></textarea><div class="char-count" id="char-count">0 / 1500</div></label>
+    <p class="form-note">Your draft opens in your email app, where you can review and send it to Chikku.</p>
+    <div class="form-actions"><button class="btn solid" type="submit">Open email draft ↗</button><button class="text-link" type="button" id="copy-brief">Copy brief</button></div>
+    <p id="form-status" role="status"></p>
+    <a class="form-email" href="mailto:surajreddychalamalla@gmail.com">surajreddychalamalla@gmail.com</a>
+  </form>
+</dialog>
+<dialog id="preview-dialog" aria-labelledby="preview-title">
+  <div class="dialog-bar"><div><span class="mini">Interactive preview</span><h2 id="preview-title">Live preview</h2></div><div class="preview-bar-tools"><button class="vp-btn" type="button" id="preview-prev" aria-label="Previous project">← Prev</button><button class="vp-btn" type="button" id="preview-next" aria-label="Next project">Next →</button><button class="vp-btn" type="button" data-vp="100%" aria-pressed="true">Desktop</button><button class="vp-btn" type="button" data-vp="768px" aria-pressed="false">Tablet</button><button class="vp-btn" type="button" data-vp="390px" aria-pressed="false">Mobile</button><a class="vp-btn" id="preview-external" href="#" target="_blank" rel="noopener">New tab ↗</a><button type="button" class="close" aria-label="Close preview" data-close>×</button></div></div>
+  <div class="preview-stage"><iframe class="preview-frame" id="preview-frame" title="Website live preview"></iframe></div>
+</dialog>
+<script src="fstack.js"></script>
+</body>
+</html>

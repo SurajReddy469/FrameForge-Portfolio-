@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#171715">
+  <title>Store overview | STRIDE Admin</title>
+  <link rel="icon" href="/assets/stride-mark.svg"><link rel="stylesheet" href="/admin.css"><script defer src="/admin.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to workspace</a>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 49 30"><path fill="currentColor" stroke="none" d="M0 24 22 4h12L12 24H0Zm15 0L37 4h12L27 24H15Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4.8 7.5h14.4l1 13H3.8l1-13Z"/><path d="M8.7 8V6a3.3 3.3 0 0 1 6.6 0v2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6m-10 0h10v10"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 4 4M3 21l4.5-.9 13-13a2.8 2.8 0 0 0-4-4l-13 13L3 21Z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.1"/><path d="m16 16 4.8 4.8"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3Zm4 5h6m-6 4h6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+</svg>
+<div class="workspace">
+  <aside class="sidebar" id="sidebar">
+    <a href="#overview" class="brand" aria-label="STRIDE overview"><svg><use href="#mark"/></svg><span>STRIDE</span></a>
+    <div class="workspace-label">STORE ADMIN</div>
+    <nav aria-label="Admin navigation"><a href="#overview"><svg><use href="#grid"/></svg>Overview</a><a href="#products"><svg><use href="#box"/></svg>Products</a><a href="#orders"><svg><use href="#bag"/></svg>Demo orders</a></nav>
+    <div class="sidebar-bottom"><span class="owner-icon">S</span><div><strong>STRIDE Athletics</strong><small>Store owner</small></div></div>
+  </aside>
+  <button class="scrim" id="scrim" aria-label="Close navigation" hidden></button>
+  <div class="main-column">
+    <header class="topbar"><div><button class="iconbtn mobile" id="menu-toggle" aria-label="Open admin navigation" aria-controls="sidebar" aria-expanded="false"><svg><use href="#menu"/></svg></button><span>Workspace</span><b>/</b><strong id="crumb">Overview</strong></div><a class="view-store" href="/">View storefront <svg><use href="#external"/></svg></a></header>
+    <main id="content" tabindex="-1">
+      <div class="page-heading"><div><p id="date-line"></p><h1 id="title">Store overview</h1></div><button class="button primary" data-add><svg><use href="#plus"/></svg>Add product</button></div>
+      <p id="load-status" role="status">Loading store data…</p>
+      <div id="screen"></div>
+    </main>
+  </div>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+<div id="notice" role="status"></div>
+</body></html>

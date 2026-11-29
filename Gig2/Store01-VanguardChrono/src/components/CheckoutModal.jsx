@@ -48,7 +48,7 @@ export default function CheckoutModal({ isOpen, onClose, cart, totalAmount, onOr
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'collector.geneva@example.ch',
+      email: 'demo@example.invalid',
       firstName: 'Henri',
       lastName: 'de Saint-Germain',
       address: 'Quai du Mont-Blanc 19',
@@ -202,7 +202,7 @@ export default function CheckoutModal({ isOpen, onClose, cart, totalAmount, onOr
                 <input
                   id="em"
                   type="email"
-                  placeholder="client@residence.com"
+                  placeholder="demo@example.invalid"
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}

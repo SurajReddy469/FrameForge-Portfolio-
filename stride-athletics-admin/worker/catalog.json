@@ -1,0 +1,62 @@
+[
+  {
+    "id": "velocity-r1",
+    "name": "Velocity R1",
+    "category": "Running",
+    "type": "Road Running Shoes",
+    "color": "Chalk / Ember",
+    "chip": "#eee5d6",
+    "price": 145,
+    "tag": "New Arrival",
+    "isNew": true,
+    "description": "An airy mesh upper meets a sculpted foam sole. Made for smooth transitions from your first stride to the last mile.",
+    "image": "/assets/velocity-r1.webp",
+    "active": true,
+    "revision": 0
+  },
+  {
+    "id": "court-01",
+    "name": "Court 01",
+    "category": "Lifestyle",
+    "type": "Lifestyle Shoes",
+    "color": "Bone / Forest",
+    "chip": "#38644d",
+    "price": 110,
+    "tag": "Best Seller",
+    "description": "A low-profile court silhouette in smooth leather and soft suede. A gum outsole brings a classic finish to an everyday pair.",
+    "image": "/assets/court-01.webp",
+    "active": true,
+    "isNew": false,
+    "revision": 0
+  },
+  {
+    "id": "drift-02",
+    "name": "Drift 02",
+    "category": "Running",
+    "type": "Sportstyle Running Shoes",
+    "color": "Silver / Slate",
+    "chip": "#9aa8bb",
+    "price": 135,
+    "tag": "",
+    "isNew": true,
+    "description": "Layered silver panels and breathable blue mesh give this retro-inspired runner its distinctive shape. Soft cushioning keeps it easy underfoot.",
+    "image": "/assets/drift-02.webp",
+    "active": true,
+    "revision": 0
+  },
+  {
+    "id": "axis-trainer",
+    "name": "Axis Trainer",
+    "category": "Training",
+    "type": "Training Shoes",
+    "color": "Black / Graphite",
+    "chip": "#353534",
+    "price": 125,
+    "tag": "",
+    "description": "A grounded base and a structured knit upper support your training rotation. The tonal black finish moves easily from the gym to the street.",
+    "image": "/assets/axis-trainer.webp",
+    "active": true,
+    "isNew": false,
+    "revision": 0
+  }
+]

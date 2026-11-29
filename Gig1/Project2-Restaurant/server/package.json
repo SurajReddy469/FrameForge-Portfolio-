@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "gourmethaven-server",
   "version": "1.0.0",
-  "description": "GourmetHaven Fine Dining Restaurant API - FrameForge Portfolio Gig 1 Project 2",
+  "description": "GourmetHaven Fine Dining Restaurant API - FStack Portfolio Gig 1 Project 2",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

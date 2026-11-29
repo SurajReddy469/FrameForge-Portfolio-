@@ -7,7 +7,6 @@ import Hero from './components/Hero';
 import InPageTypingTestArena from './components/InPageTypingTestArena';
 import KeyboardCatalog from './components/KeyboardCatalog';
 import SwitchSoundTester from './components/SwitchSoundTester';
-import KeyCraftLiveToast from './components/KeyCraftLiveToast';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import ProductDetailModal from './components/ProductDetailModal';
@@ -96,8 +95,6 @@ export default function App() {
         <SwitchSoundTester />
       </main>
 
-      {/* Live Cleanroom Telemetry Toast */}
-      <KeyCraftLiveToast />
 
       {/* Munich Engineering Footer */}
       <Footer />

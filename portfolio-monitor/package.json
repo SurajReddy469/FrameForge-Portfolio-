@@ -1,0 +1,14 @@
+{
+  "name": "fstack-portfolio-monitor",
+  "version": "1.0.0",
+  "description": "24/7 autonomous watchdog agent and local live monitoring dashboard for FStack Portfolio.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/discovery.js && node --check src/probe.js && node --check src/agent.js && node --check src/server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

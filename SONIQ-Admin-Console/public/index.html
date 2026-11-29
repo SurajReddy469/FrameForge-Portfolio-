@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e0d">
+  <title>SONIQ Ops — Store operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e0d;
+      --side: #0d100f;
+      --panel: #111514;
+      --panel-2: #151a18;
+      --panel-3: #1a201d;
+      --line: #252d29;
+      --line-soft: #1d2421;
+      --text: #f2f5f1;
+      --muted: #8e9992;
+      --muted-2: #68736c;
+      --accent: #c7f36b;
+      --accent-dark: #9fce45;
+      --mint: #80d8bd;
+      --blue: #91b9ff;
+      --amber: #efbf70;
+      --red: #f18477;
+      --shadow: 0 16px 48px rgba(0,0,0,.22);
+      --display: 'Manrope', 'DM Sans', sans-serif;
+      --body: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f5f1;
+      --side: #fbfcfa;
+      --panel: #ffffff;
+      --panel-2: #f7f9f6;
+      --panel-3: #eef2ec;
+      --line: #dce3db;
+      --line-soft: #e7ece5;
+      --text: #172019;
+      --muted: #667269;
+      --muted-2: #869188;
+      --accent: #7da832;
+      --accent-dark: #618a20;
+      --mint: #287c60;
+      --blue: #366bb7;
+      --amber: #aa6b17;
+      --red: #b6473a;
+      --shadow: 0 16px 48px rgba(20,35,23,.08);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+    body { min-height: 100vh; margin: 0; display: flex; background: var(--bg); color: var(--text); font: 14px/1.5 var(--body); }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .sidebar { width: 254px; min-height: 100vh; flex: 0 0 254px; display: flex; flex-direction: column; background: var(--side); border-right: 1px solid var(--line); position: relative; z-index: 5; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 23px 20px 21px; border-bottom: 1px solid var(--line-soft); }
+    .brand-mark { height: 36px; width: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--accent); color: #1b2510; font: 800 20px var(--display); box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .brand-name { font: 800 14px var(--display); letter-spacing: .06em; }
+    .brand-sub { display: block; margin-top: 2px; color: var(--muted); font: 10px var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+    .workspace { margin: 17px 14px 16px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; display: flex; align-items: center; gap: 10px; background: var(--panel); }
+    .workspace-glyph { height: 30px; width: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--panel-3); color: var(--accent); font-size: 13px; }
+    .workspace-copy { min-width: 0; flex: 1; }
+    .workspace-copy strong { display: block; font-size: 11px; font-weight: 700; }
+    .workspace-copy small { color: var(--muted); font-size: 10px; }
+    .workspace-more { color: var(--muted); font-size: 16px; }
+    .nav-label { padding: 8px 20px 9px; color: var(--muted-2); font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 4px; padding: 0 11px; }
+    .nav-item { min-height: 41px; border: 1px solid transparent; border-radius: 9px; padding: 0 10px; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 11px; text-align: left; transition: background .16s ease, border-color .16s ease, color .16s ease; }
+    .nav-item:hover { background: var(--panel-2); color: var(--text); }
+    .nav-item.active { color: var(--text); background: var(--panel-2); border-color: var(--line); box-shadow: inset 2px 0 var(--accent); }
+    .nav-icon { width: 20px; height: 20px; flex: 0 0 20px; display: grid; place-items: center; border-radius: 6px; color: var(--muted); font-size: 15px; }
+    .nav-item.active .nav-icon { color: var(--accent); }
+    .nav-text { flex: 1; font-size: 12px; font-weight: 600; }
+    .nav-count { border-radius: 5px; padding: 2px 6px; color: var(--muted); background: var(--panel-3); font: 10px var(--mono); }
+    .nav-status { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 65%, transparent); }
+    .sidebar-bottom { margin-top: auto; padding: 15px 14px; border-top: 1px solid var(--line-soft); }
+    .demo-note { display: flex; gap: 9px; align-items: flex-start; margin: 0 4px 14px; padding: 10px; border: 1px solid var(--line-soft); border-radius: 9px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .demo-note b { color: var(--accent); font: 10px var(--mono); letter-spacing: .07em; display: block; margin-bottom: 3px; }
+    .demo-note-mark { color: var(--accent); font-size: 14px; line-height: 1.3; }
+    .user-card { display: flex; align-items: center; gap: 10px; padding: 5px 4px; }
+    .avatar { width: 33px; height: 33px; display: grid; place-items: center; flex: 0 0 33px; border-radius: 50%; background: linear-gradient(140deg, #d3ed9a, #628a56); color: #162017; font-size: 11px; font-weight: 700; }
+    .user-copy { min-width: 0; flex: 1; }
+    .user-copy strong { display: block; font-size: 11px; }
+    .user-copy small { color: var(--muted); font-size: 10px; }
+    .user-menu { color: var(--muted); }
+
+    .main { flex: 1; min-width: 0; min-height: 100vh; }
+    .topbar { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 31px; border-bottom: 1px solid var(--line-soft); background: color-mix(in srgb, var(--bg) 84%, transparent); position: sticky; top: 0; z-index: 4; backdrop-filter: blur(16px); }
+    .crumbs { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    .crumbs strong { color: var(--text); font-weight: 600; }
+    .crumb-sep { color: var(--muted-2); }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .system-chip, .icon-button, .store-link, .button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; }
+    .system-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; color: var(--muted); font-size: 10px; }
+    .system-chip .nav-status { width: 6px; height: 6px; }
+    .icon-button { width: 35px; height: 35px; display: grid; place-items: center; cursor: pointer; font-size: 14px; transition: border .15s ease, background .15s ease; }
+    .icon-button:hover, .store-link:hover, .button.secondary:hover { background: var(--panel-3); border-color: var(--muted-2); }
+    .store-link { min-height: 35px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; color: var(--text); font-size: 11px; font-weight: 600; }
+    .store-link span:last-child { color: var(--accent); }
+    .page-wrap { width: min(100%, 1510px); margin: 0 auto; padding: 31px 32px 54px; }
+    .view { display: none; }
+    .view.active { display: block; animation: appear .18s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 23px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; color: var(--muted); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow-line { width: 17px; height: 1px; background: var(--accent); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font: 700 clamp(24px, 2.25vw, 31px)/1.18 var(--display); letter-spacing: -.045em; }
+    .page-heading p { margin-top: 7px; color: var(--muted); font-size: 12px; }
+    .heading-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .button { min-height: 36px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; color: var(--text); font-size: 11px; font-weight: 600; transition: .16s ease; }
+    .button.primary { background: var(--accent); color: #17200f; border-color: var(--accent); }
+    .button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .button.secondary { background: var(--panel); }
+    .button.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+    .button:disabled { cursor: not-allowed; opacity: .4; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .metric { min-width: 0; position: relative; overflow: hidden; padding: 16px 17px 14px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, var(--panel), color-mix(in srgb, var(--panel) 68%, var(--bg))); }
+    .metric-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .metric-icon { height: 27px; width: 27px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--accent); font-size: 13px; }
+    .metric-value { margin-top: 10px; font: 700 clamp(22px, 2.1vw, 29px)/1.15 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .metric-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 10px; }
+    .delta { color: var(--accent); font: 10px var(--mono); }
+    .delta.neutral { color: var(--blue); }
+    .spark { height: 19px; width: 64px; flex: 0 0 64px; }
+    .spark path { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+    .card-pad { padding: 18px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .card-title { font: 700 13px var(--display); letter-spacing: -.01em; }
+    .card-subtitle { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .card-link { color: var(--accent); font-size: 10px; font-weight: 600; cursor: pointer; border: 0; background: transparent; }
+    .overview-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(275px, .85fr); gap: 13px; margin-bottom: 13px; }
+    .revenue-card { padding: 18px 18px 13px; }
+    .range-switch { display: flex; padding: 3px; border-radius: 7px; background: var(--panel-2); border: 1px solid var(--line-soft); }
+    .range-switch button { min-height: 25px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; font: 10px var(--mono); }
+    .range-switch button.active { background: var(--panel-3); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.16); }
+    .chart-meta { display: flex; align-items: baseline; gap: 10px; margin: 1px 0 7px; }
+    .chart-total { font: 700 23px var(--display); letter-spacing: -.04em; }
+    .chart-change { color: var(--accent); font: 10px var(--mono); }
+    .chart-container { position: relative; width: 100%; height: 205px; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .chart-axis { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; color: var(--muted-2); font: 9px var(--mono); }
+    .feed-card { padding: 18px 17px 11px; }
+    .live-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .event-feed { display: grid; }
+    .event-row { display: grid; grid-template-columns: 28px minmax(0,1fr) auto; gap: 9px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+    .event-row:last-child { border-bottom: 0; }
+    .event-icon { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--panel-2); color: var(--accent); font-size: 11px; }
+    .event-text { color: var(--text); font-size: 10px; line-height: 1.45; }
+    .event-time { white-space: nowrap; color: var(--muted-2); font: 9px var(--mono); padding-top: 2px; }
+    .lower-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(270px,.85fr); gap: 13px; }
+    .table-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+    .table-card .card-head { padding: 16px 17px 0; margin-bottom: 12px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { padding: 10px 14px; color: var(--muted-2); background: var(--panel-2); border-block: 1px solid var(--line-soft); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); color: var(--muted); font-size: 10px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: color-mix(in srgb, var(--panel-2) 72%, transparent); }
+    td strong { color: var(--text); font-weight: 600; }
+    .order-id { color: var(--accent); font: 10px var(--mono); }
+    .status { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 20px; padding: 3px 7px; color: var(--muted); font: 9px var(--mono); }
+    .status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status.calibrating { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 28%, var(--line)); }
+    .status.qc-approved { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 28%, var(--line)); }
+    .status.dispatched { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 28%, var(--line)); }
+    .status.delivered { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 26%, var(--line)); }
+    .admin-select { min-height: 27px; max-width: 135px; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; background: var(--panel-2); color: var(--text); font-size: 10px; }
+    .stock-card { padding: 17px; }
+    .stock-line { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+    .stock-line:last-child { border-bottom: 0; }
+    .stock-swatch { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--muted); background: var(--panel-2); font-size: 10px; }
+    .stock-label { min-width: 0; flex: 1; }
+    .stock-label strong { display: block; font-size: 10px; }
+    .stock-label small { color: var(--muted); font-size: 9px; }
+    .stock-number { text-align: right; font: 11px var(--mono); }
+    .stock-number.low { color: var(--amber); }
+    .stock-number small { display: block; margin-top: 2px; color: var(--muted-2); font: 8px var(--mono); }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line-soft); padding-top: 12px; margin-top: 6px; color: var(--muted); font-size: 9px; }
+
+    .data-card { margin-top: 13px; }
+    .table-toolbar { padding: 0 16px 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .search-input { width: min(260px, 100%); min-height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; outline: none; background: var(--panel-2); color: var(--text); font-size: 11px; }
+    .search-input:focus, input:focus, select:focus { border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 14%, transparent); }
+    .inventory-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 14px; }
+    .inventory-stat { padding: 15px 16px; }
+    .inventory-stat span { color: var(--muted); font-size: 10px; }
+    .inventory-stat strong { display: block; margin-top: 5px; font: 700 21px var(--display); }
+    .inventory-stat small { color: var(--muted-2); font-size: 9px; }
+    .stock-state { font: 9px var(--mono); }
+    .stock-state.good { color: var(--accent); }
+    .stock-state.watch { color: var(--amber); }
+    .stock-actions { display: flex; align-items: center; gap: 5px; }
+    .stock-actions .button { min-height: 27px; padding: 0 7px; font-size: 9px; }
+
+    .qa-banner { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 19px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(ellipse at 90% 0, color-mix(in srgb, var(--accent) 11%, var(--panel)), var(--panel) 53%); }
+    .qa-banner h2 { font: 700 19px var(--display); letter-spacing: -.03em; }
+    .qa-banner p { margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .qa-stat { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 9px; background: color-mix(in srgb, var(--panel) 70%, transparent); }
+    .qa-stat strong { display: block; font: 700 18px var(--display); }
+    .qa-stat small { color: var(--muted); font: 9px var(--mono); }
+    .lab-stage { padding: 20px 20px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .lab-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+    .lab-heading h2 { font: 700 14px var(--display); }
+    .lab-heading p { margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .lab-readout { color: var(--accent); font: 10px var(--mono); }
+    .lab-bars-wrap { height: 150px; display: flex; align-items: flex-end; justify-content: center; gap: clamp(3px, 1vw, 8px); padding: 15px 2px 0; border-bottom: 1px solid var(--line); margin: 8px 0 13px; }
+    .lab-bar { max-width: 13px; flex: 1; height: 15%; border-radius: 4px 4px 0 0; background: linear-gradient(0deg, color-mix(in srgb, var(--accent) 48%, transparent), var(--accent)); transition: height .08s ease; }
+    .lab-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .lab-axis { color: var(--muted-2); font: 9px var(--mono); }
+    .benchmark-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 13px; }
+    .benchmark { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .benchmark small { color: var(--muted); font-size: 9px; }
+    .benchmark strong { display: block; margin-top: 6px; font: 700 17px var(--display); }
+
+    .campaign-layout { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(280px,.8fr); gap: 13px; }
+    .coupon-list { display: grid; gap: 9px; }
+    .coupon-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--line-soft); border-radius: 9px; background: var(--panel-2); }
+    .coupon-code { color: var(--accent); font: 500 13px var(--mono); letter-spacing: .04em; }
+    .coupon-meta { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .form-card { padding: 18px; }
+    .form-card label { display: block; margin: 14px 0 6px; color: var(--muted); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .form-card input { width: 100%; min-height: 37px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-2); color: var(--text); }
+    .form-card .button { width: 100%; margin-top: 16px; }
+    .system-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .system-card { padding: 16px; }
+    .system-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 10px; }
+    .system-value { margin-top: 13px; font: 700 22px var(--display); }
+    .system-ok { margin-top: 7px; display: flex; align-items: center; gap: 6px; color: var(--accent); font-size: 10px; }
+    .system-details { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; display: grid; gap: 9px; }
+    .detail-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; }
+    .detail-row strong { color: var(--text); font: 10px var(--mono); }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 20; padding: 11px 15px; background: var(--panel-3); border: 1px solid var(--line); border-radius: 9px; color: var(--text); font-size: 11px; box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); pointer-events: none; transition: .22s ease; }
+    .toast.show { opacity: 1; transform: none; }
+    .muted { color: var(--muted); }
+
+    @media (max-width: 1100px) {
+      .sidebar { width: 225px; flex-basis: 225px; }
+      .page-wrap { padding: 25px 22px 42px; }
+      .topbar { padding-inline: 22px; }
+      .overview-grid { grid-template-columns: minmax(0,1.35fr) minmax(250px,.9fr); }
+      .metric { padding: 14px; }
+    }
+    @media (max-width: 860px) {
+      body { display: block; }
+      .sidebar { width: 100%; min-height: 0; height: auto; position: relative; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { padding: 12px 17px; border-bottom: 0; }
+      .workspace, .nav-label, .sidebar-bottom { display: none; }
+      .nav-list { display: flex; overflow-x: auto; gap: 5px; padding: 0 11px 10px; scrollbar-width: none; }
+      .nav-list::-webkit-scrollbar { display: none; }
+      .nav-item { flex: 0 0 auto; min-height: 35px; padding: 0 9px; }
+      .nav-item.active { box-shadow: inset 0 -2px var(--accent); }
+      .nav-icon { width: 17px; height: 17px; flex-basis: 17px; }
+      .nav-text { font-size: 10px; }
+      .main { min-height: calc(100vh - 99px); }
+      .topbar { min-height: 53px; padding-inline: 18px; }
+      .page-wrap { padding: 23px 18px 38px; }
+      .overview-grid { grid-template-columns: minmax(0,1.35fr) minmax(220px,.9fr); }
+      .lower-grid { grid-template-columns: minmax(0,1.3fr) minmax(225px,.9fr); }
+    }
+    @media (max-width: 650px) {
+      .topbar { gap: 8px; padding-inline: 13px; }
+      .system-chip { display: none; }
+      .store-link { width: 35px; padding: 0; justify-content: center; }
+      .store-link span:first-child { display: none; }
+      .page-wrap { padding: 20px 13px 30px; }
+      .page-heading { display: block; margin-bottom: 17px; }
+      .page-heading p { font-size: 11px; }
+      .heading-actions { margin-top: 14px; }
+      .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+      .metric { padding: 12px; }
+      .metric-value { font-size: 22px; }
+      .metric-bottom { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .spark { position: absolute; right: 10px; bottom: 12px; opacity: .8; }
+      .overview-grid, .lower-grid, .campaign-layout { grid-template-columns: minmax(0,1fr); }
+      .overview-grid { gap: 10px; }
+      .revenue-card .card-head { align-items: flex-start; flex-wrap: wrap; }
+      .feed-card { padding-bottom: 4px; }
+      .chart-container { height: 180px; }
+      .card-pad, .stock-card { padding: 15px; }
+      .inventory-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+      .inventory-stat { padding: 12px; }
+      .inventory-stat strong { font-size: 18px; }
+      .benchmark-grid, .system-grid { grid-template-columns: 1fr; }
+      .qa-banner { align-items: flex-start; flex-direction: column; }
+      .qa-stat { width: 100%; }
+      .lab-heading { flex-direction: column; }
+      .table-card .card-head { padding-inline: 13px; }
+      .table-toolbar { align-items: stretch; flex-direction: column; padding-inline: 13px; }
+      .search-input { width: 100%; }
+      .coupon-item { align-items: flex-start; flex-direction: column; }
+      .coupon-item .button { width: 100%; }
+    }
+    @media (max-width: 430px) {
+      .store-link { display: none; }
+      .topbar { min-height: 48px; }
+      .page-wrap { padding-inline: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div><div class="brand-name">SONIQ <span style="color:var(--muted)">/</span> OPS</div><span class="brand-sub">Store operations</span></div>
+    </div>
+    <div class="workspace">
+      <div class="workspace-glyph">◈</div>
+      <div class="workspace-copy"><strong>SONIQ X1 Pro</strong><small>Demo workspace</small></div>
+      <span class="workspace-more">⌄</span>
+    </div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav-list" aria-label="Dashboard sections">
+      <button class="nav-item active" data-view="overview" aria-current="page" onclick="switchView('overview')"><span class="nav-icon">⌂</span><span class="nav-text">Overview</span></button>
+      <button class="nav-item" data-view="orders" onclick="switchView('orders')"><span class="nav-icon">◷</span><span class="nav-text">Orders</span><span class="nav-count" id="orderCountBadge">4</span></button>
+      <button class="nav-item" data-view="inventory" onclick="switchView('inventory')"><span class="nav-icon">▤</span><span class="nav-text">Inventory</span></button>
+      <button class="nav-item" data-view="acoustic" onclick="switchView('acoustic')"><span class="nav-icon">◉</span><span class="nav-text">Quality lab</span><span class="nav-status" title="Within tolerance"></span></button>
+      <button class="nav-item" data-view="coupons" onclick="switchView('coupons')"><span class="nav-icon">◇</span><span class="nav-text">Promotions</span></button>
+      <button class="nav-item" data-view="system" onclick="switchView('system')"><span class="nav-icon">⌘</span><span class="nav-text">System health</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="demo-note"><span class="demo-note-mark">ⓘ</span><div><b>DEMO ENVIRONMENT</b>Numbers and activity are sample data for this storefront concept.</div></div>
+      <div class="user-card"><div class="avatar">KL</div><div class="user-copy"><strong>Dr. K. Lindqvist</strong><small>Store administrator</small></div><span class="user-menu">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs"><span>SONIQ X1 Pro</span><span class="crumb-sep">/</span><strong id="crumbTitle">Overview</strong></div>
+      <div class="top-actions">
+        <div class="system-chip"><span class="nav-status"></span><span>All systems normal</span></div>
+        <button id="adminThemeToggle" class="icon-button" aria-label="Toggle color theme" title="Toggle color theme" onclick="toggleAdminTheme()"><span id="themeIconIndicator">☼</span></button>
+        <a href="http://localhost:3000" target="_blank" rel="noreferrer" class="store-link"><span>Open storefront</span><span>↗</span></a>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+      <section id="view-overview" class="view active" aria-labelledby="overviewTitle">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>Operations snapshot <span id="todayLabel"></span></div><h1 id="overviewTitle">Your store at a glance</h1><p>Sales, fulfillment, and product quality in one place.</p></div>
+          <div class="heading-actions"><button class="button secondary" type="button" onclick="exportReport()">↓ <span>Export</span></button><button class="button primary" type="button" onclick="simulateNewOrder()">＋ Add test order</button></div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric"><div class="metric-top"><span>Gross sales</span><span class="metric-icon">↗</span></div><div class="metric-value" id="kpiGross">$148,920</div><div class="metric-bottom"><span class="delta">↑ 21.4%</span><span>vs. previous period</span><svg class="spark" viewBox="0 0 64 19" aria-hidden="true"><path d="M1 15 10 12 19 14 28 8 38 11 48 4 56 7 63 2"/></svg></div></article>
+          <article class="metric"><div class="metric-top"><span>Units dispatched</span><span class="metric-icon">▣</span></div><div class="metric-value" id="kpiUnits">512 pairs</div><div class="metric-bottom"><span class="delta neutral">Batch 04</span><span>current production run</span><svg class="spark" viewBox="0 0 64 19" aria-hidden="true"><path d="M1 13 10 14 19 10 28 12 38 5 48 8 56 4 63 3"/></svg></div></article>
+          <article class="metric"><div class="metric-top"><span>Average order value</span><span class="metric-icon">◫</span></div><div class="metric-value">$298.40</div><div class="metric-bottom"><span class="delta">↑ $49.50</span><span>studio bundle mix</span><svg class="spark" viewBox="0 0 64 19" aria-hidden="true"><path d="M1 16 10 11 19 13 28 7 38 9 48 6 56 3 63 4"/></svg></div></article>
+          <article class="metric"><div class="metric-top"><span>Quality pass rate</span><span class="metric-icon">◌</span></div><div class="metric-value">99.85%</div><div class="metric-bottom"><span class="delta">Within target</span><span>THD below 0.05%</span><svg class="spark" viewBox="0 0 64 19" aria-hidden="true"><path d="M1 9 10 8 19 9 28 7 38 8 48 5 56 6 63 4"/></svg></div></article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="card revenue-card">
+            <div class="card-head"><div><h2 class="card-title">Revenue overview</h2><p class="card-subtitle">Sales performance across your store</p></div><div class="range-switch" role="group" aria-label="Revenue chart range"><button class="active" data-range="7d" onclick="setChartRange('7d',this)">7D</button><button data-range="30d" onclick="setChartRange('30d',this)">30D</button><button data-range="90d" onclick="setChartRange('90d',this)">90D</button></div></div>
+            <div class="chart-meta"><span class="chart-total" id="chartTotal">$42,680</span><span class="chart-change" id="chartChange">↑ 12.8%</span></div>
+            <div class="chart-container"><canvas id="revenueCanvas" role="img" aria-label="Revenue trend chart"></canvas></div>
+            <div class="chart-axis" id="chartAxis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </article>
+          <article class="card feed-card">
+            <div class="card-head"><div><h2 class="card-title">Recent activity</h2><p class="card-subtitle">Latest events from this demo store</p></div><span class="live-label"><span class="nav-status"></span> Sample</span></div>
+            <div class="event-feed" id="eventFeed"></div>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <article class="table-card">
+            <div class="card-head"><div><h2 class="card-title">Recent orders</h2><p class="card-subtitle">Keep fulfillment moving</p></div><button class="card-link" onclick="switchView('orders')">View all orders&nbsp; ↗</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Item</th><th>Total</th><th>Status</th></tr></thead><tbody id="overviewOrders"></tbody></table></div>
+          </article>
+          <article class="card stock-card"><div class="card-head"><div><h2 class="card-title">Stock watch</h2><p class="card-subtitle">Items that may need a restock</p></div><button class="card-link" onclick="switchView('inventory')">Inventory&nbsp; ↗</button></div><div id="stockSummary"></div><div class="card-footer"><span>Critical stock threshold</span><strong>6 units</strong></div></article>
+        </div>
+      </section>
+
+      <section id="view-orders" class="view" aria-labelledby="ordersTitle">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>Fulfillment</div><h1 id="ordersTitle">Orders</h1><p>Track orders from quality check through delivery.</p></div><div class="heading-actions"><button class="button primary" onclick="simulateNewOrder()">＋ Add test order</button></div></div>
+        <article class="table-card data-card"><div class="card-head"><div><h2 class="card-title">All orders</h2><p class="card-subtitle" id="ordersSubtitle">4 orders in this sample workspace</p></div><span class="status dispatched">● Fulfillment active</span></div><div class="table-toolbar"><input class="search-input" id="orderSearch" type="search" placeholder="Search order or customer…" aria-label="Search orders" oninput="renderOrders()"><span class="muted" style="font-size:10px">Demo data · newest first</span></div><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Configuration</th><th>Total</th><th>Carrier</th><th>Status</th><th>Update status</th></tr></thead><tbody id="ordersTbody"></tbody></table></div></article>
+      </section>
+
+      <section id="view-inventory" class="view" aria-labelledby="inventoryTitle">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>Warehouse</div><h1 id="inventoryTitle">Inventory</h1><p>Monitor available stock across finishes and studio accessories.</p></div><div class="heading-actions"><button class="button secondary" onclick="showToast('Stock report is ready in a live integration.')">↓ Export stock</button></div></div>
+        <div class="inventory-grid"><article class="card inventory-stat"><span>Tracked SKUs</span><strong>6</strong><small>Headphones and accessories</small></article><article class="card inventory-stat"><span>Total units available</span><strong id="totalStock">137</strong><small>Shared with storefront availability</small></article><article class="card inventory-stat"><span>Restock attention</span><strong id="restockCount">1</strong><small>At or below threshold</small></article></div>
+        <article class="table-card"><div class="card-head"><div><h2 class="card-title">Warehouse stock</h2><p class="card-subtitle">Adjust sample quantities to preview inventory controls.</p></div><span class="status delivered">Warehouse online</span></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Bin</th><th>Available</th><th>Stock status</th><th>Adjust quantity</th></tr></thead><tbody id="inventoryTbody"></tbody></table></div></article>
+      </section>
+
+      <section id="view-acoustic" class="view" aria-labelledby="acousticTitle">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>Quality assurance</div><h1 id="acousticTitle">Acoustic quality lab</h1><p>Preview the X1 Pro sample frequency sweep and calibration results.</p></div><span class="status delivered">Lab within tolerance</span></div>
+        <div class="qa-banner"><div><div class="eyebrow"><span class="eyebrow-line"></span>Aachen suite 02</div><h2>Driver calibration bench</h2><p>40 mm titanium diaphragm · 20 Hz to 20 kHz sweep range</p></div><div class="qa-stat"><span class="metric-icon">◌</span><div><strong>0.048%</strong><small>Sample THD result</small></div></div></div>
+        <article class="lab-stage"><div class="lab-heading"><div><h2>Frequency sweep</h2><p>Run a short audio sweep and watch the response visualizer.</p></div><span class="lab-readout" id="sweepStatus">READY · 48 kHz</span></div><div class="lab-bars-wrap" id="labBars" aria-label="Frequency sweep response visualization"></div><div class="lab-controls"><span class="lab-axis">20 Hz&nbsp; · &nbsp;1 kHz&nbsp; · &nbsp;20 kHz</span><button class="button primary" type="button" onclick="triggerAcousticSweep()">▷ Run sample sweep</button></div></article>
+        <div class="benchmark-grid"><article class="benchmark"><small>Driver matching</small><strong>99.2%</strong></article><article class="benchmark"><small>Frequency response</small><strong>20 Hz–20 kHz</strong></article><article class="benchmark"><small>Last sample check</small><strong>Passed</strong></article></div>
+      </section>
+
+      <section id="view-coupons" class="view" aria-labelledby="couponsTitle">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>Storefront offers</div><h1 id="couponsTitle">Promotions</h1><p>Create and manage sample discount codes for the storefront concept.</p></div><span class="status delivered">Campaign tools ready</span></div>
+        <div class="campaign-layout"><article class="card card-pad"><div class="card-head"><div><h2 class="card-title">Discount codes</h2><p class="card-subtitle">Pause or reactivate a code in this demo.</p></div></div><div class="coupon-list" id="couponList"></div></article><article class="card form-card"><div class="eyebrow"><span class="eyebrow-line"></span>New campaign</div><h2 class="card-title">Create a discount code</h2><form onsubmit="createCoupon(event)"><label for="newCouponCode">Promo code</label><input type="text" id="newCouponCode" placeholder="E.G. STUDIO15" minlength="3" maxlength="24" required><label for="newCouponDiscount">Discount percentage</label><input type="number" id="newCouponDiscount" value="15" min="5" max="50" required><button type="submit" class="button primary">＋ Create code</button></form></article></div>
+      </section>
+
+      <section id="view-system" class="view" aria-labelledby="systemTitle">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>Infrastructure</div><h1 id="systemTitle">System health</h1><p>Environment status for the local storefront and operations demo.</p></div><span class="status delivered">All systems normal</span></div>
+        <div class="system-grid"><article class="card system-card"><div class="system-card-top"><span>Storefront</span><span>01</span></div><div class="system-value">Port :3000</div><div class="system-ok"><span class="nav-status"></span>Preview available</div><div class="system-details"><div class="detail-row"><span>Framework</span><strong>Next.js</strong></div><div class="detail-row"><span>Workspace</span><strong>SONIQ X1 Pro</strong></div><a class="button secondary" href="http://localhost:3000" target="_blank" rel="noreferrer">Open storefront ↗</a></div></article><article class="card system-card"><div class="system-card-top"><span>Operations dashboard</span><span>02</span></div><div class="system-value">Port :3001</div><div class="system-ok"><span class="nav-status"></span>Local preview active</div><div class="system-details"><div class="detail-row"><span>Mode</span><strong>Demo</strong></div><div class="detail-row"><span>Data source</span><strong>Sample data</strong></div><div class="detail-row"><span>Theme</span><strong>Local preference</strong></div></div></article><article class="card system-card"><div class="system-card-top"><span>Quality lab</span><span>03</span></div><div class="system-value">Within target</div><div class="system-ok"><span class="nav-status"></span>Sample calibration passed</div><div class="system-details"><div class="detail-row"><span>THD sample</span><strong>0.048%</strong></div><div class="detail-row"><span>Target</span><strong>&lt; 0.05%</strong></div><div class="detail-row"><span>Last sweep</span><strong>Demo run</strong></div></div></article></div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      try { document.documentElement.dataset.theme = localStorage.getItem('soniq-admin-theme') || 'light'; } catch (_) {}
+    })();
+
+    const state = {
+      orders: [
+        { id: 'SQ-8E49A21F', customer: 'Elena Rostova', finish: 'Midnight Black', qty: 1, total: '$312.00', method: 'DHL Express', status: 'Dispatched', time: '8m ago' },
+        { id: 'SQ-3B91C804', customer: 'Marcus Thorne', finish: 'Arctic Silver', qty: 2, total: '$533.00', method: 'Standard', status: 'QC Approved', time: '24m ago' },
+        { id: 'SQ-7D15A902', customer: 'Kenji Sato', finish: 'Sand Beige', qty: 1, total: '$298.00', method: 'DHL Express', status: 'Calibrating', time: '46m ago' },
+        { id: 'SQ-1F82D345', customer: 'Claire Dupont', finish: 'Midnight Black', qty: 1, total: '$249.00', method: 'Standard', status: 'Delivered', time: '2h ago' }
+      ],
+      stock: {
+        black: { name: 'Midnight Black', sku: 'SQ-X1P-BLK', bin: 'B4-02', count: 42, mark: '●' },
+        silver: { name: 'Arctic Silver', sku: 'SQ-X1P-SLV', bin: 'B4-08', count: 9, mark: '◐' },
+        beige: { name: 'Sand Beige', sku: 'SQ-X1P-BGE', bin: 'B4-14', count: 6, mark: '◒' },
+        stand: { name: 'Aluminum Headphone Stand', sku: 'ACC-STD-01', bin: 'ACC-01', count: 34, mark: '⌂' },
+        cable: { name: '4.4mm Balanced OFC Cable', sku: 'ACC-CBL-02', bin: 'ACC-02', count: 28, mark: '⌁' },
+        pads: { name: 'Memory-Foam Cooling Velour Cushions', sku: 'ACC-PAD-03', bin: 'ACC-03', count: 18, mark: '◍' }
+      },
+      coupons: [
+        { code: 'SONIQ10', discount: 10, uses: 142, active: true },
+        { code: 'STUDIO20', discount: 20, uses: 48, active: true },
+        { code: 'VIPPASS', discount: 15, uses: 19, active: false }
+      ]
+    };
+
+    const events = [
+      { text: 'Order SQ-8E49A21F passed acoustic burn-in (0.048% THD)', time: '2m ago', icon: '✓' },
+      { text: 'X1 Pro configured in Sand Beige with engraving', time: '5m ago', icon: '◈' },
+      { text: 'DHL Express pickup dispatched from Aachen Hub', time: '11m ago', icon: '↗' },
+      { text: 'Promo code SONIQ10 redeemed in Munich', time: '18m ago', icon: '％' }
+    ];
+    async function api(path, options = {}) {
+      let response;
+      try {
+        response = await fetch(path, { cache: 'no-store', ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } });
+      } catch (_) {
+        throw new Error('The local operations service is unavailable. Restart SONIQ Ops on port 3001.');
+      }
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'The request could not be completed.');
+      return result;
+    }
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+    }
+    async function loadStore(showFailure = false) {
+      try {
+        const snapshot = await api('/api/store');
+        if (Array.isArray(snapshot.orders)) state.orders = snapshot.orders;
+        if (snapshot.stock) state.stock = snapshot.stock;
+        if (Array.isArray(snapshot.events)) events.splice(0, events.length, ...snapshot.events);
+        renderOrders();
+        renderInventory();
+        renderEvents();
+        return true;
+      } catch (error) {
+        if (showFailure) showToast(error.message || 'Could not sync operations data.');
+        return false;
+      }
+    }
+    const series = {
+      '7d': { points: [32, 46, 41, 58, 52, 71, 86], total: '$42,680', change: '↑ 12.8%', labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] },
+      '30d': { points: [24, 36, 31, 50, 47, 66, 83, 72, 95, 84, 108, 101], total: '$148,920', change: '↑ 21.4%', labels: ['Nov 1','Nov 4','Nov 7','Nov 10','Nov 13','Nov 16','Nov 19','Nov 22'] },
+      '90d': { points: [18, 29, 25, 39, 33, 49, 56, 51, 67, 61, 78, 88], total: '$398,240', change: '↑ 18.2%', labels: ['Sep 1','Sep 12','Sep 23','Oct 4','Oct 15','Oct 26','Nov 6','Nov 17'] }
+    };
+    let chartRange = '7d';
+    let sweepInterval = null;
+    let toastTimeout = null;
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === 'view-' + viewId));
+      document.querySelectorAll('.nav-item').forEach(item => {
+        const active = item.dataset.view === viewId;
+        item.classList.toggle('active', active);
+        if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current');
+      });
+      const activeItem = document.querySelector('.nav-item[data-view="' + viewId + '"]');
+      document.getElementById('crumbTitle').textContent = activeItem?.querySelector('.nav-text')?.textContent || 'Overview';
+      if (viewId === 'overview') requestAnimationFrame(drawChart);
+      if (window.innerWidth <= 860) activeItem?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    function toggleAdminTheme() {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      document.getElementById('themeIconIndicator').textContent = next === 'light' ? '☾' : '☼';
+      try { localStorage.setItem('soniq-admin-theme', next); } catch (_) {}
+      requestAnimationFrame(drawChart);
+    }
+
+    function setChartRange(range, button) {
+      chartRange = range;
+      document.querySelectorAll('.range-switch button').forEach(item => item.classList.toggle('active', item === button));
+      const data = series[range];
+      document.getElementById('chartTotal').textContent = data.total;
+      document.getElementById('chartChange').textContent = data.change;
+      document.getElementById('chartAxis').innerHTML = data.labels.map(label => '<span>' + label + '</span>').join('');
+      drawChart();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById('revenueCanvas');
+      if (!canvas || !canvas.offsetWidth) return;
+      const bounds = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(bounds.width * ratio);
+      canvas.height = Math.round(bounds.height * ratio);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const w = bounds.width, h = bounds.height;
+      const dark = document.documentElement.dataset.theme !== 'light';
+      const grid = dark ? '#252d29' : '#e8ede6';
+      const labels = dark ? '#68736c' : '#879187';
+      const color = dark ? '#c7f36b' : '#7da832';
+      const values = series[chartRange].points;
+      const pad = { top: 10, right: 8, bottom: 10, left: 8 };
+      const chartW = w - pad.left - pad.right, chartH = h - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = '9px DM Mono, monospace';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < 4; i++) {
+        const y = pad.top + (chartH / 3) * i;
+        ctx.beginPath(); ctx.setLineDash([3, 5]); ctx.strokeStyle = grid; ctx.lineWidth = 1;
+        ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      const max = Math.max(...values) * 1.16;
+      const pts = values.map((value, i) => ({ x: pad.left + (chartW * i / (values.length - 1)), y: pad.top + chartH - (value / max * chartH) }));
+      const line = new Path2D();
+      line.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) {
+        const previous = pts[i - 1], current = pts[i], midX = (previous.x + current.x) / 2;
+        line.bezierCurveTo(midX, previous.y, midX, current.y, current.x, current.y);
+      }
+      const fill = new Path2D(line);
+      fill.lineTo(pts[pts.length - 1].x, h);
+      fill.lineTo(pts[0].x, h);
+      fill.closePath();
+      const gradient = ctx.createLinearGradient(0, pad.top, 0, h);
+      gradient.addColorStop(0, dark ? 'rgba(199,243,107,.20)' : 'rgba(125,168,50,.19)');
+      gradient.addColorStop(1, dark ? 'rgba(199,243,107,0)' : 'rgba(125,168,50,0)');
+      ctx.fillStyle = gradient; ctx.fill(fill);
+      ctx.strokeStyle = color; ctx.lineWidth = 2.3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(line);
+      pts.forEach((point, index) => {
+        if (index !== pts.length - 1) return;
+        ctx.beginPath(); ctx.arc(point.x, point.y, 4, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+        ctx.beginPath(); ctx.arc(point.x, point.y, 7, 0, Math.PI * 2); ctx.strokeStyle = dark ? 'rgba(199,243,107,.24)' : 'rgba(125,168,50,.22)'; ctx.lineWidth = 4; ctx.stroke();
+      });
+      ctx.fillStyle = labels;
+    }
+
+    function statusClass(status) { return status.toLowerCase().replace(/\s+/g, '-'); }
+    function statusMarkup(status) { const safe = escapeHtml(status); return '<span class="status ' + statusClass(safe) + '">' + safe + '</span>'; }
+
+    function renderOrders() {
+      const query = (document.getElementById('orderSearch')?.value || '').trim().toLowerCase();
+      const filtered = state.orders.filter(order => [order.id, order.customer, order.finish, order.status].some(value => value.toLowerCase().includes(query)));
+      const rows = filtered.map(order => '<tr><td><span class="order-id">' + escapeHtml(order.id) + '</span></td><td><strong>' + escapeHtml(order.customer) + '</strong></td><td>' + escapeHtml(order.finish) + ' × ' + escapeHtml(order.qty) + '</td><td><strong>' + escapeHtml(order.total) + '</strong></td><td>' + escapeHtml(order.method) + '</td><td>' + statusMarkup(order.status) + '</td><td><select class="admin-select" aria-label="Update status for ' + escapeHtml(order.id) + '" onchange="changeOrderStatus(\'' + escapeHtml(order.id) + '\',this.value)"><option ' + (order.status === 'Calibrating' ? 'selected' : '') + '>Calibrating</option><option ' + (order.status === 'QC Approved' ? 'selected' : '') + '>QC Approved</option><option ' + (order.status === 'Dispatched' ? 'selected' : '') + '>Dispatched</option><option ' + (order.status === 'Delivered' ? 'selected' : '') + '>Delivered</option></select></td></tr>').join('');
+      document.getElementById('ordersTbody').innerHTML = rows || '<tr><td colspan="7" class="muted">No matching orders.</td></tr>';
+      document.getElementById('overviewOrders').innerHTML = state.orders.slice(0, 4).map(order => '<tr><td><span class="order-id">' + escapeHtml(order.id) + '</span></td><td><strong>' + escapeHtml(order.customer) + '</strong></td><td>' + escapeHtml(order.finish) + '</td><td><strong>' + escapeHtml(order.total) + '</strong></td><td>' + statusMarkup(order.status) + '</td></tr>').join('');
+      document.getElementById('orderCountBadge').textContent = state.orders.length;
+      document.getElementById('ordersSubtitle').textContent = state.orders.length + ' orders in this sample workspace';
+    }
+
+    async function changeOrderStatus(orderId, newStatus) {
+      try {
+        await api('/api/orders/' + encodeURIComponent(orderId), { method: 'PATCH', body: JSON.stringify({ status: newStatus }) });
+        await loadStore();
+        showToast('Order status updated');
+      } catch (error) {
+        await loadStore();
+        showToast(error.message || 'Could not update order status.');
+      }
+    }
+
+    function renderInventory() {
+      const entries = Object.entries(state.stock);
+      document.getElementById('inventoryTbody').innerHTML = entries.map(([key, item]) => {
+        const watch = item.count <= 6;
+        const label = watch ? 'Restock soon' : item.count <= 12 ? 'Low stock' : 'Healthy';
+        const stateClass = watch || item.count <= 12 ? 'watch' : 'good';
+        return '<tr><td><strong>' + escapeHtml(item.name) + '</strong></td><td><span class="order-id">' + escapeHtml(item.sku) + '</span></td><td>' + escapeHtml(item.bin) + '</td><td><strong>' + escapeHtml(item.count) + ' units</strong></td><td><span class="stock-state ' + stateClass + '">• ' + label + '</span></td><td><div class="stock-actions"><button class="button secondary" onclick="adjustStock(\'' + key + '\',-1)" ' + (item.count <= 0 ? 'disabled' : '') + '>-1</button><button class="button secondary" onclick="adjustStock(\'' + key + '\',1)">+1</button><button class="button secondary" onclick="adjustStock(\'' + key + '\',25)">+25 batch</button></div></td></tr>';
+      }).join('');
+      const low = entries.filter(([, item]) => item.count <= 12).sort((a,b) => a[1].count - b[1].count);
+      document.getElementById('stockSummary').innerHTML = (low.length ? low.slice(0,3) : entries.slice(0,3)).map(([, item]) => '<div class="stock-line"><div class="stock-swatch">' + escapeHtml(item.mark) + '</div><div class="stock-label"><strong>' + escapeHtml(item.name) + '</strong><small>' + escapeHtml(item.sku) + '</small></div><div class="stock-number ' + (item.count <= 6 ? 'low' : '') + '">' + escapeHtml(item.count) + '<small>units</small></div></div>').join('');
+      const total = entries.reduce((sum, [, item]) => sum + item.count, 0);
+      document.getElementById('totalStock').textContent = total;
+      document.getElementById('restockCount').textContent = entries.filter(([, item]) => item.count <= 6).length;
+    }
+
+    async function adjustStock(key, delta) {
+      try {
+        await api('/api/inventory/' + encodeURIComponent(key), { method: 'PATCH', body: JSON.stringify({ delta }) });
+        await loadStore();
+        showToast('Inventory quantity updated');
+      } catch (error) {
+        await loadStore();
+        showToast(error.message || 'Could not update stock.');
+      }
+    }
+
+    function renderCoupons() {
+      document.getElementById('couponList').innerHTML = state.coupons.map((coupon, index) => '<div class="coupon-item"><div><div class="coupon-code">' + escapeHtml(coupon.code) + '</div><div class="coupon-meta">' + escapeHtml(coupon.discount) + '% off · ' + escapeHtml(coupon.uses) + ' uses</div></div><button class="button ' + (coupon.active ? 'secondary' : 'primary') + '" onclick="toggleCoupon(' + index + ')">' + (coupon.active ? 'Active · Pause' : 'Paused · Activate') + '</button></div>').join('');
+    }
+
+    function toggleCoupon(index) {
+      state.coupons[index].active = !state.coupons[index].active;
+      renderCoupons();
+      showToast(state.coupons[index].code + (state.coupons[index].active ? ' activated' : ' paused'));
+    }
+
+    function createCoupon(event) {
+      event.preventDefault();
+      const codeField = document.getElementById('newCouponCode');
+      const discountField = document.getElementById('newCouponDiscount');
+      const code = codeField.value.trim().toUpperCase();
+      const discount = Number(discountField.value);
+      if (!code || discount < 5 || discount > 50) return;
+      if (state.coupons.some(coupon => coupon.code === code)) { showToast('That promo code already exists'); return; }
+      state.coupons.unshift({ code, discount, uses: 0, active: true });
+      codeField.value = '';
+      renderCoupons();
+      addEvent('New sample promo created: ' + code + ' (' + discount + '% off)', '％');
+      showToast('Promo code created');
+    }
+
+    function renderEvents() {
+      document.getElementById('eventFeed').innerHTML = events.slice(0,5).map(event => '<div class="event-row"><span class="event-icon">' + escapeHtml(event.icon || '•') + '</span><span class="event-text">' + escapeHtml(event.text) + '</span><span class="event-time">' + escapeHtml(event.time) + '</span></div>').join('');
+    }
+
+    function addEvent(text, icon) {
+      events.unshift({ text, icon: icon || '•', time: 'Just now' });
+      if (events.length > 7) events.pop();
+      renderEvents();
+    }
+
+    async function simulateNewOrder() {
+      try {
+        await api('/api/orders', { method: 'POST', body: JSON.stringify({ demo: true }) });
+        await loadStore();
+        document.getElementById('kpiUnits').textContent = (512 + state.orders.length - 4) + ' pairs';
+        showToast('Sample order added to the shared queue');
+      } catch (error) {
+        showToast(error.message || 'Could not add a sample order.');
+      }
+    }
+
+    function exportReport() {
+      const rows = [
+        ['SONIQ Ops sample report', new Date().toLocaleString()],
+        ['Gross sales', '$148,920'],
+        ['Units dispatched', document.getElementById('kpiUnits').textContent],
+        ['Average order value', '$298.40'],
+        ['Quality pass rate', '99.85%'],
+        [],
+        ['Order ID', 'Customer', 'Finish', 'Quantity', 'Total', 'Carrier', 'Status'],
+        ...state.orders.map(order => [order.id, order.customer, order.finish, order.qty, order.total, order.method, order.status])
+      ];
+      const csv = rows.map(row => row.map(value => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'soniq-ops-sample-report.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Sample report downloaded');
+    }
+
+    function setupLabBars() {
+      document.getElementById('labBars').innerHTML = Array.from({ length: 32 }, (_, index) => '<div class="lab-bar" id="bar-' + index + '" style="height:' + (12 + ((index * 17) % 21)) + '%"></div>').join('');
+    }
+
+    function triggerAcousticSweep() {
+      if (sweepInterval) clearInterval(sweepInterval);
+      const status = document.getElementById('sweepStatus');
+      status.textContent = 'RUNNING · 20 Hz → 20 kHz';
+      let step = 0;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          const context = new AudioContextClass();
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.setValueAtTime(60, context.currentTime);
+          oscillator.frequency.exponentialRampToValueAtTime(8000, context.currentTime + 3.5);
+          gain.gain.setValueAtTime(0.04, context.currentTime);
+          gain.gain.linearRampToValueAtTime(0, context.currentTime + 3.8);
+          oscillator.connect(gain); gain.connect(context.destination);
+          oscillator.start(); oscillator.stop(context.currentTime + 4);
+          oscillator.onended = () => context.close();
+        }
+      } catch (_) {}
+      sweepInterval = setInterval(() => {
+        step++;
+        for (let index = 0; index < 32; index++) {
+          const bar = document.getElementById('bar-' + index);
+          if (bar) bar.style.height = (12 + Math.abs(Math.sin(step * .31 + index * .42)) * 82) + '%';
+        }
+        if (step >= 42) {
+          clearInterval(sweepInterval);
+          status.textContent = 'COMPLETE · SAMPLE PASSED';
+          addEvent('Sample frequency sweep completed; THD result 0.048%', '✓');
+          showToast('Sample sweep complete');
+        }
+      }, 85);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    async function init() {
+      const theme = document.documentElement.dataset.theme;
+      document.getElementById('themeIconIndicator').textContent = theme === 'light' ? '☾' : '☼';
+      const date = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date());
+      document.getElementById('todayLabel').textContent = '· ' + date;
+      await loadStore();
+      renderOrders();
+      renderInventory();
+      renderCoupons();
+      renderEvents();
+      setupLabBars();
+      drawChart();
+      window.addEventListener('resize', drawChart);
+      window.setInterval(() => { if (!document.hidden) loadStore(); }, 10000);
+    }
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿{
+  "name": "project6-muse-dept-storefront",
+  "version": "1.0.0",
+  "description": "Muse Dept. — Editorial Fashion Boutique & Luxury E-Commerce Storefront",
+  "private": true,
+  "scripts": {
+    "start": "npx serve -l 8000 .",
+    "dev": "npx serve -l 8000 ."
+  },
+  "author": "FStack Studio",
+  "license": "ISC"
+}

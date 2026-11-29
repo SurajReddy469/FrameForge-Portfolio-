@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "apexmedia-server",
   "version": "1.0.0",
-  "description": "ApexMedia Digital Agency & Client Engagement Platform - FrameForge Portfolio Gig 1 Project 3",
+  "description": "ApexMedia Digital Agency & Client Engagement Platform - FStack Portfolio Gig 1 Project 3",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

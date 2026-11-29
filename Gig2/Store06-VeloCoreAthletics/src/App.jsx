@@ -7,7 +7,6 @@ import Hero from './components/Hero';
 import InPageAeroDragVisualizer from './components/InPageAeroDragVisualizer';
 import ApparelCatalog from './components/ApparelCatalog';
 import FabricHeatMapSlider from './components/FabricHeatMapSlider';
-import VeloLiveToast from './components/VeloLiveToast';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import ProductDetailModal from './components/ProductDetailModal';
@@ -95,8 +94,6 @@ export default function App() {
         <FabricHeatMapSlider />
       </main>
 
-      {/* Live Pro Team Telemetry Toast */}
-      <VeloLiveToast />
 
       {/* Boulder Lab Footer */}
       <Footer />

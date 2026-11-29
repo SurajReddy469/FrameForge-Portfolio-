@@ -7,7 +7,6 @@ import Hero from './components/Hero';
 import InPageGalleryOpticsViewer from './components/InPageGalleryOpticsViewer';
 import ArtCatalog from './components/ArtCatalog';
 import WallScalePreviewer from './components/WallScalePreviewer';
-import GalleryLiveToast from './components/GalleryLiveToast';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import ProductDetailModal from './components/ProductDetailModal';
@@ -94,7 +93,6 @@ export default function App() {
           onAddToCartWithFrame={handleAddToCart}
         />
       </main>
-      <GalleryLiveToast />
       <Footer />
 
       {/* Cart Drawer */}

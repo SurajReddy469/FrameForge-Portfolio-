@@ -7,7 +7,6 @@ import Hero from './components/Hero';
 import InPageTastingExperience from './components/InPageTastingExperience';
 import TruffleCatalog from './components/TruffleCatalog';
 import CustomBoxBuilder from './components/CustomBoxBuilder';
-import MaisonLiveToast from './components/MaisonLiveToast';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import ProductDetailModal from './components/ProductDetailModal';
@@ -88,7 +87,6 @@ export default function App() {
         />
         <CustomBoxBuilder onAddCustomBoxToCart={handleAddToCart} />
       </main>
-      <MaisonLiveToast />
       <Footer />
 
       {/* Cart Drawer */}

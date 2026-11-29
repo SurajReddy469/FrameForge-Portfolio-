@@ -46,7 +46,7 @@ export default function CheckoutModal({ isOpen, onClose, cart = [], totalAmount 
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'collector@zerogravity.nyc',
+      email: 'demo@example.invalid',
       firstName: 'Kai',
       lastName: 'Vexler',
       address: '482 Broome St, Loft 4B',

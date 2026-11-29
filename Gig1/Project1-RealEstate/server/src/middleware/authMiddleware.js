@@ -1,9 +1,9 @@
-import jwt from 'jsonwebtoken';
+﻿import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 
 const demoUsers = {
-  usr_admin_01: { _id: 'usr_admin_01', role: 'admin', name: 'FrameForge Admin' },
+  usr_admin_01: { _id: 'usr_admin_01', role: 'admin', name: 'FStack Admin' },
   usr_demo_02: { _id: 'usr_demo_02', role: 'user', name: 'Rahul Sharma' }
 };
 

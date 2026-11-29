@@ -1,4 +1,4 @@
-import express from 'express';
+﻿import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import authRoutes from './routes/authRoutes.js';
@@ -27,7 +27,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     service: 'UrbanNest Real Estate API',
-    brand: 'FrameForge Portfolio',
+    brand: 'FStack Portfolio',
     timestamp: new Date().toISOString()
   });
 });

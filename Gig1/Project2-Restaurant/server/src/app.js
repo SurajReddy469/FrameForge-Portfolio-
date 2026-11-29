@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const mongoose = require('mongoose');
@@ -45,7 +45,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     service: 'GourmetHaven Fine Dining Restaurant API',
-    brand: 'FrameForge Portfolio',
+    brand: 'FStack Portfolio',
     environment: process.env.NODE_ENV || 'development',
     database: mongoose.connection.readyState === 1 ? 'connected' : 'demo-offline',
     timestamp: new Date().toISOString()

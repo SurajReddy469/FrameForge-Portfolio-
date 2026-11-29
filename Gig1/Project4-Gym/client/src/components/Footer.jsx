@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { Dumbbell, MapPin, Clock, Phone, Mail, ShieldCheck, Flame } from 'lucide-react';
 
@@ -116,7 +116,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-slate-900 bg-slate-950 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} FitPulse Athletic Club. Built by FrameForge Studio.</p>
+          <p>© {new Date().getFullYear()} FitPulse Athletic Club. Built by FStack Studio.</p>
           <div className="flex items-center gap-4">
             
             <Link to="/login" className="hover:text-slate-400">Staff Portal</Link>

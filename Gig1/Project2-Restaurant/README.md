@@ -1,12 +1,12 @@
-# GourmetHaven – Artisanal Fine Dining & Online Culinary Experience
-> **FrameForge Portfolio Showcase | Gig 1 (Full-Stack Website Development) – Project 2 of 5**
+﻿# GourmetHaven – Artisanal Fine Dining & Online Culinary Experience
+> **FStack Portfolio Showcase | Gig 1 (Full-Stack Website Development) – Project 2 of 5**
 
 A full-stack fine dining restaurant demo built with MongoDB, Express, React, and Node.js, styled with Tailwind CSS. Payment processing and outbound email/SMS are not connected.
 
 ---
 
 ## 🌟 Live Demo & Quick Access
-- **Live Vercel Production**: 🔗 [frameforge-gourmethaven.vercel.app](https://frameforge-gourmethaven.vercel.app/)
+- **Live Vercel Production**: 🔗 [FStack-gourmethaven.vercel.app](https://FStack-gourmethaven.vercel.app/)
 - **Local Web Application**: [http://localhost:5174/](http://localhost:5174/)
 - **Local REST API**: [http://localhost:5001/api/health](http://localhost:5001/api/health)
 *(Project 1 - UrbanNest continues to run concurrently on ports 5000 / 5173)*

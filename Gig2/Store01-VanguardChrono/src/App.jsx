@@ -13,7 +13,6 @@ import CartDrawer from './components/CartDrawer';
 import ProductDetailModal from './components/ProductDetailModal';
 import WatchConfiguratorModal from './components/WatchConfiguratorModal';
 import CheckoutModal from './components/CheckoutModal';
-import LiveAcquisitionToast from './components/LiveAcquisitionToast';
 import Footer from './components/Footer';
 import { WATCHES } from './data/watchesData';
 
@@ -156,8 +155,6 @@ export default function App() {
         }}
       />
 
-      {/* Live Verified Collector Acquisition Toast */}
-      <LiveAcquisitionToast />
         <ScrollProgress accent="#d4af37" />
 </div>
   );

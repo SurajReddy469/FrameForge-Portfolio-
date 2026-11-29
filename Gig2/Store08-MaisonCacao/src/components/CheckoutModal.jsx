@@ -52,7 +52,7 @@ export default function CheckoutModal({
 
   const handleFillDemoData = () => {
     setFormData({
-      email: 'gourmet@parisian.fr',
+      email: 'demo@example.invalid',
       firstName: 'Amélie',
       lastName: 'Poulain',
       address: '18 Rue des Martyrs, Montmartre',

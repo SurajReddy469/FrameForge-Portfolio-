@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+﻿const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const { sampleUsers } = require('../utils/seeder');
@@ -50,7 +50,7 @@ exports.protect = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fitpulse_super_secret_jwt_key_2026_frameforge');
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fitpulse_super_secret_jwt_key_2026_FStack');
 
     if (mongoose.connection.readyState === 1) {
       req.user = await User.findById(decoded.id).select('-password');

@@ -9,7 +9,6 @@ import SkinQuizModal from './components/SkinQuizModal';
 import ProductDetailModal from './components/ProductDetailModal';
 import IngredientLabModal from './components/IngredientLabModal';
 import HydrationBeforeAfterSlider from './components/HydrationBeforeAfterSlider';
-import BotanicalLiveToast from './components/BotanicalLiveToast';
 import CheckoutModal from './components/CheckoutModal';
 import CartDrawer from './components/CartDrawer';
 import Footer from './components/Footer';
@@ -152,8 +151,6 @@ export default function App() {
         }}
       />
 
-      {/* Serene Organic Batch Harvest Toast */}
-      <BotanicalLiveToast />
         <ScrollProgress accent="#788574" />
 </div>
   );

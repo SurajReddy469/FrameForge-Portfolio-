@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "urbannest-server",
   "version": "1.0.0",
-  "description": "Backend API for UrbanNest Real Estate Portal - FrameForge Portfolio",
+  "description": "Backend API for UrbanNest Real Estate Portal - FStack Portfolio",
   "main": "src/server.js",
   "type": "module",
   "scripts": {
@@ -17,9 +17,9 @@
     "api",
     "express",
     "mongodb",
-    "frameforge"
+    "FStack"
   ],
-  "author": "FrameForge",
+  "author": "FStack",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",
