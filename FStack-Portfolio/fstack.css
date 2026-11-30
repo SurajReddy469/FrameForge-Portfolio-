@@ -25,8 +25,8 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid #9da998;border-
 .work-tab:hover{border-color:var(--ink)}
 .work-tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .project-card-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
-.preview-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;transition:background .15s}
-.preview-btn:hover{background:#314b39}
+.preview-btn,.admin-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;transition:background .15s;text-decoration:none}
+.preview-btn:hover,.admin-btn:hover{background:#314b39}
 .stack-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .stack-pill{font-size:11px;font-weight:550;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#fff}
 .process-box{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
@@ -173,7 +173,7 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid #9da998;border-
 [data-theme="dark"] .pillar,[data-theme="dark"] .matcher-card,[data-theme="dark"] .review-card,[data-theme="dark"] .service-card,[data-theme="dark"] .case-card,[data-theme="dark"] .stack-box,[data-theme="dark"] .estimator,[data-theme="dark"] .process-panel,[data-theme="dark"] .hub-callout,[data-theme="dark"] .work-tab,[data-theme="dark"] .process-tab,[data-theme="dark"] .vp-btn,[data-theme="dark"] .btn-outline,[data-theme="dark"] .m-btn,[data-theme="dark"] .hs-tab,[data-theme="dark"] .theme-toggle,[data-theme="dark"] .chat-msg.bot,[data-theme="dark"] .chat-chip,[data-theme="dark"] .chat-form,[data-theme="dark"] .work-search,[data-theme="dark"] .cmp-box{background:#172b21;color:var(--ink);border-color:var(--line)}
 [data-theme="dark"] .hero-showcase,[data-theme="dark"] .matcher,[data-theme="dark"] .chat-log,[data-theme="dark"] .chat-chips,[data-theme="dark"] .preview-stage,[data-theme="dark"] .est-summary{background:#14261d;border-color:var(--line)}
 [data-theme="dark"] .hs-top,[data-theme="dark"] .project-meta{color:#c6d69b}
-[data-theme="dark"] .solid,[data-theme="dark"] .hs-tab[aria-pressed="true"],[data-theme="dark"] .m-btn[aria-pressed="true"],[data-theme="dark"] .work-tab[aria-pressed="true"],[data-theme="dark"] .vp-btn[aria-pressed="true"],[data-theme="dark"] .process-tab[aria-pressed="true"],[data-theme="dark"] .preview-btn,[data-theme="dark"] .chat-fab,[data-theme="dark"] .chat-head,[data-theme="dark"] .chat-msg.user,[data-theme="dark"] .chat-form button{background:var(--olive);color:#101f17;border-color:var(--olive)}
+[data-theme="dark"] .solid,[data-theme="dark"] .hs-tab[aria-pressed="true"],[data-theme="dark"] .m-btn[aria-pressed="true"],[data-theme="dark"] .work-tab[aria-pressed="true"],[data-theme="dark"] .vp-btn[aria-pressed="true"],[data-theme="dark"] .process-tab[aria-pressed="true"],[data-theme="dark"] .preview-btn,[data-theme="dark"] .admin-btn,[data-theme="dark"] .chat-fab,[data-theme="dark"] .chat-head,[data-theme="dark"] .chat-msg.user,[data-theme="dark"] .chat-form button{background:var(--olive);color:#101f17;border-color:var(--olive)}
 [data-theme="dark"] .chat-head small,[data-theme="dark"] .chat-close,[data-theme="dark"] .chat-reset{color:#101f17}
 [data-theme="dark"] .opt-chip{background:#101f17;color:var(--ink);border-color:var(--line)}
 [data-theme="dark"] .opt-chip:has(input:checked){background:#223c2d;border-color:var(--olive);color:var(--ink)}
@@ -265,12 +265,8 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid #9da998;border-
 .project .project-meta{font-size:9.5px;margin:10px 0 4px}
 .project h3{font-size:21px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .project>p{font-size:13px;line-height:1.45;margin:4px 0 2px;max-width:none;color:var(--muted)}
-.project .preview-btn{padding:7px 12px;font-size:12px;flex:1;justify-content:center}
-.project .admin-btn{padding:7px 12px;font-size:12px;flex:1;justify-content:center;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:6px;cursor:pointer;font-weight:600;font-family:inherit;transition:background .15s,border-color .15s,color .15s;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
-.project .admin-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.project .preview-btn,.project .admin-btn{padding:7px 12px;font-size:12px;flex:1;justify-content:center;white-space:nowrap}
 .project .admin-btn svg{width:13px;height:13px;flex-shrink:0}
-[data-theme="dark"] .project .admin-btn{border-color:var(--line);color:var(--ink)}
-[data-theme="dark"] .project .admin-btn:hover{background:var(--olive);color:#111;border-color:var(--olive)}
 .project-card-actions{margin-top:auto;padding-top:12px;display:flex;gap:6px}
 [data-theme="dark"] .project{background:#172b21;border-color:var(--line)}
 [data-theme="dark"] .project:hover{border-color:var(--olive)}
