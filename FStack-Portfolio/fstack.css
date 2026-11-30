@@ -265,13 +265,13 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid #9da998;border-
 .project .project-meta{font-size:9.5px;margin:10px 0 4px}
 .project h3{font-size:21px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .project>p{font-size:13px;line-height:1.45;margin:4px 0 2px;max-width:none;color:var(--muted)}
-.project .preview-btn{padding:7px 12px;font-size:12px;width:100%;justify-content:center}
-.project .admin-btn{padding:7px 12px;font-size:12px;width:100%;justify-content:center;margin-top:6px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:6px;cursor:pointer;font-weight:600;font-family:inherit;transition:background .15s,border-color .15s,color .15s;display:inline-flex;align-items:center;gap:5px}
+.project .preview-btn{padding:7px 12px;font-size:12px;flex:1;justify-content:center}
+.project .admin-btn{padding:7px 12px;font-size:12px;flex:1;justify-content:center;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:6px;cursor:pointer;font-weight:600;font-family:inherit;transition:background .15s,border-color .15s,color .15s;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
 .project .admin-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .project .admin-btn svg{width:13px;height:13px;flex-shrink:0}
 [data-theme="dark"] .project .admin-btn{border-color:var(--line);color:var(--ink)}
 [data-theme="dark"] .project .admin-btn:hover{background:var(--olive);color:#111;border-color:var(--olive)}
-.project-card-actions{margin-top:auto;padding-top:12px}
+.project-card-actions{margin-top:auto;padding-top:12px;display:flex;gap:6px}
 [data-theme="dark"] .project{background:#172b21;border-color:var(--line)}
 [data-theme="dark"] .project:hover{border-color:var(--olive)}
 [data-theme="dark"] .founder-card,[data-theme="dark"] .ind-tag{background:#172b21;border-color:var(--line);color:var(--ink)}
