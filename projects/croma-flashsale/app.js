@@ -504,11 +504,11 @@ function renderProducts() {
         </div>
 
         <!-- Product Image & Quick View -->
-        <div class="relative w-full aspect-square bg-slate-50 rounded-xl overflow-hidden mb-4 p-4 flex items-center justify-center">
+        <div class="relative w-full aspect-square bg-slate-100 rounded-xl overflow-hidden mb-4 flex items-center justify-center">
           <img 
             src="${p.image}" 
             alt="${p.title}" 
-            class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
             onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80'"
           />
@@ -646,7 +646,7 @@ function openCompareModal() {
       <div class="grid grid-cols-${items.length} gap-4 overflow-x-auto">
         ${items.map(item => `
           <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between">
-            <img src="${item.image}" alt="${item.title}" class="w-full h-36 object-contain rounded-lg mb-3 bg-white p-2" />
+            <img src="${item.image}" alt="${item.title}" class="w-full h-36 object-cover rounded-lg mb-3" />
             <h4 class="text-xs font-bold text-slate-900 line-clamp-2 mb-2">${item.title}</h4>
             <div class="text-base font-extrabold text-slate-900 font-mono mb-3">${formatINR(item.flashPrice)}</div>
             
@@ -842,7 +842,7 @@ function updateCartUI() {
   itemsContainer.innerHTML = `
     ${cart.map(item => `
       <div class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl mb-3 shadow-sm">
-        <img src="${item.image}" alt="${item.title}" class="w-16 h-16 object-contain rounded-lg bg-slate-50 p-1 flex-shrink-0" />
+        <img src="${item.image}" alt="${item.title}" class="w-16 h-16 object-cover rounded-lg flex-shrink-0" />
         <div class="flex-1 min-w-0">
           <h4 class="text-xs font-bold text-slate-900 truncate">${item.title}</h4>
           <div class="flex items-center gap-2 mt-1">
@@ -954,17 +954,17 @@ function renderQuickViewModalContent(product) {
   content.innerHTML = `
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
       <!-- Left Column: Gallery -->
-      <div class="flex flex-col items-center justify-between bg-slate-50 p-6 rounded-2xl border border-slate-200">
-        <div class="w-full flex-1 flex items-center justify-center p-4">
-          <img id="qv-main-image" src="${product.image}" alt="${product.title}" class="max-h-72 object-contain rounded-xl" />
+      <div class="flex flex-col items-center justify-between bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div class="w-full aspect-square overflow-hidden rounded-xl bg-slate-100">
+          <img id="qv-main-image" src="${product.image}" alt="${product.title}" class="w-full h-full object-cover" />
         </div>
         
         <!-- Gallery Thumbnails -->
         ${product.gallery && product.gallery.length > 1 ? `
           <div class="flex gap-2 mt-4">
             ${product.gallery.map((img, i) => `
-              <button onclick="document.getElementById('qv-main-image').src='${img}'" class="w-12 h-12 rounded-lg border border-slate-200 bg-white p-1 hover:border-teal-600 transition">
-                <img src="${img}" class="w-full h-full object-contain" />
+              <button onclick="document.getElementById('qv-main-image').src='${img}'" class="w-12 h-12 rounded-lg border border-slate-200 overflow-hidden hover:border-teal-600 transition">
+                <img src="${img}" class="w-full h-full object-cover" />
               </button>
             `).join("")}
           </div>
@@ -1314,7 +1314,7 @@ function setupSearch() {
         <div class="p-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">Matching Flash Deals</div>
         ${matches.length > 0 ? matches.map(m => `
           <div onclick="openQuickView('${m.id}'); dropdown.classList.add('hidden');" class="p-2.5 hover:bg-slate-50 rounded-lg flex items-center gap-3 cursor-pointer transition">
-            <img src="${m.image}" class="w-8 h-8 object-contain rounded bg-slate-100 p-0.5" />
+            <img src="${m.image}" class="w-8 h-8 object-cover rounded bg-slate-100" />
             <div class="flex-1 min-w-0">
               <p class="text-xs font-bold text-slate-900 truncate">${m.title}</p>
               <span class="text-[11px] font-mono font-bold text-teal-700">${formatINR(m.flashPrice)}</span>
@@ -1395,7 +1395,7 @@ function openWishlistModal() {
   body.innerHTML = savedItems.length
     ? savedItems.map(p => `
       <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
-        <img src="${p.image}" alt="${p.title}" class="w-14 h-14 object-contain bg-white rounded-lg p-1 border border-slate-200">
+        <img src="${p.image}" alt="${p.title}" class="w-14 h-14 object-cover rounded-lg border border-slate-200">
         <div class="flex-1 min-w-0">
           <div class="text-xs font-bold text-slate-900 truncate">${p.title}</div>
           <div class="text-xs font-mono font-extrabold text-teal-600 mt-0.5">${formatINR(p.flashPrice)} <span class="text-slate-400 line-through font-normal">${formatINR(p.mrp)}</span></div>
