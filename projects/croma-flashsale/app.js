@@ -538,6 +538,230 @@ let PRODUCTS_DATA = [
     reviews: [
       { author: "Arjun R.", city: "Hyderabad", rating: 5, date: "2 days ago", comment: "The 7-inch OLED colors make Tears of the Kingdom look phenomenal." }
     ]
+  },
+  {
+    id: "oneplus-13-5g",
+    title: "OnePlus 13 5G (16GB RAM, 512GB, Midnight Ocean)",
+    category: "phones",
+    brand: "OnePlus",
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "16GB / 512GB · Midnight Ocean", price: 69999, mrp: 79999 },
+      { label: "12GB / 256GB · Arctic Dawn", price: 63999, mrp: 72999 }
+    ],
+    flashPrice: 69999,
+    mrp: 79999,
+    discountPercent: 13,
+    rating: 4.8,
+    reviewCount: 620,
+    stockTotal: 45,
+    stockClaimed: 36,
+    bankOffer: "₹4,000 Instant Discount with ICICI & OneCard",
+    emiText: "No Cost EMI from ₹5,833/month",
+    badge: "⚡ 100W SUPERVOOC",
+    carePrice: 2499,
+    specs: {
+      "Display": "6.82\" 2K 120Hz ProXDR LTPO AMOLED",
+      "Processor": "Snapdragon 8 Elite (3nm)",
+      "Camera": "Triple 50MP Hasselblad 5th-Gen System",
+      "Battery": "6000mAh Silicon-Carbon + 100W Wired / 50W Wireless",
+      "Durability": "IP68 & IP69 Water/Dust Resistance",
+      "Warranty": "1 Year OnePlus Brand Warranty"
+    },
+    inBox: "OnePlus 13, 100W SUPERVOOC Charger, USB-C Cable, Protective Case",
+    overview: "Flagship Snapdragon 8 Elite performance with a 6000mAh silicon-carbon battery, IP69 rating, and 5th-gen Hasselblad triple 50MP cameras.",
+    reviews: [
+      { author: "Pranav V.", city: "Pune", rating: 5, date: "1 day ago", comment: "Two-day battery life and 100W top-up in 28 minutes is unbeatable." }
+    ]
+  },
+  {
+    id: "dell-xps-14-oled",
+    title: "Dell XPS 14 OLED (Intel Core Ultra 7, RTX 4050, 16GB/1TB)",
+    category: "laptops",
+    brand: "Dell",
+    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "16GB / 1TB · Platinum Silver", price: 154990, mrp: 184990 }
+    ],
+    flashPrice: 154990,
+    mrp: 184990,
+    discountPercent: 16,
+    rating: 4.7,
+    reviewCount: 280,
+    stockTotal: 18,
+    stockClaimed: 14,
+    bankOffer: "₹6,500 Cashback on HDFC & Axis Cards",
+    emiText: "No Cost EMI from ₹12,916/month",
+    badge: "💻 STUDIO ULTRA",
+    carePrice: 3999,
+    specs: {
+      "Display": "14.5\" 3.2K 120Hz InfinityEdge OLED Touch",
+      "Processor": "Intel Core Ultra 7 155H",
+      "Graphics": "NVIDIA GeForce RTX 4050 6GB",
+      "Memory & SSD": "16GB LPDDR5X + 1TB PCIe 4.0 SSD",
+      "Build": "CNC Aluminum & Gorilla Glass 3",
+      "Warranty": "1 Year Dell Premium Support"
+    },
+    inBox: "Dell XPS 14, 100W USB-C Power Adapter, USB-C to USB-A/HDMI Dongle",
+    overview: "Iconic minimalist CNC aluminum chassis with a seamless glass haptic trackpad, capacitive touch function row, and 3.2K OLED display.",
+    reviews: [
+      { author: "Tanya R.", city: "Mumbai", rating: 5, date: "3 days ago", comment: "The 3.2K OLED screen and seamless trackpad feel futuristic." }
+    ]
+  },
+  {
+    id: "bose-qc-ultra",
+    title: "Bose QuietComfort Ultra Wireless Headphones (Sandstone)",
+    category: "audio",
+    brand: "Bose",
+    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "Sandstone", price: 28900, mrp: 35900 },
+      { label: "Triple Black", price: 28900, mrp: 35900 }
+    ],
+    flashPrice: 28900,
+    mrp: 35900,
+    discountPercent: 19,
+    rating: 4.8,
+    reviewCount: 540,
+    stockTotal: 32,
+    stockClaimed: 26,
+    bankOffer: "₹2,000 Instant Off on Estore Club Cards",
+    emiText: "No Cost EMI from ₹2,408/month",
+    badge: "🎧 SPATIAL ANC",
+    carePrice: 1499,
+    specs: {
+      "Noise Cancellation": "World-class CustomTune Active Noise Cancellation",
+      "Spatial Audio": "Bose Immersive Audio with Head Tracking",
+      "Battery": "Up to 24 hours (18 hrs with Immersive Audio)",
+      "Connectivity": "Bluetooth 5.3 + Snapdragon Sound aptX Adaptive",
+      "Comfort": "Plush protein-leather cushions",
+      "Warranty": "1 Year Bose India Warranty"
+    },
+    inBox: "Bose QC Ultra Headphones, Carry Case, USB-C Cable, 3.5mm Audio Cable",
+    overview: "Breakthrough Bose Immersive Audio paired with CustomTune noise cancellation tailored to the exact shape of your ears.",
+    reviews: [
+      { author: "Kunal B.", city: "Chennai", rating: 5, date: "4 days ago", comment: "Best-in-class ANC for flights and unmatched ear cushion comfort." }
+    ]
+  },
+  {
+    id: "samsung-s95d-oled",
+    title: "Samsung S95D 65\" 4K QD-OLED Glare-Free Smart TV",
+    category: "tv",
+    brand: "Samsung",
+    image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "65 Inch · Glare-Free QD-OLED", price: 219990, mrp: 279990 }
+    ],
+    flashPrice: 219990,
+    mrp: 279990,
+    discountPercent: 21,
+    rating: 4.9,
+    reviewCount: 195,
+    stockTotal: 10,
+    stockClaimed: 8,
+    bankOffer: "₹12,000 Instant Bank Cashback + Free Installation",
+    emiText: "No Cost EMI from ₹18,332/month",
+    badge: "📺 QD-OLED PRO",
+    carePrice: 5999,
+    specs: {
+      "Panel": "65\" 4K Glare-Free QD-OLED 144Hz",
+      "Processor": "NQ4 AI Gen2 Processor",
+      "Audio": "70W 4.2.2Ch Dolby Atmos Object Tracking Sound+",
+      "Design": "11mm Infinity One + Attachable One Connect Box",
+      "Gaming": "4x HDMI 2.1, FreeSync Premium Pro, 144Hz",
+      "Warranty": "2 Years Samsung Comprehensive Warranty"
+    },
+    inBox: "S95D TV, One Connect Box, SolarCell Remote, Power Cable",
+    overview: "Samsung's brightest QD-OLED TV featuring a revolutionary matte Glare-Free coating so daytime reflections disappear completely.",
+    reviews: [
+      { author: "Devika N.", city: "Bengaluru", rating: 5, date: "2 days ago", comment: "Zero reflections even with floor-to-ceiling living room windows." }
+    ]
+  },
+  {
+    id: "roborock-s8-maxv",
+    title: "Roborock S8 MaxV Ultra Robot Vacuum & Hot-Water Mop",
+    category: "appliances",
+    brand: "Roborock",
+    image: "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "Obsidian Black · Auto-Empty Dock", price: 94990, mrp: 119990 }
+    ],
+    flashPrice: 94990,
+    mrp: 119990,
+    discountPercent: 21,
+    rating: 4.9,
+    reviewCount: 230,
+    stockTotal: 16,
+    stockClaimed: 13,
+    bankOffer: "₹4,000 Off on Cards + Free Detergent Pack",
+    emiText: "No Cost EMI from ₹7,916/month",
+    badge: "🏠 SMART HOME",
+    carePrice: 2999,
+    specs: {
+      "Suction": "10,000Pa HyperForce Extreme Suction",
+      "Mopping": "VibraRise 3.0 Sonic Mop + FlexiArm Edge Brush",
+      "Dock": "8-in-1 RockDock Ultra (60°C Hot Water Wash & Dry)",
+      "Navigation": "Reactive AI 2.0 Obstacle Recognition + LiDAR",
+      "Voice": "Built-in 'Hello Rocky' Offline Voice Assistant",
+      "Warranty": "2 Years Official Onsite Warranty"
+    },
+    inBox: "Roborock S8 MaxV Ultra, RockDock Ultra, Dust Bag, Power Cable",
+    overview: "Hands-free floor care with 10,000Pa suction, extendable corner arm, and a self-cleaning 60°C hot-water mop washing dock.",
+    reviews: [
+      { author: "Shreya T.", city: "Mumbai", rating: 5, date: "5 days ago", comment: "Reaches right into kitchen corners and washes its own mop with hot water." }
+    ]
+  },
+  {
+    id: "rog-ally-x",
+    title: "ASUS ROG Ally X Handheld Gaming PC (24GB RAM, 1TB SSD)",
+    category: "gaming",
+    brand: "ASUS",
+    image: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "24GB / 1TB · Obsidian Black", price: 79990, mrp: 89990 }
+    ],
+    flashPrice: 79990,
+    mrp: 89990,
+    discountPercent: 11,
+    rating: 4.8,
+    reviewCount: 380,
+    stockTotal: 22,
+    stockClaimed: 18,
+    bankOffer: "₹3,000 Instant Discount + 3M Game Pass",
+    emiText: "No Cost EMI from ₹6,665/month",
+    badge: "🎮 PC HANDHELD",
+    carePrice: 2499,
+    specs: {
+      "Display": "7\" FHD 120Hz VRR 500-nit Touchscreen",
+      "APU": "AMD Ryzen Z1 Extreme (RDNA 3 Graphics)",
+      "Memory & SSD": "24GB LPDDR5X-7500 + 1TB M.2 2280 SSD",
+      "Battery": "80Wh High-Capacity Battery (2x Playtime)",
+      "Ports": "Dual USB-C (1x USB4 Thunderbolt compatible)",
+      "Warranty": "1 Year ASUS Warranty"
+    },
+    inBox: "ROG Ally X Console, 65W USB-C Charger, Stand",
+    overview: "Upgraded Windows 11 handheld powerhouse with an 80Wh battery, 24GB fast RAM, 1TB SSD, and dual USB-C ports.",
+    reviews: [
+      { author: "Kabir S.", city: "Delhi", rating: 5, date: "1 day ago", comment: "80Wh battery lets me play AAA titles on flights without needing a power bank." }
+    ]
   }
 ];
 
