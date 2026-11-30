@@ -15,7 +15,7 @@ import Footer from './components/Footer';
 
 export default function App() {
   const [activeSize, setActiveSize] = useState('Medium');
-  const [cart, setCart] = usePersistentState('gig2:store09:cart:v1', []);
+  const [cart, setCart] = usePersistentState('fstack:store09:cart:v1', []);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedPetItem, setSelectedPetItem] = useState(null);

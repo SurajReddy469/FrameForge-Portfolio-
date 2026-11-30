@@ -14,7 +14,7 @@ import GalleryLightingModal from './components/GalleryLightingModal';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [cart, setCart] = usePersistentState('gig2:store10:cart:v1', []);
+  const [cart, setCart] = usePersistentState('fstack:store10:cart:v1', []);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedArtwork, setSelectedArtwork] = useState(null);

@@ -16,7 +16,7 @@ import { PRODUCTS } from './data/streetwearData';
 
 export default function App() {
   const [activeSize, setActiveSize] = useState('L');
-  const [cart, setCart] = usePersistentState('gig2:store02:cart:v1', []);
+  const [cart, setCart] = usePersistentState('fstack:store02:cart:v1', []);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isFitFinderOpen, setIsFitFinderOpen] = useState(false);
   const [detailProduct, setDetailProduct] = useState(null);

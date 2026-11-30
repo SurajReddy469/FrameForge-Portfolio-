@@ -15,7 +15,7 @@ import Footer from './components/Footer';
 import { COFFEES } from './data/coffeeData';
 
 export default function App() {
-  const [cart, setCart] = usePersistentState('gig2:store04:cart:v1', []);
+  const [cart, setCart] = usePersistentState('fstack:store04:cart:v1', []);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [detailCoffee, setDetailCoffee] = useState(null);
   const [brewTimerCoffee, setBrewTimerCoffee] = useState(null);

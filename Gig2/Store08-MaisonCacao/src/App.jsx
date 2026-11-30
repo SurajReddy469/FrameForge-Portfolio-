@@ -15,7 +15,7 @@ import Footer from './components/Footer';
 import { CHOCOLATE_COLLECTIONS } from './data/chocolateData';
 
 export default function App() {
-  const [cart, setCart] = usePersistentState('gig2:store08:cart:v1', []);
+  const [cart, setCart] = usePersistentState('fstack:store08:cart:v1', []);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [checkoutTotal, setCheckoutTotal] = useState(0);
