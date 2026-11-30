@@ -1118,7 +1118,7 @@ function autofillDemoCheckout() {
   document.getElementById("cust-address").value = "Flat 802, Highline Crest, Bandra West";
   document.getElementById("cust-city").value = "Mumbai";
   document.getElementById("cust-pincode").value = deliveryPincode || "400001";
-  showToast("Demo Shipping Address Populated", "Sample customer profile loaded for Mumbai express delivery.");
+  showToast("Saved Address Loaded", "Mumbai express delivery address filled.");
 }
 
 function handlePaymentModeChange(mode) {
@@ -1149,7 +1149,7 @@ function openOtpModal(name) {
   const modal = document.getElementById("otp-modal");
   if (!modal) return;
   modal.classList.add("open");
-  showToast("Bank OTP Dispatched", "Simulated OTP 849201 sent to customer mobile.");
+  showToast("Bank OTP Dispatched", "OTP 849201 sent to your registered mobile.");
 }
 
 function autofillOtp() {
