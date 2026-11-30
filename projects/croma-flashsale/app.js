@@ -1,4 +1,4 @@
-// Croma Flash Sale - High-Fidelity Live Retail Storefront Engine
+// VOLTÉ Flash - High-Fidelity Live Retail Storefront Engine
 
 let PRODUCTS_DATA = [
   {
@@ -27,7 +27,7 @@ let PRODUCTS_DATA = [
     bankOffer: "₹5,000 Instant Discount with HDFC / ICICI Credit Cards",
     emiText: "No Cost EMI from ₹9,999/month",
     badge: "⚡ TOP FLASH PICK",
-    zipCarePrice: 3499,
+    carePrice: 3499,
     specs: {
       "Processor": "Apple M3 8-Core CPU / 10-Core GPU",
       "RAM": "16GB Unified High-Speed Memory",
@@ -41,7 +41,7 @@ let PRODUCTS_DATA = [
     overview: "Incredible speed, fanless silent architecture, and stunning 15-inch Liquid Retina display powered by next-gen 3nm Apple M3 silicon with hardware-accelerated ray tracing.",
     reviews: [
       { author: "Aditya V.", city: "Mumbai", rating: 5, date: "2 days ago", comment: "Upgraded from an older Intel MacBook. The battery life on M3 is unbelievable—easily gives me 16 hours of coding and multitasking!" },
-      { author: "Siddharth N.", city: "Bengaluru", rating: 5, date: "1 week ago", comment: "Fast 2-hour express delivery by Croma. Pristine sealed unit with valid AppleCare warranty registered." }
+      { author: "Siddharth N.", city: "Bengaluru", rating: 5, date: "1 week ago", comment: "Fast 2-hour express delivery by VOLTÉ. Pristine sealed unit with valid AppleCare warranty registered." }
     ]
   },
   {
@@ -67,10 +67,10 @@ let PRODUCTS_DATA = [
     reviewCount: 1420,
     stockTotal: 40,
     stockClaimed: 36,
-    bankOffer: "Flat ₹4,000 Cashback on Tata Neu & HDFC Cards",
+    bankOffer: "Flat ₹4,000 Cashback on VOLTÉ Club & HDFC Cards",
     emiText: "Standard EMI from ₹6,290/month",
     badge: "🔥 HOT SELLER",
-    zipCarePrice: 2999,
+    carePrice: 2999,
     specs: {
       "Chipset": "Apple A18 Pro Bionic (3nm architecture)",
       "Display": "6.3-inch Super Retina XDR ProMotion 120Hz",
@@ -109,7 +109,7 @@ let PRODUCTS_DATA = [
     bankOffer: "₹6,000 Instant Bank Rebate on ICICI Cards",
     emiText: "No Cost EMI from ₹9,166/month",
     badge: "⚡ 24% SAVINGS",
-    zipCarePrice: 2499,
+    carePrice: 2499,
     specs: {
       "Processor": "Snapdragon 8 Gen 3 for Galaxy (4nm)",
       "Display": "6.8-inch Dynamic AMOLED 2X Flat 120Hz (2600 nits)",
@@ -147,7 +147,7 @@ let PRODUCTS_DATA = [
     bankOffer: "Flat ₹2,500 Off with Any Credit Card",
     emiText: "No Cost EMI from ₹2,083/month",
     badge: "🎧 AUDIOPHILE DEAL",
-    zipCarePrice: 999,
+    carePrice: 999,
     specs: {
       "Noise Cancellation": "Dual Processors with 8 Microphones Auto NC Optimizer",
       "Driver Unit": "Precision-engineered 30mm Carbon Fiber dome",
@@ -186,7 +186,7 @@ let PRODUCTS_DATA = [
     bankOffer: "₹8,000 Instant Bank Discount + Free Soundbar Worth ₹9,990",
     emiText: "No Cost EMI from ₹11,665/month",
     badge: "⚡ MASSIVE 44% OFF",
-    zipCarePrice: 4999,
+    carePrice: 4999,
     specs: {
       "Screen Size": "65-inch 4K Ultra HD (3840 x 2160)",
       "Panel": "Self-Lit OLED evo with Brightness Booster",
@@ -224,7 +224,7 @@ let PRODUCTS_DATA = [
     bankOffer: "Extra ₹3,000 Off on Exchange + ₹2,000 Bank Cashback",
     emiText: "No Cost EMI from ₹3,492/month",
     badge: "🏠 CLEANING TECH",
-    zipCarePrice: 1999,
+    carePrice: 1999,
     specs: {
       "Suction Power": "150 AW Dyson Hyperdymium Motor",
       "Run Time": "Up to 60 Minutes fade-free battery",
@@ -262,7 +262,7 @@ let PRODUCTS_DATA = [
     bankOffer: "₹2,500 Instant Cashback with HDFC Cards",
     emiText: "No Cost EMI from ₹4,082/month",
     badge: "🎮 GAMING ESSENTIAL",
-    zipCarePrice: 1999,
+    carePrice: 1999,
     specs: {
       "Storage": "1TB Custom Ultra-High Speed NVMe SSD",
       "Disc Drive": "Ultra HD Blu-ray Optical Disc Drive included",
@@ -300,7 +300,7 @@ let PRODUCTS_DATA = [
     bankOffer: "₹4,000 Instant Discount with Bank Cards",
     emiText: "No Cost EMI from ₹6,242/month",
     badge: "⚡ RUGGED PRO",
-    zipCarePrice: 2499,
+    carePrice: 2499,
     specs: {
       "Case": "49mm Aerospace-grade Titanium with Sapphire Crystal",
       "Display": "Always-On Retina display with 3000 nits peak brightness",
@@ -329,13 +329,13 @@ const SOCIAL_PROOF_EVENTS = [
 
 // Supported Metro Delivery Hubs
 const METRO_HUBS = {
-  "400001": { city: "Mumbai", store: "Croma Phoenix Palladium, Lower Parel", time: "2-Hour Express" },
-  "110001": { city: "Delhi", store: "Croma Connaught Place, Block E", time: "2-Hour Express" },
-  "560001": { city: "Bengaluru", store: "Croma 100ft Road, Indiranagar", time: "2-Hour Express" },
-  "500081": { city: "Hyderabad", store: "Croma Jubilee Hills, Road No 36", time: "2-Hour Express" },
-  "600001": { city: "Chennai", store: "Croma Express Avenue Mall, Royapettah", time: "2-Hour Express" },
-  "411001": { city: "Pune", store: "Croma Amanora Mall, Hadapsar", time: "2-Hour Express" },
-  "700001": { city: "Kolkata", store: "Croma South City Mall, Jadavpur", time: "Same-Day Delivery" }
+  "400001": { city: "Mumbai", store: "VOLTÉ Phoenix Palladium, Lower Parel", time: "2-Hour Express" },
+  "110001": { city: "Delhi", store: "VOLTÉ Connaught Place, Block E", time: "2-Hour Express" },
+  "560001": { city: "Bengaluru", store: "VOLTÉ 100ft Road, Indiranagar", time: "2-Hour Express" },
+  "500081": { city: "Hyderabad", store: "VOLTÉ Jubilee Hills, Road No 36", time: "2-Hour Express" },
+  "600001": { city: "Chennai", store: "VOLTÉ Express Avenue Mall, Royapettah", time: "2-Hour Express" },
+  "411001": { city: "Pune", store: "VOLTÉ Amanora Mall, Hadapsar", time: "2-Hour Express" },
+  "700001": { city: "Kolkata", store: "VOLTÉ South City Mall, Jadavpur", time: "Same-Day Delivery" }
 };
 
 // State
@@ -345,7 +345,7 @@ let searchQuery = "";
 let appliedCoupon = null;
 let deliveryPincode = "400001";
 let comparedProductIds = [];
-let addZipCare = false;
+let addVolteCare = false;
 let countdownTime = { hours: 3, minutes: 41, seconds: 28, milliseconds: 90 };
 let currentQuickViewProduct = null;
 let selectedVariantIndex = 0;
@@ -483,7 +483,7 @@ function renderProducts() {
     const isCompared = comparedProductIds.includes(p.id);
 
     return `
-      <div class="croma-card p-4 sm:p-5 flex flex-col justify-between group relative overflow-hidden" data-id="${p.id}">
+      <div class="volte-card p-4 sm:p-5 flex flex-col justify-between group relative overflow-hidden" data-id="${p.id}">
         <!-- Top Ribbon -->
         <div class="flex items-center justify-between mb-3">
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-rose-50 text-rose-600 border border-rose-200">
@@ -491,11 +491,16 @@ function renderProducts() {
             ${p.badge}
           </span>
           
-          <!-- Compare Toggle Button -->
-          <label class="flex items-center gap-1 cursor-pointer text-[11px] font-semibold text-slate-500 hover:text-slate-800 select-none">
-            <input type="checkbox" ${isCompared ? 'checked' : ''} onchange="toggleCompare('${p.id}')" class="rounded border-slate-300 text-teal-600 focus:ring-teal-500">
-            <span>Compare</span>
-          </label>
+          <!-- Compare & Wishlist -->
+          <div class="flex items-center gap-2">
+            <label class="flex items-center gap-1 cursor-pointer text-[11px] font-semibold text-slate-500 hover:text-slate-800 select-none">
+              <input type="checkbox" ${isCompared ? 'checked' : ''} onchange="toggleCompare('${p.id}')" class="rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+              <span>Compare</span>
+            </label>
+            <button onclick="toggleWishlist('${p.id}')" class="p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-500 transition" aria-label="Save ${p.title}">
+              <svg class="w-4 h-4 ${getWishlist().includes(p.id) ? 'fill-rose-500 text-rose-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </button>
+          </div>
         </div>
 
         <!-- Product Image & Quick View -->
@@ -736,7 +741,7 @@ function verifyPincodeFromModal() {
   }
 
   deliveryPincode = code;
-  const hub = METRO_HUBS[code] || { city: "Metro Hub", store: "Croma Regional Fulfillment Center", time: "Express 24-Hr" };
+  const hub = METRO_HUBS[code] || { city: "Metro Hub", store: "VOLTÉ Regional Fulfillment Center", time: "Express 24-Hr" };
 
   const locEl = document.getElementById("header-location");
   if (locEl) {
@@ -747,7 +752,7 @@ function verifyPincodeFromModal() {
   closePincodeModal();
 }
 
-// Cart System with ZipCare Protection Add-on
+// Cart System with VOLTÉ Care+ Protection Add-on
 function addToCart(productId, event) {
   if (event) event.stopPropagation();
   const product = PRODUCTS_DATA.find(p => p.id === productId);
@@ -783,11 +788,11 @@ function updateQuantity(productId, delta) {
   }
 }
 
-function toggleZipCare() {
-  addZipCare = !addZipCare;
+function toggleVolteCare() {
+  addVolteCare = !addVolteCare;
   updateCartUI();
-  showToast(addZipCare ? "ZipCare Warranty Added" : "ZipCare Removed", 
-    addZipCare ? "1-Year Extended Warranty added to your order." : "Warranty removed from your basket.");
+  showToast(addVolteCare ? "VOLTÉ Care+ Warranty Added" : "VOLTÉ Care+ Removed", 
+    addVolteCare ? "1-Year Extended Warranty added to your order." : "Warranty removed from your basket.");
 }
 
 function updateCartUI() {
@@ -796,7 +801,7 @@ function updateCartUI() {
   const itemsContainer = document.getElementById("cart-items");
   const subtotalEl = document.getElementById("cart-subtotal");
   const discountEl = document.getElementById("cart-discount");
-  const zipCareEl = document.getElementById("cart-zipcare");
+  const careEl = document.getElementById("cart-voltecare");
   const totalEl = document.getElementById("cart-total");
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -818,7 +823,7 @@ function updateCartUI() {
     `;
     if (subtotalEl) subtotalEl.textContent = formatINR(0);
     if (discountEl) discountEl.textContent = "- " + formatINR(0);
-    if (zipCareEl) zipCareEl.textContent = "+ " + formatINR(0);
+    if (careEl) careEl.textContent = "+ " + formatINR(0);
     if (totalEl) totalEl.textContent = formatINR(0);
     return;
   }
@@ -827,12 +832,12 @@ function updateCartUI() {
   let couponDiscount = 0;
   if (appliedCoupon === "FLASH10") {
     couponDiscount = Math.round(subtotal * 0.10);
-  } else if (appliedCoupon === "CROMA2000" && subtotal >= 20000) {
+  } else if (appliedCoupon === "VOLTE2000" && subtotal >= 20000) {
     couponDiscount = 2000;
   }
 
-  const zipCareTotal = addZipCare ? 2499 : 0;
-  const netTotal = Math.max(0, subtotal - couponDiscount + zipCareTotal);
+  const careTotal = addVolteCare ? 2499 : 0;
+  const netTotal = Math.max(0, subtotal - couponDiscount + careTotal);
 
   itemsContainer.innerHTML = `
     ${cart.map(item => `
@@ -858,12 +863,12 @@ function updateCartUI() {
       </div>
     `).join("")}
 
-    <!-- ZipCare Warranty Addon Card -->
+    <!-- VOLTÉ Care+ Warranty Addon Card -->
     <div class="mt-4 p-3.5 bg-teal-50/60 border border-teal-200 rounded-xl">
       <div class="flex items-start gap-3">
-        <input type="checkbox" id="zipcare-checkbox" ${addZipCare ? 'checked' : ''} onchange="toggleZipCare()" class="mt-1 rounded border-teal-400 text-teal-600 focus:ring-teal-500 w-4 h-4 cursor-pointer">
-        <label for="zipcare-checkbox" class="text-xs cursor-pointer select-none">
-          <span class="font-bold text-teal-950 block">Add 1-Year Croma ZipCare Extended Warranty</span>
+        <input type="checkbox" id="voltecare-checkbox" ${addVolteCare ? 'checked' : ''} onchange="toggleVolteCare()" class="mt-1 rounded border-teal-400 text-teal-600 focus:ring-teal-500 w-4 h-4 cursor-pointer">
+        <label for="voltecare-checkbox" class="text-xs cursor-pointer select-none">
+          <span class="font-bold text-teal-950 block">Add 1-Year VOLTÉ Care+ Extended Warranty</span>
           <span class="text-[11px] text-teal-700 block mt-0.5">100% cashless repairs, genuine brand parts & free pickup (+₹2,499)</span>
         </label>
       </div>
@@ -872,7 +877,7 @@ function updateCartUI() {
 
   if (subtotalEl) subtotalEl.textContent = formatINR(subtotal);
   if (discountEl) discountEl.textContent = "- " + formatINR(couponDiscount);
-  if (zipCareEl) zipCareEl.textContent = "+ " + formatINR(zipCareTotal);
+  if (careEl) careEl.textContent = "+ " + formatINR(careTotal);
   if (totalEl) totalEl.textContent = formatINR(netTotal);
 }
 
@@ -883,14 +888,14 @@ function applyCoupon(code) {
   if (promoCode === "FLASH10") {
     appliedCoupon = "FLASH10";
     showToast("Coupon Applied!", "10% Flash Discount applied to your order.");
-  } else if (promoCode === "CROMA2000") {
-    appliedCoupon = "CROMA2000";
+  } else if (promoCode === "VOLTE2000") {
+    appliedCoupon = "VOLTE2000";
     showToast("Coupon Applied!", "Flat ₹2,000 Discount applied on your basket.");
   } else if (promoCode === "FREESHIP") {
     appliedCoupon = "FREESHIP";
     showToast("Coupon Applied!", "Free Express 2-Hour Delivery unlocked.");
   } else {
-    showToast("Invalid Promo Code", "Try FLASH10 or CROMA2000 for instant discount.", "error");
+    showToast("Invalid Promo Code", "Try FLASH10 or VOLTE2000 for instant discount.", "error");
     return;
   }
   updateCartUI();
@@ -967,7 +972,7 @@ function renderQuickViewModalContent(product) {
 
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
           <span class="px-2.5 py-1 rounded text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-            100% Genuine Tata Seal
+            100% Genuine Brand Seal
           </span>
           <span class="px-2.5 py-1 rounded text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
             2-Hour Express Delivery
@@ -1160,8 +1165,8 @@ function verifyOtpAndComplete() {
 }
 
 function completeOrder(name, paymentMethod) {
-  const orderRef = "CR-FLASH-" + Math.floor(10000 + Math.random() * 90000);
-  const hub = METRO_HUBS[deliveryPincode] || { city: "Mumbai", store: "Croma Regional Fulfillment Center" };
+  const orderRef = "VL-FLASH-" + Math.floor(10000 + Math.random() * 90000);
+  const hub = METRO_HUBS[deliveryPincode] || { city: "Mumbai", store: "VOLTÉ Regional Fulfillment Center" };
 
   lastCreatedOrder = {
     ref: orderRef,
@@ -1171,8 +1176,24 @@ function completeOrder(name, paymentMethod) {
     items: [...cart],
     total: document.getElementById("cart-total")?.textContent || "₹1,19,990",
     paymentMethod: paymentMethod,
+    status: "Packing",
     date: new Date().toLocaleDateString("en-IN", { day: 'numeric', month: 'short', year: 'numeric' })
   };
+
+  try {
+    const existing = JSON.parse(localStorage.getItem("volte_orders") || "[]");
+    existing.unshift({
+      ref: orderRef,
+      customer: name,
+      pincode: deliveryPincode,
+      items: cart.map(i => `${i.title} (×${i.quantity})`).join(", "),
+      total: parseInt((lastCreatedOrder.total || "0").replace(/[^0-9]/g, ""), 10) || 0,
+      payment: paymentMethod,
+      status: "Packing",
+      date: lastCreatedOrder.date
+    });
+    localStorage.setItem("volte_orders", JSON.stringify(existing));
+  } catch {}
 
   closeCheckout();
   openReceipt(lastCreatedOrder);
@@ -1195,7 +1216,7 @@ function openReceipt(order) {
         Flash Order Confirmed
       </span>
       <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Thank You, ${order.customerName}!</h2>
-      <p class="text-xs text-slate-500 mb-6">Your electronics order is being packed at Croma's Express Fulfillment Center.</p>
+      <p class="text-xs text-slate-500 mb-6">Your electronics order is being packed at VOLTÉ Express Fulfillment Center.</p>
 
       <!-- Live Order Stepper Timeline -->
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-left">
@@ -1317,8 +1338,112 @@ function setupSearch() {
   });
 }
 
+// Theme, Wishlist & Orders Upgrades
+function applyStoredTheme() {
+  try {
+    if (localStorage.getItem("volte_theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+  } catch {}
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem("volte_theme", "light"); } catch {}
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    try { localStorage.setItem("volte_theme", "dark"); } catch {}
+  }
+}
+
+function getWishlist() {
+  try { return JSON.parse(localStorage.getItem("volte_wishlist") || "[]"); } catch { return []; }
+}
+
+function updateWishlistBadge() {
+  const badge = document.getElementById("wishlist-badge");
+  const count = getWishlist().length;
+  if (!badge) return;
+  badge.textContent = count;
+  badge.style.display = count > 0 ? "flex" : "none";
+}
+
+function toggleWishlist(productId) {
+  let list = getWishlist();
+  if (list.includes(productId)) {
+    list = list.filter(id => id !== productId);
+    showToast("Removed from Saved", "Item removed from your saved deals.");
+  } else {
+    list.push(productId);
+    showToast("Saved Deal", "Added to your saved deals.");
+  }
+  try { localStorage.setItem("volte_wishlist", JSON.stringify(list)); } catch {}
+  updateWishlistBadge();
+  renderProducts();
+}
+
+function openWishlistModal() {
+  const modal = document.getElementById("wishlist-modal");
+  const body = document.getElementById("wishlist-modal-body");
+  if (!modal || !body) return;
+  const list = getWishlist();
+  const savedItems = products.filter(p => list.includes(p.id));
+  body.innerHTML = savedItems.length
+    ? savedItems.map(p => `
+      <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+        <img src="${p.image}" alt="${p.title}" class="w-14 h-14 object-contain bg-white rounded-lg p-1 border border-slate-200">
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-bold text-slate-900 truncate">${p.title}</div>
+          <div class="text-xs font-mono font-extrabold text-teal-600 mt-0.5">${formatINR(p.flashPrice)} <span class="text-slate-400 line-through font-normal">${formatINR(p.mrp)}</span></div>
+        </div>
+        <button onclick="addToCart('${p.id}', event); closeWishlistModal();" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">Add</button>
+        <button onclick="toggleWishlist('${p.id}'); openWishlistModal();" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg text-xs font-bold">✕</button>
+      </div>
+    `).join("")
+    : `<div class="text-center py-8 text-xs text-slate-500">No saved deals yet. Tap the heart on any product to bookmark it.</div>`;
+  modal.classList.add("open");
+}
+
+function closeWishlistModal() {
+  document.getElementById("wishlist-modal")?.classList.remove("open");
+}
+
+function openOrdersModal() {
+  const modal = document.getElementById("orders-modal");
+  const body = document.getElementById("orders-modal-body");
+  if (!modal || !body) return;
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem("volte_orders") || "[]"); } catch {}
+  body.innerHTML = orders.length
+    ? orders.map(o => `
+      <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-extrabold text-slate-900">${o.ref}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800">${o.status || 'Confirmed'}</span>
+        </div>
+        <div class="text-xs text-slate-600">${o.items}</div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+          <span>${o.date || 'Today'} · ${o.payment || ''}</span>
+          <span class="font-mono font-bold text-slate-900">${typeof o.total === 'number' ? formatINR(o.total) : o.total}</span>
+        </div>
+      </div>
+    `).join("")
+    : `<div class="text-center py-8 text-xs text-slate-500">No orders placed yet. Complete a flash checkout to track it here.</div>`;
+  modal.classList.add("open");
+}
+
+function closeOrdersModal() {
+  document.getElementById("orders-modal")?.classList.remove("open");
+}
+
 // Initialize on Load
 document.addEventListener("DOMContentLoaded", () => {
+  applyStoredTheme();
+  updateWishlistBadge();
   setupCategories();
   renderProducts();
   setupSearch();
@@ -1332,6 +1457,8 @@ document.addEventListener("DOMContentLoaded", () => {
       closeReceipt();
       closeCompareModal();
       closePincodeModal();
+      closeWishlistModal();
+      closeOrdersModal();
       toggleCart(false);
     }
   });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Croma Flash Sale | Store Operations & Admin Dashboard</title>
+  <title>VOLTÉ Flash | Store Operations & Admin Dashboard</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -12,7 +12,7 @@
       theme: {
         extend: {
           colors: {
-            croma: {
+            volte: {
               teal: '#00877b',
               dark: '#00665c',
               light: '#e6f6f4'
@@ -46,12 +46,12 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="text-xl font-black tracking-tight text-slate-900">cro<span class="text-teal-600">m</span>a</span>
+              <span class="text-xl font-black tracking-tight text-slate-900">VOLT<span class="text-teal-600">É</span></span>
               <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-slate-900 text-white tracking-wider">
                 ADMIN DESK
               </span>
             </div>
-            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-1">Tata Omnichannel Ops</span>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-1">VOLTÉ Omnichannel Ops</span>
           </div>
         </a>
 
@@ -64,6 +64,9 @@
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-3">
+        <button onclick="toggleAdminTheme()" class="p-2 rounded-lg border border-slate-200 hover:border-slate-800 bg-white text-slate-700 transition" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
         <a href="index.html" target="_blank" class="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-800 bg-white text-xs font-bold text-slate-700 transition flex items-center gap-1.5 shadow-sm">
           <span>View Live Storefront</span>
           <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -76,7 +79,7 @@
           </div>
           <div class="hidden md:block text-left">
             <span class="text-xs font-bold text-slate-900 block leading-none">Operations Lead</span>
-            <span class="text-[10px] text-slate-400">admin@croma.com</span>
+            <span class="text-[10px] text-slate-400">admin@volte.store</span>
           </div>
         </div>
       </div>
@@ -145,10 +148,10 @@
 
         <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-            <span>ZipCare Warranty Upsell</span>
+            <span>VOLTÉ Care+ Warranty Upsell</span>
             <span class="text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded">₹1,94,922</span>
           </div>
-          <div class="text-2xl font-black text-slate-900 font-mono" id="stat-zipcare">78 Plans Added</div>
+          <div class="text-2xl font-black text-slate-900 font-mono" id="stat-voltecare">78 Plans Added</div>
           <p class="text-[11px] text-slate-400 mt-1">54.9% attach rate on Apple & Sony</p>
         </div>
       </div>
