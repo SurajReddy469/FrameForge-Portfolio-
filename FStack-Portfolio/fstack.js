@@ -647,7 +647,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         return;
       }
       if (q.includes("admin") || q.includes("dashboard") || q.includes("manage") || q.includes("inventory")) {
-        addMsg("Yes! Every store &amp; portal can include an <strong>Owner Admin Console</strong> to update products, stock, pricing, and fulfill orders without touching code.<br><a href=\"cases.html\">See Case Studies →</a>", "bot");
+        addMsg("Yes! Every store &amp; portal can include an <strong>Owner Admin Console</strong> to update products, stock, pricing, and fulfill orders without touching code.<br><a href=\"work.html\">See Live Builds →</a>", "bot");
         setChips([["timeline", "Timeline & pricing"], ["hire", "Start a project"]]);
         return;
       }
