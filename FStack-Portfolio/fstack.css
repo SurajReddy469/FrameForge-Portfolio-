@@ -265,9 +265,9 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid #9da998;border-
 .project .project-meta{font-size:9.5px;margin:10px 0 4px}
 .project h3{font-size:21px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .project>p{font-size:13px;line-height:1.45;margin:4px 0 2px;max-width:none;color:var(--muted)}
-.project .preview-btn,.project .admin-btn{padding:7px 12px;font-size:12px;flex:1;justify-content:center;white-space:nowrap}
+.project .preview-btn,.project .admin-btn{padding:7px 12px;font-size:12px;width:100%;justify-content:center;white-space:nowrap}
 .project .admin-btn svg{width:13px;height:13px;flex-shrink:0}
-.project-card-actions{margin-top:auto;padding-top:12px;display:flex;gap:6px}
+.project-card-actions{margin-top:auto;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 [data-theme="dark"] .project{background:#172b21;border-color:var(--line)}
 [data-theme="dark"] .project:hover{border-color:var(--olive)}
 [data-theme="dark"] .founder-card,[data-theme="dark"] .ind-tag{background:#172b21;border-color:var(--line);color:var(--ink)}
