@@ -21,7 +21,7 @@ if (hsTabs.length) {
       kicker: "LUXURY FASHION BOUTIQUE",
       title: "Muse Dept.",
       desc: "Editorial storefront with checkout drawer & live inventory console.",
-      img: "../Gig1/Project6-FashionBoutique/client/assets/campaign.webp",
+      img: "../projects/muse-dept/client/assets/campaign.webp",
       alt: "Muse Dept. editorial fashion campaign",
       url: "http://localhost:4001"
     },
@@ -30,7 +30,7 @@ if (hsTabs.length) {
       kicker: "PERFORMANCE FOOTWEAR",
       title: "STRIDE Athletics",
       desc: "SQLite-backed footwear storefront with owner catalog & order console.",
-      img: "../stride-athletics-admin/public/assets/motion-campaign.webp",
+      img: "../projects/stride-athletics/public/assets/motion-campaign.webp",
       alt: "STRIDE Athletics performance footwear campaign",
       url: "http://127.0.0.1:3000/"
     },

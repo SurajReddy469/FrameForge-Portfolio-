@@ -28,7 +28,7 @@ const LOCAL_DEV_SERVERS = [
     url: "http://localhost:5173/",
     category: "local",
     meta: "Vite Dev Server · Gig1/Project1",
-    localHint: "Set-Location Gig1\\Project1-RealEstate\\client; npm run dev"
+    localHint: "Set-Location projects\\urbannest\\client; npm run dev"
   },
   {
     id: "local-gourmet-5174",
@@ -36,7 +36,7 @@ const LOCAL_DEV_SERVERS = [
     url: "http://localhost:5174/",
     category: "local",
     meta: "Vite Dev Server · Gig1/Project2",
-    localHint: "Set-Location Gig1\\Project2-Restaurant\\client; npm run dev"
+    localHint: "Set-Location projects\\gourmethaven\\client; npm run dev"
   }
 ];
 
