@@ -314,6 +314,230 @@ let PRODUCTS_DATA = [
     reviews: [
       { author: "Karan D.", city: "Kolkata", rating: 5, date: "6 days ago", comment: "3000 nits display is crystal clear even on sunny trail runs. Built like a luxury tank." }
     ]
+  },
+  {
+    id: "iphone-16-pro",
+    title: "Apple iPhone 16 Pro (256GB, Desert Titanium)",
+    category: "phones",
+    brand: "Apple",
+    image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "256GB · Desert Titanium", price: 114900, mrp: 129900 },
+      { label: "512GB · Natural Titanium", price: 134900, mrp: 149900 }
+    ],
+    flashPrice: 114900,
+    mrp: 129900,
+    discountPercent: 12,
+    rating: 4.9,
+    reviewCount: 1140,
+    stockTotal: 40,
+    stockClaimed: 33,
+    bankOffer: "₹5,000 Instant Discount with HDFC & ICICI Cards",
+    emiText: "No Cost EMI from ₹9,575/month",
+    badge: "🔥 FLAGSHIP DROP",
+    carePrice: 3499,
+    specs: {
+      "Display": "6.3\" Super Retina XDR ProMotion 120Hz",
+      "Chipset": "A18 Pro 3nm Chip with 6-Core GPU",
+      "Camera": "48MP Fusion + 48MP Ultra Wide + 5x Telephoto",
+      "Video": "4K 120fps Dolby Vision with Camera Control",
+      "Build": "Grade 5 Titanium with Ceramic Shield",
+      "Warranty": "1 Year Apple Brand Warranty"
+    },
+    inBox: "iPhone 16 Pro, USB-C Woven Charge Cable (1m), Documentation",
+    overview: "Powered by the A18 Pro chip with Grade 5 titanium design, 4K 120fps Dolby Vision capture, and dedicated Camera Control.",
+    reviews: [
+      { author: "Siddharth M.", city: "Mumbai", rating: 5, date: "1 day ago", comment: "Desert Titanium looks unreal in person and Camera Control is super handy." }
+    ]
+  },
+  {
+    id: "rog-zephyrus-g16",
+    title: "ASUS ROG Zephyrus G16 OLED (Core Ultra 9, RTX 4070, 32GB)",
+    category: "laptops",
+    brand: "ASUS",
+    image: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "32GB / 1TB SSD · Eclipse Gray", price: 164990, mrp: 199990 }
+    ],
+    flashPrice: 164990,
+    mrp: 199990,
+    discountPercent: 18,
+    rating: 4.8,
+    reviewCount: 410,
+    stockTotal: 15,
+    stockClaimed: 12,
+    bankOffer: "Flat ₹6,000 Off on No-Cost EMI",
+    emiText: "No Cost EMI from ₹13,749/month",
+    badge: "⚡ CREATOR PRO",
+    carePrice: 3999,
+    specs: {
+      "Display": "16\" 2.5K 240Hz ROG Nebula OLED",
+      "Processor": "Intel Core Ultra 9 185H",
+      "Graphics": "NVIDIA GeForce RTX 4070 8GB GDDR6",
+      "Memory & SSD": "32GB LPDDR5X + 1TB PCIe 4.0 NVMe",
+      "Chassis": "CNC-Machined Aluminum (1.85 kg)",
+      "Warranty": "1 Year ASUS Onsite Warranty"
+    },
+    inBox: "ROG Zephyrus G16, 200W Slim Adapter, ROG Sleeve",
+    overview: "Ultra-thin CNC-milled aluminum creator and gaming powerhouse featuring a 240Hz OLED display and RTX 4070 graphics.",
+    reviews: [
+      { author: "Raghav K.", city: "Bengaluru", rating: 5, date: "3 days ago", comment: "240Hz OLED makes both video editing and gaming effortless." }
+    ]
+  },
+  {
+    id: "airpods-max-usbc",
+    title: "Apple AirPods Max (USB-C, Midnight Aluminum)",
+    category: "audio",
+    brand: "Apple",
+    image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "Midnight", price: 49900, mrp: 59900 },
+      { label: "Starlight", price: 49900, mrp: 59900 }
+    ],
+    flashPrice: 49900,
+    mrp: 59900,
+    discountPercent: 17,
+    rating: 4.8,
+    reviewCount: 780,
+    stockTotal: 35,
+    stockClaimed: 28,
+    bankOffer: "₹3,000 Instant Cashback on Estore Club Cards",
+    emiText: "No Cost EMI from ₹4,158/month",
+    badge: "🎧 STUDIO AUDIO",
+    carePrice: 1999,
+    specs: {
+      "Driver": "Apple-designed 40mm dynamic driver",
+      "ANC": "Pro-level Active Noise Cancellation + Transparency",
+      "Audio": "Personalized Spatial Audio with head tracking",
+      "Battery": "Up to 20 hours with ANC & Spatial Audio",
+      "Port": "USB-C Lossless Charging & Audio",
+      "Warranty": "1 Year Apple Brand Warranty"
+    },
+    inBox: "AirPods Max, Smart Case, USB-C Charge Cable",
+    overview: "Over-ear acoustic perfection machined from anodized aluminum with breathable knit mesh canopy and studio-grade ANC.",
+    reviews: [
+      { author: "Neha S.", city: "Delhi", rating: 5, date: "2 days ago", comment: "Spatial Audio with Apple TV and USB-C charging is a huge upgrade." }
+    ]
+  },
+  {
+    id: "sony-bravia-a80l-55",
+    title: "Sony BRAVIA XR A80L 55\" 4K OLED Google TV",
+    category: "tv",
+    brand: "Sony",
+    image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "55 Inch", price: 139990, mrp: 179990 }
+    ],
+    flashPrice: 139990,
+    mrp: 179990,
+    discountPercent: 22,
+    rating: 4.9,
+    reviewCount: 340,
+    stockTotal: 12,
+    stockClaimed: 9,
+    bankOffer: "Flat ₹7,500 Bank Discount + Free Wall Mount",
+    emiText: "No Cost EMI from ₹11,665/month",
+    badge: "📺 CINEMA OLED",
+    carePrice: 4999,
+    specs: {
+      "Panel": "55-inch 4K XR OLED 120Hz",
+      "Processor": "Cognitive Processor XR",
+      "Audio": "Acoustic Surface Audio+ (50W)",
+      "Gaming": "HDMI 2.1, VRR, ALLM, Perfect for PS5",
+      "Smart OS": "Google TV with Dolby Vision & Atmos",
+      "Warranty": "2 Years Sony Comprehensive Warranty"
+    },
+    inBox: "TV Unit, Voice Remote, Table-Top Stand, Power Cord",
+    overview: "Pure OLED blacks powered by Sony's Cognitive Processor XR and Acoustic Surface Audio+ where the screen itself acts as the speaker.",
+    reviews: [
+      { author: "Vikrant P.", city: "Pune", rating: 5, date: "4 days ago", comment: "Sound coming straight from the OLED panel feels like a private cinema." }
+    ]
+  },
+  {
+    id: "dyson-tp09-purifier",
+    title: "Dyson Purifier Cool Formaldehyde TP09 Air Purifier",
+    category: "appliances",
+    brand: "Dyson",
+    image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "White / Gold", price: 52900, mrp: 65900 }
+    ],
+    flashPrice: 52900,
+    mrp: 65900,
+    discountPercent: 20,
+    rating: 4.8,
+    reviewCount: 490,
+    stockTotal: 25,
+    stockClaimed: 19,
+    bankOffer: "₹2,500 Instant Discount on Cards",
+    emiText: "No Cost EMI from ₹4,408/month",
+    badge: "🏠 CLEAN AIR",
+    carePrice: 1999,
+    specs: {
+      "Filtration": "HEPA H13 + Activated Carbon + Catalytic Filter",
+      "Sensors": "Solid-state Formaldehyde, PM2.5, PM10, VOC, NO2",
+      "Airflow": "Air Multiplier 350° Oscillation",
+      "Smart Control": "MyDyson App, Alexa & Siri",
+      "Noise": "Ultra-quiet Night Mode",
+      "Warranty": "2 Years Dyson Official Warranty"
+    },
+    inBox: "Dyson TP09 Purifier, Remote Control, Pre-installed HEPA Filter",
+    overview: "Captures 99.95% of ultrafine particles and continuously destroys formaldehyde with a solid-state sensor and HEPA H13 sealed filtration.",
+    reviews: [
+      { author: "Meera G.", city: "Gurugram", rating: 5, date: "5 days ago", comment: "AQI inside dropped from 180 to 12 in twenty minutes." }
+    ]
+  },
+  {
+    id: "nintendo-switch-oled",
+    title: "Nintendo Switch OLED Model (Mario Red Edition, 64GB)",
+    category: "gaming",
+    brand: "Nintendo",
+    image: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=700&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=700&q=80"
+    ],
+    variants: [
+      { label: "64GB · Mario Red", price: 29990, mrp: 36990 }
+    ],
+    flashPrice: 29990,
+    mrp: 36990,
+    discountPercent: 19,
+    rating: 4.9,
+    reviewCount: 670,
+    stockTotal: 30,
+    stockClaimed: 24,
+    bankOffer: "₹1,500 Instant Discount on UPI & Cards",
+    emiText: "No Cost EMI from ₹2,499/month",
+    badge: "🎮 PORTABLE OLED",
+    carePrice: 1499,
+    specs: {
+      "Display": "7-inch Vibrant OLED Touchscreen",
+      "Storage": "64GB Internal (microSD expandable)",
+      "Audio": "Enhanced onboard stereo speakers",
+      "Dock": "Wired LAN port included in dock",
+      "Battery": "4.5 to 9 hours handheld play",
+      "Warranty": "1 Year Seller Replacement Warranty"
+    },
+    inBox: "Switch OLED Console, Joy-Con (L/R), Dock, HDMI Cable, AC Adapter",
+    overview: "Play at home on the TV or on the go with a vibrant 7-inch OLED screen, wide adjustable stand, and enhanced tabletop audio.",
+    reviews: [
+      { author: "Arjun R.", city: "Hyderabad", rating: 5, date: "2 days ago", comment: "The 7-inch OLED colors make Tears of the Kingdom look phenomenal." }
+    ]
   }
 ];
 
