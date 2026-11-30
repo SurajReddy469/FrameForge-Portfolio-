@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Estore Flash Drops</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white font-extrabold shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-black tracking-tight text-slate-900">E<span class="text-teal-600">store</span></span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-teal-50 text-teal-700 border border-teal-200">CHECKOUT</span>
+            </div>
+            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block -mt-1">ESTORE DIRECT</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          256-Bit SSL Encrypted
+        </span>
+        <button onclick="toggleCheckoutTheme()" class="p-2 rounded-xl border border-slate-200 hover:border-slate-800 bg-white text-slate-700 transition" aria-label="Toggle Dark Mode">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <a href="index.html" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:border-slate-800 bg-white text-xs font-bold text-slate-700 transition">
+          ← Back to Store
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Checkout Area -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- Stepper -->
+    <div class="flex items-center justify-center gap-3 text-xs font-bold mb-8">
+      <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">1. Bag</span>
+      <span class="w-6 h-0.5 bg-teal-500"></span>
+      <span id="step-2" class="px-3 py-1 rounded-full bg-teal-600 text-white">2. Shipping &amp; Payment</span>
+      <span class="w-6 h-0.5 bg-slate-200"></span>
+      <span id="step-3" class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200">3. Confirmed</span>
+    </div>
+
+    <!-- Empty Cart State -->
+    <div id="empty-state" class="hidden max-w-md mx-auto text-center py-16 px-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+      <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      </div>
+      <h1 class="text-lg font-extrabold text-slate-900">Your checkout bag is empty</h1>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Add any flash deal from Estore to complete your order.</p>
+      <a href="index.html" class="inline-block px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition">Browse Flash Deals</a>
+    </div>
+
+    <!-- Checkout 2-Column Grid -->
+    <div id="checkout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Shipping & Payment Form -->
+      <form id="checkout-page-form" onsubmit="handleCheckoutSubmit(event)" class="lg:col-span-7 space-y-6">
+
+        <!-- Shipping Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h1 class="text-base font-extrabold text-slate-900">Shipping &amp; Express Delivery</h1>
+              <p class="text-xs text-slate-500" id="hub-status-text">2-Hour Express Hub: Mumbai (400001)</p>
+            </div>
+            <button type="button" onclick="quickFillAddress()" class="px-3 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-bold rounded-lg border border-teal-200 transition">
+              ⚡ Quick Fill Saved Address
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Full Name</label>
+            <input type="text" id="co-name" required placeholder="e.g. Aarav Sharma" class="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Mobile Number</label>
+              <input type="tel" id="co-phone" required placeholder="+91 98765 43210" class="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600 font-mono">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Email Address</label>
+              <input type="email" id="co-email" required placeholder="aarav@example.com" class="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Street Address &amp; Landmark</label>
+            <input type="text" id="co-address" required placeholder="Flat / House No., Building, Street" class="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">City</label>
+              <input type="text" id="co-city" required placeholder="Mumbai" class="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Pincode</label>
+              <input type="text" id="co-pincode" required maxlength="6" placeholder="400001" oninput="updateHubLabel(this.value)" class="w-full text-xs p-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600 font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">Payment Method</h2>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="pay-method" value="UPI" checked onchange="switchPaymentFields('UPI')" class="peer sr-only">
+              <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-teal-600 peer-checked:bg-teal-50/60 text-center text-xs font-bold transition">
+                UPI / QR
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pay-method" value="CARD" onchange="switchPaymentFields('CARD')" class="peer sr-only">
+              <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-teal-600 peer-checked:bg-teal-50/60 text-center text-xs font-bold transition">
+                Credit / Debit
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pay-method" value="EMI" onchange="switchPaymentFields('EMI')" class="peer sr-only">
+              <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-teal-600 peer-checked:bg-teal-50/60 text-center text-xs font-bold transition">
+                No-Cost EMI
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="pay-method" value="COD" onchange="switchPaymentFields('COD')" class="peer sr-only">
+              <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-teal-600 peer-checked:bg-teal-50/60 text-center text-xs font-bold transition">
+                Pay on Delivery
+              </div>
+            </label>
+          </div>
+
+          <div id="pay-box-UPI" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-4">
+            <div>
+              <strong class="text-slate-900 block">Instant UPI Verification</strong>
+              <span>Pay via GPay, PhonePe, Paytm, or any UPI app.</span>
+            </div>
+            <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white border border-slate-200">estore@upi</span>
+          </div>
+
+          <div id="pay-box-CARD" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <input type="text" value="4532 9841 2048 8921" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-white font-mono">
+            <div class="grid grid-cols-2 gap-3">
+              <input type="text" value="08/29" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-white font-mono">
+              <input type="password" value="421" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-white font-mono">
+            </div>
+          </div>
+
+          <div id="pay-box-EMI" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+            <strong class="text-slate-900 block">12-Month Zero-Interest EMI</strong>
+            <span>Available on HDFC, ICICI, SBI &amp; Axis Bank cards.</span>
+          </div>
+
+          <div id="pay-box-COD" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+            <strong class="text-slate-900 block">Cash or UPI at Doorstep</strong>
+            <span>Zero extra convenience fee on flash drop orders.</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-extrabold uppercase tracking-wider transition shadow-lg shadow-teal-600/20">
+          Confirm &amp; Place Order →
+        </button>
+      </form>
+
+      <!-- Right: Sticky Order Summary -->
+      <aside class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm lg:sticky lg:top-24 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-base font-extrabold text-slate-900">Order Summary</h2>
+          <span id="co-item-count" class="text-xs font-mono font-bold text-slate-500">0 items</span>
+        </div>
+
+        <div id="co-items" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+
+        <!-- Estore Care+ -->
+        <div class="p-3.5 bg-teal-50/60 border border-teal-200 rounded-xl flex items-start gap-3">
+          <input type="checkbox" id="co-care" onchange="toggleCheckoutCare()" class="mt-1 rounded border-teal-400 text-teal-600 w-4 h-4 cursor-pointer">
+          <label for="co-care" class="text-xs cursor-pointer select-none">
+            <span class="font-bold text-slate-900 block">Add 1-Year Estore Care+ Protection</span>
+            <span class="text-[11px] text-slate-600 block mt-0.5">100% cashless repairs &amp; free pickup (+₹2,499)</span>
+          </label>
+        </div>
+
+        <!-- Promo Code -->
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <div class="flex gap-2">
+            <input type="text" id="co-coupon" placeholder="Promo code (FLASH10, ESTORE2000)" class="flex-1 text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 uppercase font-mono">
+            <button type="button" onclick="applyCheckoutCoupon()" class="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-lg">Apply</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyCheckoutCoupon('FLASH10')" class="text-[10px] font-mono font-bold px-2 py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 border border-slate-200">FLASH10 (10% Off)</button>
+            <button type="button" onclick="applyCheckoutCoupon('ESTORE2000')" class="text-[10px] font-mono font-bold px-2 py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 border border-slate-200">ESTORE2000 (₹2,000 Off)</button>
+          </div>
+        </div>
+
+        <!-- Totals -->
+        <div class="space-y-2 text-xs pt-3 border-t border-slate-200">
+          <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="co-subtotal" class="font-mono font-bold">₹0</span></div>
+          <div class="flex justify-between text-emerald-600"><span>Flash Coupon Discount</span><span id="co-discount" class="font-mono font-bold">- ₹0</span></div>
+          <div class="flex justify-between text-slate-600"><span>Estore Care+</span><span id="co-care-fee" class="font-mono font-bold">+ ₹0</span></div>
+          <div class="flex justify-between text-emerald-600"><span>2-Hour Express Delivery</span><span class="font-mono font-bold">FREE</span></div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+            <span>Total Payable</span><span id="co-total" class="font-mono">₹0</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Order Confirmed State -->
+    <div id="confirmed-state" class="hidden max-w-xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm text-center space-y-5">
+      <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 mx-auto flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 uppercase tracking-wider mb-2">Order Confirmed</span>
+        <h2 class="text-2xl font-extrabold text-slate-900" id="conf-heading">Thank you!</h2>
+        <p class="text-xs text-slate-500 mt-1" id="conf-sub">Your order is being packed at Estore Express Fulfillment Center.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-left space-y-2 text-xs" id="conf-details"></div>
+      <div class="flex flex-wrap gap-3 justify-center pt-2">
+        <a href="index.html" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition">Continue Shopping</a>
+        <button type="button" onclick="window.print()" class="px-5 py-2.5 border border-slate-200 hover:border-slate-800 rounded-xl text-xs font-bold transition">Print Receipt</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const HUBS = {
+      "400001": "Mumbai · Lower Parel Hub",
+      "110001": "Delhi · Connaught Place Hub",
+      "560001": "Bengaluru · Indiranagar Hub",
+      "500081": "Hyderabad · Jubilee Hills Hub",
+      "600001": "Chennai · Royapettah Hub",
+      "411001": "Pune · Hadapsar Hub",
+      "700001": "Kolkata · Jadavpur Hub"
+    };
+    let cart = [];
+    let meta = { appliedCoupon: null, addEstoreCare: false, deliveryPincode: "400001" };
+
+    const fmt = n => "₹" + Math.round(n).toLocaleString("en-IN");
+
+    function toggleCheckoutTheme() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("estore_theme", "light");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("estore_theme", "dark");
+      }
+    }
+
+    function saveAll() {
+      localStorage.setItem("estore_cart", JSON.stringify(cart));
+      localStorage.setItem("estore_checkout_meta", JSON.stringify(meta));
+    }
+
+    function updateHubLabel(pin) {
+      meta.deliveryPincode = pin;
+      const el = document.getElementById("hub-status-text");
+      if (el) el.textContent = "2-Hour Express Hub: " + (HUBS[pin] || "Standard Express Hub (" + (pin || "400001") + ")");
+    }
+
+    function switchPaymentFields(method) {
+      ["UPI", "CARD", "EMI", "COD"].forEach(m => {
+        document.getElementById("pay-box-" + m)?.classList.toggle("hidden", m !== method);
+      });
+    }
+
+    function quickFillAddress() {
+      document.getElementById("co-name").value = "Aarav Sharma";
+      document.getElementById("co-phone").value = "+91 98765 43210";
+      document.getElementById("co-email").value = "aarav.sharma@example.com";
+      document.getElementById("co-address").value = "Apt 802, Sea Breeze Towers, Worli";
+      document.getElementById("co-city").value = "Mumbai";
+      document.getElementById("co-pincode").value = "400001";
+      updateHubLabel("400001");
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].quantity += delta;
+      if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+      saveAll();
+      renderSummary();
+    }
+
+    function toggleCheckoutCare() {
+      meta.addEstoreCare = document.getElementById("co-care").checked;
+      saveAll();
+      renderSummary();
+    }
+
+    function applyCheckoutCoupon(code) {
+      const val = (code || document.getElementById("co-coupon").value || "").trim().toUpperCase();
+      if (["FLASH10", "ESTORE2000", "FREESHIP"].includes(val)) {
+        meta.appliedCoupon = val;
+        document.getElementById("co-coupon").value = val;
+        saveAll();
+        renderSummary();
+      }
+    }
+
+    function calcTotals() {
+      const subtotal = cart.reduce((s, i) => s + i.flashPrice * i.quantity, 0);
+      let discount = 0;
+      if (meta.appliedCoupon === "FLASH10") discount = Math.round(subtotal * 0.1);
+      if (meta.appliedCoupon === "ESTORE2000") discount = Math.min(subtotal, 2000);
+      const careFee = meta.addEstoreCare && cart.length ? 2499 : 0;
+      return { subtotal, discount, careFee, total: Math.max(0, subtotal - discount + careFee) };
+    }
+
+    function renderSummary() {
+      const grid = document.getElementById("checkout-grid");
+      const empty = document.getElementById("empty-state");
+      if (!cart.length) {
+        grid.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+      grid.classList.remove("hidden");
+      empty.classList.add("hidden");
+
+      const totalCount = cart.reduce((s, i) => s + i.quantity, 0);
+      document.getElementById("co-item-count").textContent = `${totalCount} ${totalCount === 1 ? "item" : "items"}`;
+      document.getElementById("co-care").checked = !!meta.addEstoreCare;
+      if (meta.appliedCoupon) document.getElementById("co-coupon").value = meta.appliedCoupon;
+
+      document.getElementById("co-items").innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <img src="${item.image}" alt="${item.title}" class="w-14 h-14 object-cover rounded-lg flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate">${item.title}</div>
+            <div class="text-xs font-mono font-bold text-teal-700 mt-0.5">${fmt(item.flashPrice)}</div>
+            <div class="inline-flex items-center border border-slate-200 bg-white rounded-lg mt-1.5">
+              <button type="button" onclick="changeQty(${idx}, -1)" class="px-2 py-0.5 text-xs font-bold">−</button>
+              <span class="px-2 text-xs font-mono font-bold">${item.quantity}</span>
+              <button type="button" onclick="changeQty(${idx}, 1)" class="px-2 py-0.5 text-xs font-bold">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const t = calcTotals();
+      document.getElementById("co-subtotal").textContent = fmt(t.subtotal);
+      document.getElementById("co-discount").textContent = "- " + fmt(t.discount);
+      document.getElementById("co-care-fee").textContent = "+ " + fmt(t.careFee);
+      document.getElementById("co-total").textContent = fmt(t.total);
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("co-name").value.trim();
+      const pin = document.getElementById("co-pincode").value.trim() || "400001";
+      const method = document.querySelector('input[name="pay-method"]:checked')?.value || "UPI";
+      const t = calcTotals();
+      const ref = "ES-FLASH-" + Math.floor(10000 + Math.random() * 90000);
+      const date = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+      const orders = JSON.parse(localStorage.getItem("estore_orders") || "[]");
+      orders.unshift({
+        ref,
+        customer: name,
+        pincode: pin,
+        items: cart.map(i => `${i.title} (×${i.quantity})`).join(", "),
+        total: t.total,
+        payment: method,
+        status: "Packing",
+        date
+      });
+      localStorage.setItem("estore_orders", JSON.stringify(orders));
+
+      cart = [];
+      meta.appliedCoupon = null;
+      meta.addEstoreCare = false;
+      saveAll();
+
+      document.getElementById("checkout-grid").classList.add("hidden");
+      document.getElementById("confirmed-state").classList.remove("hidden");
+      document.getElementById("step-2").className = "px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200";
+      document.getElementById("step-3").className = "px-3 py-1 rounded-full bg-emerald-600 text-white";
+      document.getElementById("conf-heading").textContent = `Thank you, ${name}!`;
+      document.getElementById("conf-details").innerHTML = `
+        <div class="flex justify-between"><span>Order Reference</span><strong class="font-mono">${ref}</strong></div>
+        <div class="flex justify-between"><span>Fulfillment Hub</span><strong>${HUBS[pin] || pin}</strong></div>
+        <div class="flex justify-between"><span>Payment Method</span><strong>${method}</strong></div>
+        <div class="flex justify-between"><span>Total Paid</span><strong class="font-mono text-emerald-700">${fmt(t.total)}</strong></div>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("estore_theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      try {
+        cart = JSON.parse(localStorage.getItem("estore_cart") || "[]");
+        const m = JSON.parse(localStorage.getItem("estore_checkout_meta") || "{}");
+        if (m) meta = { ...meta, ...m };
+      } catch {}
+      if (meta.deliveryPincode) {
+        const pinEl = document.getElementById("co-pincode");
+        if (pinEl) pinEl.value = meta.deliveryPincode;
+        updateHubLabel(meta.deliveryPincode);
+      }
+      renderSummary();
+    });
+  </script>
+</body>
+</html>

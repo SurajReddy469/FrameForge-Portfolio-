@@ -1244,7 +1244,26 @@ function toggleEstoreCare() {
     addEstoreCare ? "1-Year Extended Warranty added to your order." : "Warranty removed from your basket.");
 }
 
+function saveCartState() {
+  try {
+    localStorage.setItem("estore_cart", JSON.stringify(cart.map(i => ({ id: i.id, title: i.title, flashPrice: i.flashPrice, mrp: i.mrp, image: i.image, quantity: i.quantity }))));
+    localStorage.setItem("estore_checkout_meta", JSON.stringify({ appliedCoupon, addEstoreCare, deliveryPincode }));
+  } catch {}
+}
+
+function loadCartState() {
+  try {
+    const savedCart = JSON.parse(localStorage.getItem("estore_cart") || "[]");
+    if (Array.isArray(savedCart)) cart = savedCart;
+    const meta = JSON.parse(localStorage.getItem("estore_checkout_meta") || "{}");
+    if (meta.appliedCoupon) appliedCoupon = meta.appliedCoupon;
+    if (typeof meta.addEstoreCare === "boolean") addEstoreCare = meta.addEstoreCare;
+    if (meta.deliveryPincode) deliveryPincode = meta.deliveryPincode;
+  } catch {}
+}
+
 function updateCartUI() {
+  saveCartState();
   const badge = document.getElementById("cart-badge");
   const countSpan = document.getElementById("cart-drawer-count");
   const itemsContainer = document.getElementById("cart-items");
@@ -1550,9 +1569,8 @@ function openCheckout() {
     showToast("Cart Empty", "Please add items to your cart before proceeding to checkout.", "error");
     return;
   }
-  toggleCart(false);
-  const modal = document.getElementById("checkout-modal");
-  if (modal) modal.classList.add("open");
+  saveCartState();
+  window.location.href = "checkout.html";
 }
 
 function closeCheckout() {
@@ -1892,6 +1910,8 @@ function closeOrdersModal() {
 // Initialize on Load
 document.addEventListener("DOMContentLoaded", () => {
   applyStoredTheme();
+  loadCartState();
+  updateCartUI();
   updateWishlistBadge();
   setupCategories();
   renderProducts();
