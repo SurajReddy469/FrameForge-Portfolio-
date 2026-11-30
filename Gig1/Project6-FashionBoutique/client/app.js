@@ -158,7 +158,16 @@ function toast(message) {
 }
 
 function card(p) {
-  return `<article class="card"><button class="product-link" data-product="${p.id}" aria-label="View ${p.name}, ${money(p.price)}"><div class="card-image"><img src="${photo(p)}" loading="lazy" alt="${p.name} in ${p.shade}">${p.tag ? '<span class="card-tag">' + p.tag + '</span>' : ''}</div><div class="product-nameprice"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><div class="product-shade"><i class="swatch" style="--swatch:${p.color}"></i>${p.shade}</div></button><button class="icon-btn favorite-btn" data-save="${p.id}" aria-label="Save ${p.name}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button></article>`;
+  const totalStock = p.sizes.reduce((s, sz) => s + available(p.id, sz), 0);
+  const minPos = Math.min(...p.sizes.map(sz => available(p.id, sz)).filter(n => n > 0));
+  const badge = !paymentsPaused && totalStock === 0
+    ? '<span class="card-tag sold">Sold out</span>'
+    : !paymentsPaused && minPos <= 3
+      ? '<span class="card-tag low">Low stock</span>'
+      : p.tag
+        ? '<span class="card-tag">' + p.tag + '</span>'
+        : '';
+  return `<article class="card"><button class="product-link" data-product="${p.id}" aria-label="View ${p.name}, ${money(p.price)}"><div class="card-image"><img src="${photo(p)}" loading="lazy" alt="${p.name} in ${p.shade}">${badge}<span class="card-quick">Quick view +</span></div><div class="product-nameprice"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><div class="product-subrow"><div class="product-shade"><i class="swatch" style="--swatch:${p.color}"></i>${p.shade}</div>${p.rating ? '<span class="card-rating"><b>★</b> ' + p.rating.toFixed(1) + '</span>' : ''}</div></button><button class="icon-btn favorite-btn" data-save="${p.id}" aria-label="Save ${p.name}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button></article>`;
 }
 
 function home() {
@@ -376,6 +385,12 @@ function openProduct(id) {
           <p>${p.care}</p>
         </details>
 
+        ${(() => {
+          const pairs = products.filter(x => x.id !== p.id && x.category !== p.category).slice(0, 3);
+          const picks = pairs.length >= 3 ? pairs : products.filter(x => x.id !== p.id).slice(0, 3);
+          return `<div class="pair-section"><h3>Pair it with</h3><div class="pair-grid">${picks.map(x => `<button type="button" class="pair-card" data-product="${x.id}"><img src="${photo(x)}" alt="${x.name}"><strong>${x.name}</strong><span>${money(x.price)}</span></button>`).join('')}</div></div>`;
+        })()}
+
         ${reviewsMarkup}
       </div>
     </div>
@@ -507,7 +522,11 @@ function showBag() {
     </div>
   ` : `
     <div class="promo-box">
-      <small style="color:var(--muted);font-weight:600;">Promo code (Try MUSE10 or FREESHIP)</small>
+      <small style="color:var(--muted);font-weight:600;">Promo code (click to apply)</small>
+      <div class="promo-chips">
+        <button type="button" class="promo-chip" data-promo="MUSE10">MUSE10 · 10% off</button>
+        <button type="button" class="promo-chip" data-promo="FREESHIP">FREESHIP · Free shipping</button>
+      </div>
       <form class="promo-form" id="promo-form">
         <input type="text" class="promo-input" id="promo-input" placeholder="MUSE10" autocomplete="off">
         <button type="submit" class="promo-btn">Apply</button>
@@ -818,16 +837,32 @@ function showSustainability() {
   `, 'sustainability');
 }
 
+function showOrders() {
+  const orders = readArray(keys.orders);
+  if (!orders.length) {
+    drawer('My orders', `<div class="empty">${icon('bag')}<h3>No orders yet.</h3><p class="subtle">Completed orders placed on this device will appear here with tracking details.</p><button class="btn" data-shop>Explore the collection</button></div>`, 'orders');
+    return;
+  }
+  const list = orders.map(o => {
+    const code = 'MD-' + String(o.id || '').slice(-8).toUpperCase();
+    const date = o.created_at ? new Date(o.created_at * 1000).toLocaleDateString() : 'Recent';
+    const itemsText = (o.items || []).map(l => `${l.name} (${l.size}) × ${l.qty}`).join(', ');
+    return `<div class="order-history-card"><div class="order-history-head"><strong>${code}</strong><span class="order-badge ${o.state === 'shipped' ? 'shipped' : ''}">${o.state === 'shipped' ? 'Shipped' : 'Ready to ship'}</span></div><p class="subtle">${date} · ${money(Math.round((o.total || 0) / 100))}</p><p style="font-size:.86rem;margin-top:6px;">${itemsText}</p>${o.tracking ? `<p style="font-size:.84rem;color:#2f6e2b;font-weight:700;margin-top:6px;">Tracking: ${o.tracking}</p>` : ''}</div>`;
+  }).join('');
+  drawer('My orders (' + orders.length + ')', list, 'orders');
+}
+
 function openPanel(kind) {
   switch (kind) {
     case 'search': openSearch(); break;
     case 'saved': showSaved(); break;
     case 'bag': showBag(); break;
+    case 'orders': showOrders(); break;
     case 'checkout': delivery = 'standard'; showCheckout(); break;
     case 'journal': showJournal(); break;
     case 'sustainability': showSustainability(); break;
     case 'menu':
-      drawer('Menu', `<nav class="menu-list"><a href="#shop/new">New in</a><a href="#shop/clothing">Clothing</a><a href="#shop/accessories">Accessories</a><a href="#shop/weekend">The edit</a><button data-open="journal">Journal</button><button data-open="saved">Saved pieces</button></nav>`, 'menu');
+      drawer('Menu', `<nav class="menu-list"><a href="#shop/new">New in</a><a href="#shop/clothing">Clothing</a><a href="#shop/accessories">Accessories</a><a href="#shop/weekend">The edit</a><button data-open="journal">Journal</button><button data-open="saved">Saved pieces</button><button data-open="orders">My orders</button></nav>`, 'menu');
       break;
     case 'about':
       drawer('About Muse Dept.', `<div class="text-copy"><p>Muse Dept. is a fashion boutique for off-duty dressing. Think sun-washed stripes, cherry-red accessories, and easy silhouettes.</p><p class="subtle">Explore the collection and save your favorite pieces.</p><button class="btn" data-shop>Shop the collection</button></div>`, 'about');
@@ -897,6 +932,12 @@ document.addEventListener('click', event => {
   }
 
   const d = button.dataset;
+  if (d.promo) {
+    activePromo = d.promo === 'MUSE10' ? { code: 'MUSE10', discountPercent: 10 } : { code: 'FREESHIP', freeShipping: true };
+    toast(`Promo ${d.promo} applied!`);
+    showBag();
+    return;
+  }
   if (d.open) openPanel(d.open);
   else if ('close' in d) panel.close();
   else if ('shop' in d) returnToShop();
