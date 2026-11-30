@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: freshbasket-api
+    runtime: node
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+
+  - type: cron
+    name: freshbasket-recurring-orders
+    runtime: node
+    schedule: "5 * * * *"
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run subscriptions
+    envVars:
+      - key: MONGODB_URI
+        fromService:
+          type: web
+          name: freshbasket-api
+          envVarKey: MONGODB_URI
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false

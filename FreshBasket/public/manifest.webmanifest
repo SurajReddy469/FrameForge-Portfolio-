@@ -1,0 +1,17 @@
+{
+  "name": "FreshBasket — Freshness Delivered",
+  "short_name": "FreshBasket",
+  "description": "Shop seasonal fruits, farm-fresh vegetables and everyday groceries.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#24582e",
+  "icons": [
+    {
+      "src": "/basket.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

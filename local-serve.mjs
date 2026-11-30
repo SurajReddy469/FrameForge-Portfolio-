@@ -38,6 +38,7 @@ const SITES = [
   { port: 4017, name: 'Paw & Cobble', dir: 'Gig2/Store09-PawAndCobble/dist', spa: true },
   { port: 4018, name: 'Canvas & Curator', dir: 'Gig2/Store10-CanvasCurator/dist', spa: true },
   { port: 4019, name: 'TouchTree', dir: 'TouchTree-source/out', spa: false },
+  { port: 4020, name: 'FreshBasket', dir: 'FreshBasket/dist', spa: true },
 ];
 
 function serveSite(site) {
