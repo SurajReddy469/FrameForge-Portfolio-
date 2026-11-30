@@ -762,7 +762,8 @@ let PRODUCTS_DATA = [
     reviews: [
       { author: "Kabir S.", city: "Delhi", rating: 5, date: "1 day ago", comment: "80Wh battery lets me play AAA titles on flights without needing a power bank." }
     ]
-  }
+  },
+  ...(typeof EXTRA_PRODUCTS !== "undefined" ? EXTRA_PRODUCTS : [])
 ];
 
 // Live Social Proof Activities

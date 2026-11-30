@@ -283,7 +283,8 @@ const DEFAULT_PRODUCTS = [
     stockClaimed: 18,
     badge: "🎮 PC HANDHELD",
     active: true
-  }
+  },
+  ...(typeof EXTRA_PRODUCTS !== "undefined" ? EXTRA_PRODUCTS : [])
 ];
 
 const INITIAL_MOCK_ORDERS = [
