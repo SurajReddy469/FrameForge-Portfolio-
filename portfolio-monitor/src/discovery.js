@@ -39,14 +39,6 @@ const LOCAL_DEV_SERVERS = [
     localHint: "Set-Location Gig1\\Project2-Restaurant\\client; npm run dev"
   },
   {
-    id: "local-apex-5175",
-    name: "ApexMedia Dev (:5175)",
-    url: "http://localhost:5175/",
-    category: "local",
-    meta: "Vite Dev Server · Gig1/Project3",
-    localHint: "Set-Location Gig1\\Project3-Agency\\client; npm run dev"
-  },
-  {
     id: "local-fitpulse-5176",
     name: "FitPulse Dev (:5176)",
     url: "http://localhost:5176/",

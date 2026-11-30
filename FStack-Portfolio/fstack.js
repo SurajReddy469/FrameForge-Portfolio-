@@ -640,9 +640,9 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         setChips([["timeline", "Timeline & launch"], ["hire", "Book a gym site"]]);
         return;
       }
-      if (q.includes("real estate") || q.includes("property") || q.includes("urbannest") || q.includes("agency")) {
-        lastTopic = "Real Estate / Agency Portal";
-        addMsg("<strong>UrbanNest</strong> (Real Estate) and <strong>ApexMedia</strong> (Agency) include interactive comparisons, mortgage/scope calculators, and lead capture.<br>" + previewAction("http://localhost:4004", "UrbanNest Real Estate", "Preview UrbanNest"), "bot");
+      if (q.includes("real estate") || q.includes("property") || q.includes("urbannest")) {
+        lastTopic = "Real Estate Portal";
+        addMsg("<strong>UrbanNest</strong> (Real Estate) includes interactive property comparisons, mortgage calculators, and tour lead capture.<br>" + previewAction("http://localhost:4004", "UrbanNest Real Estate", "Preview UrbanNest"), "bot");
         setChips([["timeline", "Timeline & launch"], ["hire", "Book a portal"]]);
         return;
       }

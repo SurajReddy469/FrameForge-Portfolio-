@@ -29,7 +29,6 @@ const SITES = [
   { port: 4003, name: 'SONIQ X1 Pro', dir: 'SONIQ-X1-Pro/out', spa: false },
   { port: 4004, name: 'UrbanNest Real Estate', dir: 'Gig1/Project1-RealEstate/client/dist', spa: true },
   { port: 4005, name: 'GourmetHaven', dir: 'Gig1/Project2-Restaurant/client/dist', spa: true },
-  { port: 4006, name: 'ApexMedia Agency', dir: 'Gig1/Project3-Agency/client/dist', spa: true },
   { port: 4007, name: 'FitPulse Gym', dir: 'Gig1/Project4-Gym/client/dist', spa: true },
   { port: 4008, name: 'MediCare Plus Clinic', dir: 'Gig1/Project5-Clinic/client/dist', spa: true },
   { port: 4009, name: 'Vanguard Chrono', dir: 'Gig2/Store01-VanguardChrono/dist', spa: true },
