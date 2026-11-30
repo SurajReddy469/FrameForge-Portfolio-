@@ -23,7 +23,7 @@ if (hsTabs.length) {
       desc: "Editorial storefront with checkout drawer & live inventory console.",
       img: "../Gig1/Project6-FashionBoutique/client/assets/campaign.webp",
       alt: "Muse Dept. editorial fashion campaign",
-      url: "https://fstack-muse-dept.vercel.app"
+      url: "http://localhost:4001"
     },
     {
       num: "02 / 03",
@@ -41,7 +41,7 @@ if (hsTabs.length) {
       desc: "Scandinavian all-white flash sale storefront with live deal timers.",
       img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80",
       alt: "Croma Flash Sale minimalist electronics showcase",
-      url: "https://fstack-croma-flashsale.vercel.app"
+      url: "http://localhost:4002"
     }
   ];
   function setHs(i) {
@@ -78,7 +78,7 @@ if (matchBtns.length) {
       title: "Custom E-Commerce Storefront",
       desc: "High-converting storefront with collection filters, slide-out bag, promo codes, and an owner inventory & order console.",
       kind: "Online store",
-      url: "https://fstack-muse-dept.vercel.app",
+      url: "http://localhost:4001",
       previewTitle: "Muse Dept. — Storefront"
     },
     service: {
@@ -87,7 +87,7 @@ if (matchBtns.length) {
       title: "Booking & Reservation Platform",
       desc: "Interactive menus, class or appointment booking, printable slips, and an admin dashboard to manage incoming requests.",
       kind: "Business website",
-      url: "https://frameforge-gourmethaven.vercel.app",
+      url: "http://localhost:4005",
       previewTitle: "GourmetHaven Restaurant"
     },
     agency: {
@@ -96,7 +96,7 @@ if (matchBtns.length) {
       title: "Portal & Lead-Capture Website",
       desc: "Filterable listings or case studies, interactive calculators or scope estimators, and a CRM-ready lead dashboard.",
       kind: "Interactive product website",
-      url: "https://frame-forge-portfolio.vercel.app",
+      url: "http://localhost:4004",
       previewTitle: "UrbanNest Real Estate"
     }
   };
@@ -606,7 +606,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
 
       if (q.includes("fashion") || q.includes("boutique") || q.includes("clothing") || q.includes("muse")) {
         lastTopic = "Luxury Fashion Storefront (Muse Dept.)";
-        addMsg("For fashion &amp; apparel, <strong>Muse Dept.</strong> is our flagship sub-300ms storefront with a slide-out bag, promo codes, and inventory admin.<br>" + previewAction("https://fstack-muse-dept.vercel.app", "Muse Dept. — Storefront", "Preview Muse Dept."), "bot");
+        addMsg("For fashion &amp; apparel, <strong>Muse Dept.</strong> is our flagship sub-300ms storefront with a slide-out bag, promo codes, and inventory admin.<br>" + previewAction("http://localhost:4001", "Muse Dept. — Storefront", "Preview Muse Dept."), "bot");
         setChips([["admin", "How does admin work?"], ["timeline", "Timeline & launch"], ["hire", "Book a similar store"]]);
         return;
       }
@@ -618,31 +618,31 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
       }
       if (q.includes("electronic") || q.includes("croma") || q.includes("flash") || q.includes("tech")) {
         lastTopic = "Electronics Storefront (Croma Flash Sale)";
-        addMsg("<strong>Croma Flash Sale</strong> is an all-white Scandinavian electronics storefront with live deal timers and an admin console.<br>" + previewAction("https://fstack-croma-flashsale.vercel.app", "Croma Flash Sale — Storefront", "Preview Croma Flash Sale"), "bot");
+        addMsg("<strong>Croma Flash Sale</strong> is an all-white Scandinavian electronics storefront with live deal timers and an admin console.<br>" + previewAction("http://localhost:4002", "Croma Flash Sale — Storefront", "Preview Croma Flash Sale"), "bot");
         setChips([["timeline", "Timeline & launch"], ["hire", "Book this build"]]);
         return;
       }
       if (q.includes("restaurant") || q.includes("food") || q.includes("cafe") || q.includes("dining") || q.includes("gourmet")) {
         lastTopic = "Restaurant & Reservations (GourmetHaven)";
-        addMsg("<strong>GourmetHaven</strong> includes dietary-tagged menus, cart checkout, live order tracking, and table reservations.<br>" + previewAction("https://frameforge-gourmethaven.vercel.app", "GourmetHaven Restaurant", "Preview GourmetHaven"), "bot");
+        addMsg("<strong>GourmetHaven</strong> includes dietary-tagged menus, cart checkout, live order tracking, and table reservations.<br>" + previewAction("http://localhost:4005", "GourmetHaven Restaurant", "Preview GourmetHaven"), "bot");
         setChips([["booking", "Other booking sites"], ["hire", "Book a restaurant site"]]);
         return;
       }
       if (q.includes("clinic") || q.includes("doctor") || q.includes("medical") || q.includes("health")) {
         lastTopic = "Medical Clinic Portal (MediCare Plus)";
-        addMsg("<strong>MediCare Plus</strong> features department filters, doctor profiles, and printable appointment slips.<br>" + previewAction("https://frameforge-medicare.vercel.app", "MediCare Plus Clinic", "Preview MediCare Plus"), "bot");
+        addMsg("<strong>MediCare Plus</strong> features department filters, doctor profiles, and printable appointment slips.<br>" + previewAction("http://localhost:4008", "MediCare Plus Clinic", "Preview MediCare Plus"), "bot");
         setChips([["timeline", "Timeline & launch"], ["hire", "Book a clinic site"]]);
         return;
       }
       if (q.includes("gym") || q.includes("fitness") || q.includes("fitpulse")) {
         lastTopic = "Gym & Class Booking (FitPulse)";
-        addMsg("<strong>FitPulse Gym</strong> handles weekly class schedules, trainer profiles, and membership plans.<br>" + previewAction("https://frameforge-fitpulse.vercel.app", "FitPulse Gym", "Preview FitPulse"), "bot");
+        addMsg("<strong>FitPulse Gym</strong> handles weekly class schedules, trainer profiles, and membership plans.<br>" + previewAction("http://localhost:4007", "FitPulse Gym", "Preview FitPulse"), "bot");
         setChips([["timeline", "Timeline & launch"], ["hire", "Book a gym site"]]);
         return;
       }
       if (q.includes("real estate") || q.includes("property") || q.includes("urbannest") || q.includes("agency")) {
         lastTopic = "Real Estate / Agency Portal";
-        addMsg("<strong>UrbanNest</strong> (Real Estate) and <strong>ApexMedia</strong> (Agency) include interactive comparisons, mortgage/scope calculators, and lead capture.<br>" + previewAction("https://frame-forge-portfolio.vercel.app", "UrbanNest Real Estate", "Preview UrbanNest"), "bot");
+        addMsg("<strong>UrbanNest</strong> (Real Estate) and <strong>ApexMedia</strong> (Agency) include interactive comparisons, mortgage/scope calculators, and lead capture.<br>" + previewAction("http://localhost:4004", "UrbanNest Real Estate", "Preview UrbanNest"), "bot");
         setChips([["timeline", "Timeline & launch"], ["hire", "Book a portal"]]);
         return;
       }
