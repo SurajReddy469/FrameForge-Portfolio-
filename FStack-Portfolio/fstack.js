@@ -23,7 +23,7 @@ if (hsTabs.length) {
       desc: "Editorial storefront with checkout drawer & live inventory console.",
       img: "../Gig1/Project6-FashionBoutique/client/assets/campaign.webp",
       alt: "Muse Dept. editorial fashion campaign",
-      url: "../Gig1/Project6-FashionBoutique/client/index.html"
+      url: "https://fstack-muse-dept.vercel.app"
     },
     {
       num: "02 / 03",
@@ -41,7 +41,7 @@ if (hsTabs.length) {
       desc: "Scandinavian all-white flash sale storefront with live deal timers.",
       img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80",
       alt: "Croma Flash Sale minimalist electronics showcase",
-      url: "../Croma-FlashSale-Storefront/index.html"
+      url: "https://fstack-croma-flashsale.vercel.app"
     }
   ];
   function setHs(i) {
@@ -78,7 +78,7 @@ if (matchBtns.length) {
       title: "Custom E-Commerce Storefront",
       desc: "High-converting storefront with collection filters, slide-out bag, promo codes, and an owner inventory & order console.",
       kind: "Online store",
-      url: "../Gig1/Project6-FashionBoutique/client/index.html",
+      url: "https://fstack-muse-dept.vercel.app",
       previewTitle: "Muse Dept. — Storefront"
     },
     service: {
@@ -606,7 +606,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
 
       if (q.includes("fashion") || q.includes("boutique") || q.includes("clothing") || q.includes("muse")) {
         lastTopic = "Luxury Fashion Storefront (Muse Dept.)";
-        addMsg("For fashion &amp; apparel, <strong>Muse Dept.</strong> is our flagship sub-300ms storefront with a slide-out bag, promo codes, and inventory admin.<br>" + previewAction("../Gig1/Project6-FashionBoutique/client/index.html", "Muse Dept. — Storefront", "Preview Muse Dept."), "bot");
+        addMsg("For fashion &amp; apparel, <strong>Muse Dept.</strong> is our flagship sub-300ms storefront with a slide-out bag, promo codes, and inventory admin.<br>" + previewAction("https://fstack-muse-dept.vercel.app", "Muse Dept. — Storefront", "Preview Muse Dept."), "bot");
         setChips([["admin", "How does admin work?"], ["timeline", "Timeline & launch"], ["hire", "Book a similar store"]]);
         return;
       }
@@ -618,7 +618,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
       }
       if (q.includes("electronic") || q.includes("croma") || q.includes("flash") || q.includes("tech")) {
         lastTopic = "Electronics Storefront (Croma Flash Sale)";
-        addMsg("<strong>Croma Flash Sale</strong> is an all-white Scandinavian electronics storefront with live deal timers and an admin console.<br>" + previewAction("../Croma-FlashSale-Storefront/index.html", "Croma Flash Sale — Storefront", "Preview Croma Flash Sale"), "bot");
+        addMsg("<strong>Croma Flash Sale</strong> is an all-white Scandinavian electronics storefront with live deal timers and an admin console.<br>" + previewAction("https://fstack-croma-flashsale.vercel.app", "Croma Flash Sale — Storefront", "Preview Croma Flash Sale"), "bot");
         setChips([["timeline", "Timeline & launch"], ["hire", "Book this build"]]);
         return;
       }
