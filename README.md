@@ -57,7 +57,7 @@ Runs on **http://127.0.0.1:3000/** (Admin: **http://127.0.0.1:3000/admin**)
 | :-: | :--- | :--- | :--- | :--- |
 | 1 | **Muse Dept.** | `http://localhost:4001` | `http://localhost:4001/manage` | `projects/muse-dept` |
 | 2 | **STRIDE Athletics** | `http://127.0.0.1:3000/` | `http://127.0.0.1:3000/admin` | `projects/stride-athletics` |
-| 3 | **VOLTÉ Flash** | `http://localhost:4002` | `http://localhost:4002/admin.html` | `projects/croma-flashsale` |
+| 3 | **Estore** | `http://localhost:4002` | `http://localhost:4002/admin.html` | `projects/croma-flashsale` |
 | 4 | **SONIQ X1 Pro** | `http://localhost:4003` | `http://localhost:4003/admin` | `projects/soniq-x1-pro` |
 | 5 | **FreshBasket** | `http://localhost:4020` | `http://localhost:4020/admin` | `projects/freshbasket` |
 | 6 | **UrbanNest** | `http://localhost:4004` | `http://localhost:4004/admin` | `projects/urbannest` |

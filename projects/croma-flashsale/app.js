@@ -1,4 +1,4 @@
-// VOLTÉ Flash - High-Fidelity Live Retail Storefront Engine
+// Estore - High-Fidelity Live Retail Storefront Engine
 
 let PRODUCTS_DATA = [
   {
@@ -41,7 +41,7 @@ let PRODUCTS_DATA = [
     overview: "Incredible speed, fanless silent architecture, and stunning 15-inch Liquid Retina display powered by next-gen 3nm Apple M3 silicon with hardware-accelerated ray tracing.",
     reviews: [
       { author: "Aditya V.", city: "Mumbai", rating: 5, date: "2 days ago", comment: "Upgraded from an older Intel MacBook. The battery life on M3 is unbelievable—easily gives me 16 hours of coding and multitasking!" },
-      { author: "Siddharth N.", city: "Bengaluru", rating: 5, date: "1 week ago", comment: "Fast 2-hour express delivery by VOLTÉ. Pristine sealed unit with valid AppleCare warranty registered." }
+      { author: "Siddharth N.", city: "Bengaluru", rating: 5, date: "1 week ago", comment: "Fast 2-hour express delivery by Estore. Pristine sealed unit with valid AppleCare warranty registered." }
     ]
   },
   {
@@ -67,7 +67,7 @@ let PRODUCTS_DATA = [
     reviewCount: 1420,
     stockTotal: 40,
     stockClaimed: 36,
-    bankOffer: "Flat ₹4,000 Cashback on VOLTÉ Club & HDFC Cards",
+    bankOffer: "Flat ₹4,000 Cashback on Estore Club & HDFC Cards",
     emiText: "Standard EMI from ₹6,290/month",
     badge: "🔥 HOT SELLER",
     carePrice: 2999,
@@ -329,13 +329,13 @@ const SOCIAL_PROOF_EVENTS = [
 
 // Supported Metro Delivery Hubs
 const METRO_HUBS = {
-  "400001": { city: "Mumbai", store: "VOLTÉ Phoenix Palladium, Lower Parel", time: "2-Hour Express" },
-  "110001": { city: "Delhi", store: "VOLTÉ Connaught Place, Block E", time: "2-Hour Express" },
-  "560001": { city: "Bengaluru", store: "VOLTÉ 100ft Road, Indiranagar", time: "2-Hour Express" },
-  "500081": { city: "Hyderabad", store: "VOLTÉ Jubilee Hills, Road No 36", time: "2-Hour Express" },
-  "600001": { city: "Chennai", store: "VOLTÉ Express Avenue Mall, Royapettah", time: "2-Hour Express" },
-  "411001": { city: "Pune", store: "VOLTÉ Amanora Mall, Hadapsar", time: "2-Hour Express" },
-  "700001": { city: "Kolkata", store: "VOLTÉ South City Mall, Jadavpur", time: "Same-Day Delivery" }
+  "400001": { city: "Mumbai", store: "Estore Phoenix Palladium, Lower Parel", time: "2-Hour Express" },
+  "110001": { city: "Delhi", store: "Estore Connaught Place, Block E", time: "2-Hour Express" },
+  "560001": { city: "Bengaluru", store: "Estore 100ft Road, Indiranagar", time: "2-Hour Express" },
+  "500081": { city: "Hyderabad", store: "Estore Jubilee Hills, Road No 36", time: "2-Hour Express" },
+  "600001": { city: "Chennai", store: "Estore Express Avenue Mall, Royapettah", time: "2-Hour Express" },
+  "411001": { city: "Pune", store: "Estore Amanora Mall, Hadapsar", time: "2-Hour Express" },
+  "700001": { city: "Kolkata", store: "Estore South City Mall, Jadavpur", time: "Same-Day Delivery" }
 };
 
 // State
@@ -345,7 +345,7 @@ let searchQuery = "";
 let appliedCoupon = null;
 let deliveryPincode = "400001";
 let comparedProductIds = [];
-let addVolteCare = false;
+let addEstoreCare = false;
 let countdownTime = { hours: 3, minutes: 41, seconds: 28, milliseconds: 90 };
 let currentQuickViewProduct = null;
 let selectedVariantIndex = 0;
@@ -483,7 +483,7 @@ function renderProducts() {
     const isCompared = comparedProductIds.includes(p.id);
 
     return `
-      <div class="volte-card p-4 sm:p-5 flex flex-col justify-between group relative overflow-hidden" data-id="${p.id}">
+      <div class="estore-card p-4 sm:p-5 flex flex-col justify-between group relative overflow-hidden" data-id="${p.id}">
         <!-- Top Ribbon -->
         <div class="flex items-center justify-between mb-3">
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-rose-50 text-rose-600 border border-rose-200">
@@ -741,7 +741,7 @@ function verifyPincodeFromModal() {
   }
 
   deliveryPincode = code;
-  const hub = METRO_HUBS[code] || { city: "Metro Hub", store: "VOLTÉ Regional Fulfillment Center", time: "Express 24-Hr" };
+  const hub = METRO_HUBS[code] || { city: "Metro Hub", store: "Estore Regional Fulfillment Center", time: "Express 24-Hr" };
 
   const locEl = document.getElementById("header-location");
   if (locEl) {
@@ -752,7 +752,7 @@ function verifyPincodeFromModal() {
   closePincodeModal();
 }
 
-// Cart System with VOLTÉ Care+ Protection Add-on
+// Cart System with Estore Care+ Protection Add-on
 function addToCart(productId, event) {
   if (event) event.stopPropagation();
   const product = PRODUCTS_DATA.find(p => p.id === productId);
@@ -788,11 +788,11 @@ function updateQuantity(productId, delta) {
   }
 }
 
-function toggleVolteCare() {
-  addVolteCare = !addVolteCare;
+function toggleEstoreCare() {
+  addEstoreCare = !addEstoreCare;
   updateCartUI();
-  showToast(addVolteCare ? "VOLTÉ Care+ Warranty Added" : "VOLTÉ Care+ Removed", 
-    addVolteCare ? "1-Year Extended Warranty added to your order." : "Warranty removed from your basket.");
+  showToast(addEstoreCare ? "Estore Care+ Warranty Added" : "Estore Care+ Removed", 
+    addEstoreCare ? "1-Year Extended Warranty added to your order." : "Warranty removed from your basket.");
 }
 
 function updateCartUI() {
@@ -801,7 +801,7 @@ function updateCartUI() {
   const itemsContainer = document.getElementById("cart-items");
   const subtotalEl = document.getElementById("cart-subtotal");
   const discountEl = document.getElementById("cart-discount");
-  const careEl = document.getElementById("cart-voltecare");
+  const careEl = document.getElementById("cart-estorecare");
   const totalEl = document.getElementById("cart-total");
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -832,11 +832,11 @@ function updateCartUI() {
   let couponDiscount = 0;
   if (appliedCoupon === "FLASH10") {
     couponDiscount = Math.round(subtotal * 0.10);
-  } else if (appliedCoupon === "VOLTE2000" && subtotal >= 20000) {
+  } else if (appliedCoupon === "ESTORE2000" && subtotal >= 20000) {
     couponDiscount = 2000;
   }
 
-  const careTotal = addVolteCare ? 2499 : 0;
+  const careTotal = addEstoreCare ? 2499 : 0;
   const netTotal = Math.max(0, subtotal - couponDiscount + careTotal);
 
   itemsContainer.innerHTML = `
@@ -863,12 +863,12 @@ function updateCartUI() {
       </div>
     `).join("")}
 
-    <!-- VOLTÉ Care+ Warranty Addon Card -->
+    <!-- Estore Care+ Warranty Addon Card -->
     <div class="mt-4 p-3.5 bg-teal-50/60 border border-teal-200 rounded-xl">
       <div class="flex items-start gap-3">
-        <input type="checkbox" id="voltecare-checkbox" ${addVolteCare ? 'checked' : ''} onchange="toggleVolteCare()" class="mt-1 rounded border-teal-400 text-teal-600 focus:ring-teal-500 w-4 h-4 cursor-pointer">
-        <label for="voltecare-checkbox" class="text-xs cursor-pointer select-none">
-          <span class="font-bold text-teal-950 block">Add 1-Year VOLTÉ Care+ Extended Warranty</span>
+        <input type="checkbox" id="estorecare-checkbox" ${addEstoreCare ? 'checked' : ''} onchange="toggleEstoreCare()" class="mt-1 rounded border-teal-400 text-teal-600 focus:ring-teal-500 w-4 h-4 cursor-pointer">
+        <label for="estorecare-checkbox" class="text-xs cursor-pointer select-none">
+          <span class="font-bold text-teal-950 block">Add 1-Year Estore Care+ Extended Warranty</span>
           <span class="text-[11px] text-teal-700 block mt-0.5">100% cashless repairs, genuine brand parts & free pickup (+₹2,499)</span>
         </label>
       </div>
@@ -888,14 +888,14 @@ function applyCoupon(code) {
   if (promoCode === "FLASH10") {
     appliedCoupon = "FLASH10";
     showToast("Coupon Applied!", "10% Flash Discount applied to your order.");
-  } else if (promoCode === "VOLTE2000") {
-    appliedCoupon = "VOLTE2000";
+  } else if (promoCode === "ESTORE2000") {
+    appliedCoupon = "ESTORE2000";
     showToast("Coupon Applied!", "Flat ₹2,000 Discount applied on your basket.");
   } else if (promoCode === "FREESHIP") {
     appliedCoupon = "FREESHIP";
     showToast("Coupon Applied!", "Free Express 2-Hour Delivery unlocked.");
   } else {
-    showToast("Invalid Promo Code", "Try FLASH10 or VOLTE2000 for instant discount.", "error");
+    showToast("Invalid Promo Code", "Try FLASH10 or ESTORE2000 for instant discount.", "error");
     return;
   }
   updateCartUI();
@@ -1165,8 +1165,8 @@ function verifyOtpAndComplete() {
 }
 
 function completeOrder(name, paymentMethod) {
-  const orderRef = "VL-FLASH-" + Math.floor(10000 + Math.random() * 90000);
-  const hub = METRO_HUBS[deliveryPincode] || { city: "Mumbai", store: "VOLTÉ Regional Fulfillment Center" };
+  const orderRef = "ES-FLASH-" + Math.floor(10000 + Math.random() * 90000);
+  const hub = METRO_HUBS[deliveryPincode] || { city: "Mumbai", store: "Estore Regional Fulfillment Center" };
 
   lastCreatedOrder = {
     ref: orderRef,
@@ -1181,7 +1181,7 @@ function completeOrder(name, paymentMethod) {
   };
 
   try {
-    const existing = JSON.parse(localStorage.getItem("volte_orders") || "[]");
+    const existing = JSON.parse(localStorage.getItem("estore_orders") || "[]");
     existing.unshift({
       ref: orderRef,
       customer: name,
@@ -1192,7 +1192,7 @@ function completeOrder(name, paymentMethod) {
       status: "Packing",
       date: lastCreatedOrder.date
     });
-    localStorage.setItem("volte_orders", JSON.stringify(existing));
+    localStorage.setItem("estore_orders", JSON.stringify(existing));
   } catch {}
 
   closeCheckout();
@@ -1216,7 +1216,7 @@ function openReceipt(order) {
         Flash Order Confirmed
       </span>
       <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Thank You, ${order.customerName}!</h2>
-      <p class="text-xs text-slate-500 mb-6">Your electronics order is being packed at VOLTÉ Express Fulfillment Center.</p>
+      <p class="text-xs text-slate-500 mb-6">Your electronics order is being packed at Estore Express Fulfillment Center.</p>
 
       <!-- Live Order Stepper Timeline -->
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-left">
@@ -1341,7 +1341,7 @@ function setupSearch() {
 // Theme, Wishlist & Orders Upgrades
 function applyStoredTheme() {
   try {
-    if (localStorage.getItem("volte_theme") === "dark") {
+    if (localStorage.getItem("estore_theme") === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
     } else {
       document.documentElement.removeAttribute("data-theme");
@@ -1353,15 +1353,15 @@ function toggleTheme() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   if (isDark) {
     document.documentElement.removeAttribute("data-theme");
-    try { localStorage.setItem("volte_theme", "light"); } catch {}
+    try { localStorage.setItem("estore_theme", "light"); } catch {}
   } else {
     document.documentElement.setAttribute("data-theme", "dark");
-    try { localStorage.setItem("volte_theme", "dark"); } catch {}
+    try { localStorage.setItem("estore_theme", "dark"); } catch {}
   }
 }
 
 function getWishlist() {
-  try { return JSON.parse(localStorage.getItem("volte_wishlist") || "[]"); } catch { return []; }
+  try { return JSON.parse(localStorage.getItem("estore_wishlist") || "[]"); } catch { return []; }
 }
 
 function updateWishlistBadge() {
@@ -1381,7 +1381,7 @@ function toggleWishlist(productId) {
     list.push(productId);
     showToast("Saved Deal", "Added to your saved deals.");
   }
-  try { localStorage.setItem("volte_wishlist", JSON.stringify(list)); } catch {}
+  try { localStorage.setItem("estore_wishlist", JSON.stringify(list)); } catch {}
   updateWishlistBadge();
   renderProducts();
 }
@@ -1417,7 +1417,7 @@ function openOrdersModal() {
   const body = document.getElementById("orders-modal-body");
   if (!modal || !body) return;
   let orders = [];
-  try { orders = JSON.parse(localStorage.getItem("volte_orders") || "[]"); } catch {}
+  try { orders = JSON.parse(localStorage.getItem("estore_orders") || "[]"); } catch {}
   body.innerHTML = orders.length
     ? orders.map(o => `
       <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">

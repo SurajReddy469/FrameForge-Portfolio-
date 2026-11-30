@@ -1,7 +1,7 @@
-// VOLTÉ Flash - Admin Operations Desk Engine
+// Estore - Admin Operations Desk Engine
 
-const PRODUCTS_STORAGE_KEY = "volte_flash_products";
-const ORDERS_STORAGE_KEY = "volte_flash_orders";
+const PRODUCTS_STORAGE_KEY = "estore_flash_products";
+const ORDERS_STORAGE_KEY = "estore_flash_orders";
 
 const DEFAULT_PRODUCTS = [
   {
@@ -120,11 +120,11 @@ const DEFAULT_PRODUCTS = [
 
 const INITIAL_MOCK_ORDERS = [
   {
-    ref: "VL-FLASH-94812",
+    ref: "ES-FLASH-94812",
     customerName: "Vikram Malhotra",
     phone: "+91 98201 12345",
     pincode: "400001",
-    storeHub: "VOLTÉ Phoenix Palladium, Lower Parel",
+    storeHub: "Estore Phoenix Palladium, Lower Parel",
     items: [{ title: "Apple MacBook Air 15\" M3", quantity: 1, flashPrice: 119990 }],
     total: "₹1,19,990",
     paymentMethod: "UPI / QR",
@@ -132,11 +132,11 @@ const INITIAL_MOCK_ORDERS = [
     date: "23 Nov 2026, 02:14 PM"
   },
   {
-    ref: "VL-FLASH-94810",
+    ref: "ES-FLASH-94810",
     customerName: "Ananya Iyer",
     phone: "+91 98450 67890",
     pincode: "560001",
-    storeHub: "VOLTÉ Indiranagar 100ft Hub",
+    storeHub: "Estore Indiranagar 100ft Hub",
     items: [{ title: "Sony WH-1000XM5 ANC", quantity: 1, flashPrice: 24990 }],
     total: "₹24,990",
     paymentMethod: "CREDIT CARD",
@@ -144,11 +144,11 @@ const INITIAL_MOCK_ORDERS = [
     date: "23 Nov 2026, 01:50 PM"
   },
   {
-    ref: "VL-FLASH-94808",
+    ref: "ES-FLASH-94808",
     customerName: "Rohan Verma",
     phone: "+91 98111 22334",
     pincode: "110001",
-    storeHub: "VOLTÉ Connaught Place, Block E",
+    storeHub: "Estore Connaught Place, Block E",
     items: [{ title: "Samsung Galaxy S24 Ultra", quantity: 1, flashPrice: 109999 }],
     total: "₹1,09,999",
     paymentMethod: "NO COST EMI",
@@ -332,7 +332,7 @@ function renderOrdersTable() {
       </td>
       <td class="p-3.5">
         <span class="font-bold text-slate-800 block">${o.pincode}</span>
-        <span class="text-[10px] text-slate-400 truncate max-w-xs block">${o.storeHub || 'VOLTÉ Express Hub'}</span>
+        <span class="text-[10px] text-slate-400 truncate max-w-xs block">${o.storeHub || 'Estore Express Hub'}</span>
       </td>
       <td class="p-3.5">
         ${o.items ? o.items.map(i => `<span class="block truncate max-w-xs font-medium text-slate-700">${i.title} (x${i.quantity})</span>`).join("") : 'Electronics Item (x1)'}
@@ -386,7 +386,7 @@ function exportOrdersCSV() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `VOLTÉ_Flash_Orders_${Date.now()}.csv`;
+  a.download = `Estore_Flash_Orders_${Date.now()}.csv`;
   a.click();
   URL.revokeObjectURL(url);
   showToast("Export Complete", "RFC 4180 CSV file downloaded successfully.");
@@ -399,7 +399,7 @@ function renderCoupons() {
 
   const coupons = [
     { code: "FLASH10", discount: "10% Instant Off", minOrder: "₹15,000", usage: "348 Used", active: true },
-    { code: "VOLTE2000", discount: "Flat ₹2,000 Off", minOrder: "₹20,000", usage: "192 Used", active: true },
+    { code: "ESTORE2000", discount: "Flat ₹2,000 Off", minOrder: "₹20,000", usage: "192 Used", active: true },
     { code: "FREESHIP", discount: "Free 2-Hour Express Delivery", minOrder: "₹0", usage: "512 Used", active: true }
   ];
 
@@ -467,7 +467,7 @@ function saveProduct(e) {
     bankOffer: "₹4,000 Instant Card Cashback",
     emiText: `No Cost EMI from ${formatINR(Math.round(price / 12))}/mo`,
     specs: { "Brand": brand, "Warranty": "1 Year Official Warranty" },
-    overview: overview || "Authentic brand electronics featured in VOLTÉ Flash.",
+    overview: overview || "Authentic brand electronics featured in Estore.",
     active: true
   };
 
@@ -525,16 +525,16 @@ function toggleAdminTheme() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   if (isDark) {
     document.documentElement.removeAttribute("data-theme");
-    try { localStorage.setItem("volte_theme", "light"); } catch {}
+    try { localStorage.setItem("estore_theme", "light"); } catch {}
   } else {
     document.documentElement.setAttribute("data-theme", "dark");
-    try { localStorage.setItem("volte_theme", "dark"); } catch {}
+    try { localStorage.setItem("estore_theme", "dark"); } catch {}
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   try {
-    if (localStorage.getItem("volte_theme") === "dark") {
+    if (localStorage.getItem("estore_theme") === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
     }
   } catch {}

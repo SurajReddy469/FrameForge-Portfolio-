@@ -1,4 +1,4 @@
-/* VOLTÉ Flash Drops - Editorial Precision Tech Styles */
+/* Estore Drops - Editorial Precision Tech Styles */
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
@@ -10,9 +10,9 @@
   --text-primary: #09090b;
   --text-secondary: #52525b;
   --text-muted: #71717a;
-  --volte-accent: #0d9488;
-  --volte-accent-hover: #0f766e;
-  --volte-accent-light: #ccfbf1;
+  --estore-accent: #0d9488;
+  --estore-accent-hover: #0f766e;
+  --estore-accent-light: #ccfbf1;
   --flash-red: #e11d48;
   --flash-red-light: #ffe4e6;
   --accent-gold: #f59e0b;
@@ -79,20 +79,20 @@ body {
 }
 
 /* Card Subtle Elevation */
-.volte-card {
+.estore-card {
   background: #ffffff;
   border: 1px solid var(--border-light);
   border-radius: 16px;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.volte-card:hover {
+.estore-card:hover {
   border-color: #a1a1aa;
   box-shadow: 0 18px 36px -8px rgba(9, 9, 11, 0.1), 0 4px 12px -2px rgba(9, 9, 11, 0.04);
   transform: translateY(-3px);
 }
 
-[data-theme="dark"] .volte-card,
+[data-theme="dark"] .estore-card,
 [data-theme="dark"] header,
 [data-theme="dark"] .modal-content,
 [data-theme="dark"] .drawer-panel,
@@ -134,16 +134,16 @@ body {
 }
 
 .category-pill.active {
-  background-color: var(--volte-accent);
+  background-color: var(--estore-accent);
   color: #ffffff;
-  border-color: var(--volte-accent);
+  border-color: var(--estore-accent);
   box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
 }
 
 .category-pill:not(.active):hover {
   background-color: var(--bg-secondary);
   border-color: #a1a1aa;
-  color: var(--volte-accent);
+  color: var(--estore-accent);
 }
 
 /* Smooth Drawer transitions */

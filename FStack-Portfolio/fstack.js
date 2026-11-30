@@ -37,10 +37,10 @@ if (hsTabs.length) {
     {
       num: "03 / 03",
       kicker: "ELECTRONICS FLASH DROPS",
-      title: "VOLTÉ Flash",
+      title: "Estore",
       desc: "Precision electronics flash-drop storefront with dark mode & live timers.",
       img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80",
-      alt: "VOLTÉ Flash minimalist electronics showcase",
+      alt: "Estore minimalist electronics showcase",
       url: "http://localhost:4002"
     }
   ];
@@ -616,9 +616,9 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         setChips([["admin", "See admin features"], ["timeline", "Timeline & launch"], ["hire", "Book this build"]]);
         return;
       }
-      if (q.includes("electronic") || q.includes("croma") || q.includes("volte") || q.includes("flash") || q.includes("tech")) {
-        lastTopic = "Electronics Storefront (VOLTÉ Flash)";
-        addMsg("<strong>VOLTÉ Flash</strong> is a precision electronics flash-drop storefront with dark mode, spec comparison, and an ops console.<br>" + previewAction("http://localhost:4002", "VOLTÉ Flash — Storefront", "Preview VOLTÉ Flash"), "bot");
+      if (q.includes("electronic") || q.includes("estore") || q.includes("flash") || q.includes("tech")) {
+        lastTopic = "Electronics Storefront (Estore)";
+        addMsg("<strong>Estore</strong> is a precision electronics flash-drop storefront with dark mode, spec comparison, and an ops console.<br>" + previewAction("http://localhost:4002", "Estore — Storefront", "Preview Estore"), "bot");
         setChips([["timeline", "Timeline & launch"], ["hire", "Book this build"]]);
         return;
       }

@@ -1,17 +1,17 @@
-# ⚡ VOLTÉ Flash – All-White Luxury Retail Storefront
+# ⚡ Estore – All-White Luxury Retail Storefront
 > **Concept & Architecture:** FStack (`@fstackhq`)  
-> **Inspired by:** [volte.com/lp-flash-sale](https://www.volte.com/lp-flash-sale) (Re-engineered in an All-White High-Impact Theme)
+> **Inspired by:** [estore.com/lp-flash-sale](https://www.estore.com/lp-flash-sale) (Re-engineered in an All-White High-Impact Theme)
 
 ---
 
 ## 🌟 Overview & Aesthetic Vision
 
-Traditional electronics flash sales are often cluttered with dark, aggressive backgrounds. This project reimagines the high-velocity **VOLTÉ Electronics Flash Sale** through an **All-White, Ultra-Clean Scandinavian Tech Theme** (think Apple Store simplicity combined with VOLTÉ's lightning urgency).
+Traditional electronics flash sales are often cluttered with dark, aggressive backgrounds. This project reimagines the high-velocity **Estore Electronics Flash Sale** through an **All-White, Ultra-Clean Scandinavian Tech Theme** (think Apple Store simplicity combined with Estore's lightning urgency).
 
 ### 🎨 Key Aesthetic Details:
 - **Porcelain White Theme:** `#ffffff` canvas with `#f8fafc` subtle elevated cards and `#e2e8f0` hairline borders.
 - **Urgency Accents:**
-  - **VOLTÉ Electric Teal:** `#00877b` (Tata heritage trust & verified tags).
+  - **Estore Electric Teal:** `#00877b` (Tata heritage trust & verified tags).
   - **Flash Red:** `#e11d48` (Ticking counters, limited stock badges).
   - **Amber Gold:** `#f59e0b` (Customer ratings & reviews).
 - **Legibility:** High-contrast slate typography (`#0f172a`, `#475569`) with `Plus Jakarta Sans`.
@@ -27,7 +27,7 @@ Traditional electronics flash sales are often cluttered with dark, aggressive ba
    - Interactive "Notify Me" alert registration with toast confirmations.
 3. **Pincode Delivery Verification:**
    - Real-time postal code validator updating estimated delivery and nearest store pickup hub.
-4. **VOLTÉ Signature Flash Deal Cards:**
+4. **Estore Signature Flash Deal Cards:**
    - High-resolution electronics photography.
    - Live Stock Claimed Progress Bar (`84% Claimed — Only 4 units left!`) with shimmering animation.
    - Dual Pricing: Flash Sale Price vs Original MRP with "You Save ₹XX,XXX" badge.
@@ -39,12 +39,12 @@ Traditional electronics flash sales are often cluttered with dark, aggressive ba
    - Live subtotal recalculation, item quantity adjustment (`+` / `-`), and removal.
    - Working coupon codes:
      - `FLASH10` &rarr; 10% instant flash discount
-     - `VOLTE2000` &rarr; Flat ₹2,000 off on carts over ₹20,000
+     - `ESTORE2000` &rarr; Flat ₹2,000 off on carts over ₹20,000
      - `FREESHIP` &rarr; 2-hour free express door delivery
 7. **1-Click Express Checkout Modal:**
    - One-click demo customer auto-fill.
    - UPI, Credit Card, and No-Cost EMI payment selectors.
-   - Dynamic Order Receipt generator (`VL-FLASH-XXXXX`) with estimated delivery time and store fulfillment hub.
+   - Dynamic Order Receipt generator (`ES-FLASH-XXXXX`) with estimated delivery time and store fulfillment hub.
 
 ---
 
@@ -52,7 +52,7 @@ Traditional electronics flash sales are often cluttered with dark, aggressive ba
 
 To serve and view locally:
 ```bash
-cd VOLTÉ-FlashSale-Storefront
+cd Estore-FlashSale-Storefront
 python -m http.server 8001
 # Open http://localhost:8001 in your browser
 ```
