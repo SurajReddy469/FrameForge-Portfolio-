@@ -37,22 +37,6 @@ const LOCAL_DEV_SERVERS = [
     category: "local",
     meta: "Vite Dev Server · Gig1/Project2",
     localHint: "Set-Location Gig1\\Project2-Restaurant\\client; npm run dev"
-  },
-  {
-    id: "local-fitpulse-5176",
-    name: "FitPulse Dev (:5176)",
-    url: "http://localhost:5176/",
-    category: "local",
-    meta: "Vite Dev Server · Gig1/Project4",
-    localHint: "Set-Location Gig1\\Project4-Gym\\client; npm run dev"
-  },
-  {
-    id: "local-medicare-5177",
-    name: "MediCare Plus Dev (:5177)",
-    url: "http://localhost:5177/",
-    category: "local",
-    meta: "Vite Dev Server · Gig1/Project5",
-    localHint: "Set-Location Gig1\\Project5-Clinic\\client; npm run dev"
   }
 ];
 

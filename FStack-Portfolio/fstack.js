@@ -628,18 +628,6 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         setChips([["booking", "Other booking sites"], ["hire", "Book a restaurant site"]]);
         return;
       }
-      if (q.includes("clinic") || q.includes("doctor") || q.includes("medical") || q.includes("health")) {
-        lastTopic = "Medical Clinic Portal (MediCare Plus)";
-        addMsg("<strong>MediCare Plus</strong> features department filters, doctor profiles, and printable appointment slips.<br>" + previewAction("http://localhost:4008", "MediCare Plus Clinic", "Preview MediCare Plus"), "bot");
-        setChips([["timeline", "Timeline & launch"], ["hire", "Book a clinic site"]]);
-        return;
-      }
-      if (q.includes("gym") || q.includes("fitness") || q.includes("fitpulse")) {
-        lastTopic = "Gym & Class Booking (FitPulse)";
-        addMsg("<strong>FitPulse Gym</strong> handles weekly class schedules, trainer profiles, and membership plans.<br>" + previewAction("http://localhost:4007", "FitPulse Gym", "Preview FitPulse"), "bot");
-        setChips([["timeline", "Timeline & launch"], ["hire", "Book a gym site"]]);
-        return;
-      }
       if (q.includes("real estate") || q.includes("property") || q.includes("urbannest")) {
         lastTopic = "Real Estate Portal";
         addMsg("<strong>UrbanNest</strong> (Real Estate) includes interactive property comparisons, mortgage calculators, and tour lead capture.<br>" + previewAction("http://localhost:4004", "UrbanNest Real Estate", "Preview UrbanNest"), "bot");
