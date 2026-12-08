@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --sage: #e9f0ee;
+  --ink: #0d1b1e;
+  --muted: #506467;
+  --teal: #0b5d63;
+  --teal-bright: #0f766e;
+  --crimson: #b91c1c;
+  --border: rgba(13, 27, 30, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: "Figtree Variable", Figtree, system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #0b5d63;
+  color: #ffffff;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #edf1ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #b6c4c2;
+  border-radius: 999px;
+  border: 2px solid #edf1ef;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0b5d63;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0d1b1e !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-pass {
+    box-shadow: none !important;
+    border: 1.5px solid #0d1b1e !important;
+  }
+}
