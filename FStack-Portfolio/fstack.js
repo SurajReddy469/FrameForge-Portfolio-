@@ -83,12 +83,12 @@ if (matchBtns.length) {
     },
     service: {
       tag: "Recommended · 7–10 Days",
-      example: "Example: GourmetHaven",
-      title: "Booking & Reservation Platform",
-      desc: "Interactive menus, class or appointment booking, printable slips, and an admin dashboard to manage incoming requests.",
+      example: "Example: TouchTree",
+      title: "Interactive Discovery & Booking",
+      desc: "Curated destination & date discovery, interactive 3D atlas, saved lists, and reservation estimates.",
       kind: "Business website",
-      url: "http://localhost:4005",
-      previewTitle: "GourmetHaven Restaurant"
+      url: "http://localhost:4019",
+      previewTitle: "TouchTree"
     },
     agency: {
       tag: "Recommended · 7–12 Days",
@@ -535,7 +535,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
   fab.type = "button";
   fab.className = "chat-fab";
   fab.setAttribute("aria-expanded", "false");
-  fab.innerHTML = '<i></i><span>Ask FStack</span>';
+  fab.innerHTML = '<i></i><span>Ask AI</span>';
 
   const box = document.createElement("section");
   box.className = "chat-box";
@@ -622,10 +622,10 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         setChips([["timeline", "Timeline & launch"], ["hire", "Book this build"]]);
         return;
       }
-      if (q.includes("restaurant") || q.includes("food") || q.includes("cafe") || q.includes("dining") || q.includes("gourmet")) {
-        lastTopic = "Restaurant & Reservations (GourmetHaven)";
-        addMsg("<strong>GourmetHaven</strong> includes dietary-tagged menus, cart checkout, live order tracking, and table reservations.<br>" + previewAction("http://localhost:4005", "GourmetHaven Restaurant", "Preview GourmetHaven"), "bot");
-        setChips([["booking", "Other booking sites"], ["hire", "Book a restaurant site"]]);
+      if (q.includes("travel") || q.includes("stay") || q.includes("hotel") || q.includes("touchtree")) {
+        lastTopic = "Interactive Travel Atlas (TouchTree)";
+        addMsg("<strong>TouchTree</strong> features an interactive 3D travel atlas, date &amp; mood discovery, and curated stays.<br>" + previewAction("http://localhost:4019", "TouchTree", "Preview TouchTree"), "bot");
+        setChips([["booking", "Other booking sites"], ["hire", "Book a travel site"]]);
         return;
       }
       if (q.includes("real estate") || q.includes("property") || q.includes("urbannest")) {
