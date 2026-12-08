@@ -28,7 +28,6 @@ const SITES = [
   { port: 4002, name: 'Estore', dir: 'projects/croma-flashsale', spa: false },
   { port: 4003, name: 'SONIQ X1 Pro', dir: 'projects/soniq-x1-pro/out', spa: false },
   { port: 4004, name: 'UrbanNest Real Estate', dir: 'projects/urbannest/client/dist', spa: true },
-  { port: 4013, name: 'KeyCraft Labs', dir: 'projects/keycraftlabs/dist', spa: true },
   { port: 4019, name: 'TouchTree', dir: 'projects/touchtree/out', spa: false },
   { port: 4020, name: 'FreshBasket', dir: 'projects/freshbasket/dist', spa: true },
 ];
