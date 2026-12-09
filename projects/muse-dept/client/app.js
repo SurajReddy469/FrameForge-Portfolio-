@@ -295,7 +295,7 @@ function home() {
         <a class="underline" href="#shop/all">Shop all (${products.length})</a>
       </div>
       <div class="product-grid">
-        ${products.slice(0, 8).map(card).join('')}
+        ${products.slice(0, 4).map(card).join('')}
       </div>
     </section>
 
