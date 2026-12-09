@@ -634,16 +634,28 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         setChips([["timeline", "Timeline & launch"], ["hire", "Book a portal"]]);
         return;
       }
+      if (q.includes("medical") || q.includes("hospital") || q.includes("clinic") || q.includes("doctor") || q.includes("aurelia")) {
+        lastTopic = "Hospital Booking Portal (Aurelia Medical Center)";
+        addMsg("<strong>Aurelia Medical Center</strong> is our Next.js hospital portal featuring interactive anatomical triage, live specialist slot booking, QR passes, and a synced ops desk.<br>" + previewAction("http://localhost:4006", "Aurelia Medical Center", "Preview Aurelia Medical"), "bot");
+        setChips([["admin", "See ops console"], ["timeline", "Timeline & launch"], ["hire", "Book a booking portal"]]);
+        return;
+      }
+      if (q.includes("grocery") || q.includes("food") || q.includes("freshbasket")) {
+        lastTopic = "Grocery Storefront (FreshBasket)";
+        addMsg("<strong>FreshBasket</strong> is a full-stack online grocery store with 68 products, shoppable recipes, slot checkout, and store dashboard.<br>" + previewAction("http://localhost:4020", "FreshBasket", "Preview FreshBasket"), "bot");
+        setChips([["timeline", "Timeline & launch"], ["hire", "Book a store"]]);
+        return;
+      }
       if (q.includes("store") || q.includes("shop") || q.includes("ecommerce") || q.includes("e-commerce")) {
         lastTopic = "Custom E-Commerce Storefront";
-        addMsg("FStack has <strong>12+ live storefronts</strong> (Muse Dept., STRIDE, Croma, plus 10+ boutique &amp; luxury storefronts). Which niche fits you best?", "bot");
-        setChips([["fashion", "Fashion / Boutique"], ["shoe", "Footwear / Sports"], ["electronic", "Electronics"], ["work", "Browse all 18"]]);
+        addMsg("FStack features <strong>live custom storefronts</strong> including Muse Dept., STRIDE Athletics, Estore, SONIQ X1 Pro, and FreshBasket. Which niche fits you best?", "bot");
+        setChips([["fashion", "Fashion / Boutique"], ["shoe", "Footwear / Sports"], ["electronic", "Electronics"], ["work", "Browse all 8"]]);
         return;
       }
       if (q.includes("booking") || q.includes("service") || q.includes("appointment")) {
         lastTopic = "Booking & Service Website";
-        addMsg("We build tailored booking &amp; reservation platforms for <strong>restaurants, clinics, gyms, and agencies</strong>. Pick one to preview:", "bot");
-        setChips([["restaurant", "Restaurant"], ["clinic", "Medical Clinic"], ["gym", "Gym / Fitness"], ["agency", "Agency / Real Estate"]]);
+        addMsg("We build tailored booking &amp; reservation platforms for <strong>hospitals, travel, real estate, and marketplaces</strong>. Pick one to preview:", "bot");
+        setChips([["medical", "Hospital & Clinic"], ["travel", "3D Travel Atlas"], ["real estate", "Real Estate Portal"], ["work", "Browse all 8"]]);
         return;
       }
       if (q.includes("admin") || q.includes("dashboard") || q.includes("manage") || q.includes("inventory")) {
@@ -662,7 +674,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         return;
       }
       if (q.includes("work") || q.includes("example") || q.includes("portfolio")) {
-        addMsg("You can test all <strong>18 live builds</strong> with interactive Desktop/Tablet/Mobile previews on our Work page:<br><a href=\"work.html\">Browse all 18 builds →</a>", "bot");
+        addMsg("You can test all <strong>8 live builds</strong> with interactive Desktop/Tablet/Mobile previews on our Work page:<br><a href=\"work.html\">Browse all 8 builds →</a>", "bot");
         setChips(defaultChips);
         return;
       }
@@ -782,7 +794,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         };
         requestAnimationFrame(step);
       };
-      if (nums[0]) animateNum(nums[0], 18, "", "+");
+      if (nums[0]) animateNum(nums[0], 8, "", "");
       if (nums[1]) animateNum(nums[1], 300, "< ", "ms");
       if (nums[3]) animateNum(nums[3], 100, "", "%");
     }, { threshold: 0.25 });
