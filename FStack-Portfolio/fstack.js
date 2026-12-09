@@ -634,6 +634,12 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         setChips([["timeline", "Timeline & launch"], ["hire", "Book a portal"]]);
         return;
       }
+      if (q.includes("solar") || q.includes("energy") || q.includes("battery") || q.includes("ev") || q.includes("helios")) {
+        lastTopic = "CleanTech Solar Platform (Helios Home)";
+        addMsg("<strong>Helios Home</strong> features an interactive 24-hour energy flow simulation, 30% Federal ITC ROI calculator, and live site-survey dispatch.<br>" + previewAction("http://localhost:4007", "Helios Home Energy", "Preview Helios Home"), "bot");
+        setChips([["admin", "See ops desk"], ["timeline", "Timeline & launch"], ["hire", "Book a CleanTech site"]]);
+        return;
+      }
       if (q.includes("medical") || q.includes("hospital") || q.includes("clinic") || q.includes("doctor") || q.includes("aurelia")) {
         lastTopic = "Hospital Booking Portal (Aurelia Medical Center)";
         addMsg("<strong>Aurelia Medical Center</strong> is our Next.js hospital portal featuring interactive anatomical triage, live specialist slot booking, QR passes, and a synced ops desk.<br>" + previewAction("http://localhost:4006", "Aurelia Medical Center", "Preview Aurelia Medical"), "bot");
@@ -649,13 +655,13 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
       if (q.includes("store") || q.includes("shop") || q.includes("ecommerce") || q.includes("e-commerce")) {
         lastTopic = "Custom E-Commerce Storefront";
         addMsg("FStack features <strong>live custom storefronts</strong> including Muse Dept., STRIDE Athletics, Estore, SONIQ X1 Pro, and FreshBasket. Which niche fits you best?", "bot");
-        setChips([["fashion", "Fashion / Boutique"], ["shoe", "Footwear / Sports"], ["electronic", "Electronics"], ["work", "Browse all 8"]]);
+        setChips([["fashion", "Fashion / Boutique"], ["shoe", "Footwear / Sports"], ["electronic", "Electronics"], ["work", "Browse all 9"]]);
         return;
       }
       if (q.includes("booking") || q.includes("service") || q.includes("appointment")) {
         lastTopic = "Booking & Service Website";
         addMsg("We build tailored booking &amp; reservation platforms for <strong>hospitals, travel, real estate, and marketplaces</strong>. Pick one to preview:", "bot");
-        setChips([["medical", "Hospital & Clinic"], ["travel", "3D Travel Atlas"], ["real estate", "Real Estate Portal"], ["work", "Browse all 8"]]);
+        setChips([["medical", "Hospital & Clinic"], ["solar", "Solar & CleanTech"], ["travel", "3D Travel Atlas"], ["work", "Browse all 9"]]);
         return;
       }
       if (q.includes("admin") || q.includes("dashboard") || q.includes("manage") || q.includes("inventory")) {
@@ -674,7 +680,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         return;
       }
       if (q.includes("work") || q.includes("example") || q.includes("portfolio")) {
-        addMsg("You can test all <strong>8 live builds</strong> with interactive Desktop/Tablet/Mobile previews on our Work page:<br><a href=\"work.html\">Browse all 8 builds →</a>", "bot");
+        addMsg("You can test all <strong>9 live builds</strong> with interactive Desktop/Tablet/Mobile previews on our Work page:<br><a href=\"work.html\">Browse all 9 builds →</a>", "bot");
         setChips(defaultChips);
         return;
       }
@@ -794,7 +800,7 @@ brief?.addEventListener("close", () => $("#manual-copy")?.remove());
         };
         requestAnimationFrame(step);
       };
-      if (nums[0]) animateNum(nums[0], 8, "", "");
+      if (nums[0]) animateNum(nums[0], 9, "", "");
       if (nums[1]) animateNum(nums[1], 300, "< ", "ms");
       if (nums[3]) animateNum(nums[3], 100, "", "%");
     }, { threshold: 0.25 });
