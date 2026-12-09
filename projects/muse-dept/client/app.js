@@ -3,8 +3,8 @@
 const groups = {
   all: { title: 'Shop all', intro: 'The full Muse Dept. wardrobe.' },
   new: { title: 'New arrivals', intro: 'The latest additions to the wardrobe.' },
-  clothing: { title: 'Clothing', intro: 'Easy shirts, considered knits, and denim for every day.' },
-  accessories: { title: 'Accessories', intro: 'Bags, frames, and finishing touches.' },
+  clothing: { title: 'Clothing', intro: 'Easy shirts, considered knits, outerwear, and denim for every day.' },
+  accessories: { title: 'Accessories', intro: 'Bags, silk squares, frames, and finishing touches.' },
   weekend: { title: 'The weekend edit', intro: 'Shop the stripes, easy tailoring, and cherry accents from Out of Office.' }
 };
 
@@ -13,39 +13,78 @@ const panel = document.querySelector('#panel');
 const panelInner = document.querySelector('#panel-inner');
 const findProduct = id => products.find(p => p.id === id);
 const money = amount => '$' + amount.toLocaleString('en-US');
-const photo = p => 'assets/' + p.id + '.webp';
+const photo = (p, shade) => {
+  if (!p) return '';
+  if (shade && p.variants) {
+    const v = p.variants.find(item => item.shade === shade);
+    if (v?.img) return v.img;
+  }
+  return p.img || ('assets/' + p.id + '.webp');
+};
 const icon = name => '<svg class="inline-icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+const escHtml = str => String(str ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
 const keys = {
   bag: 'musedept.bag.v1',
   saved: 'musedept.saved.v1',
   stock: 'musedept.stock.v1',
   orders: 'musedept.orders.v1',
-  paused: 'musedept.paused.v1'
+  paused: 'musedept.paused.v1',
+  reviews: 'musedept.reviews.v1'
 };
 
-let activePanel = '', currentProduct = null, selectedSize = '', sort = 'featured', searchTerm = '', delivery = 'standard', toastTimer;
-let saved = [], bag = [];
-let activePromo = null; // { code: 'MUSE10', discountPercent: 10 } or { code: 'FREESHIP', freeShipping: true }
+let activePanel = '', currentProduct = null, selectedSize = '', selectedShade = '', activeGallerySrc = '', sort = 'featured', searchTerm = '', delivery = 'standard', toastTimer;
+let saved = [], bag = [], customReviews = {};
+let activePromo = null;
+let lastBrowseHash = '#home';
+let lastUndoAction = null;
 
 let inventory = {}, paymentsReady = true, stockLoaded = true, paymentsPaused = false;
 
-// Fallback seed stock if none exists in localStorage
 function getLocalStock() {
+  let stored = {};
   try {
-    const stored = JSON.parse(localStorage.getItem(keys.stock));
-    if (stored && typeof stored === 'object') return stored;
+    const parsed = JSON.parse(localStorage.getItem(keys.stock));
+    if (parsed && typeof parsed === 'object') stored = parsed;
   } catch {}
-  const seeded = {};
+  let dirty = false;
   products.forEach(p => {
     p.sizes.forEach(s => {
-      seeded[p.id + '|' + s] = 12;
+      const k = p.id + '|' + s;
+      if (typeof stored[k] !== 'number') {
+        stored[k] = 12;
+        dirty = true;
+      }
     });
   });
-  localStorage.setItem(keys.stock, JSON.stringify(seeded));
-  return seeded;
+  if (dirty) {
+    try { localStorage.setItem(keys.stock, JSON.stringify(stored)); } catch {}
+  }
+  return stored;
 }
 
 const available = (id, size) => inventory[id + '|' + size] ?? 12;
+
+function loadCustomReviews() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(keys.reviews));
+    if (parsed && typeof parsed === 'object') return parsed;
+  } catch {}
+  return {};
+}
+
+function getProductReviews(p) {
+  const base = Array.isArray(p.reviews) ? p.reviews : [];
+  const added = Array.isArray(customReviews[p.id]) ? customReviews[p.id] : [];
+  return [...added, ...base];
+}
+
+function getProductRating(p) {
+  const list = getProductReviews(p);
+  if (!list.length) return p.rating || 5.0;
+  const avg = list.reduce((s, r) => s + (r.stars || 5), 0) / list.length;
+  return Number(avg.toFixed(1));
+}
 
 async function refreshStock() {
   try {
@@ -60,7 +99,6 @@ async function refreshStock() {
       ? 'Checkout paused · You can still save your bag'
       : '✦ Complimentary express shipping on orders over $150 ✦';
   } catch {
-    // Resilient Local Showcase Mode
     inventory = getLocalStock();
     try {
       paymentsPaused = localStorage.getItem(keys.paused) === 'true';
@@ -90,6 +128,7 @@ function readArray(key) {
 function restore() {
   saved = [...new Set(readArray(keys.saved).filter(id => !!findProduct(id)))];
   bag = readArray(keys.bag).filter(line => line && findProduct(line.id)?.sizes.includes(line.size) && Number.isInteger(line.qty) && line.qty > 0 && line.qty <= 99);
+  customReviews = loadCustomReviews();
 }
 
 function persist(key, value) {
@@ -148,13 +187,19 @@ function updateIndicators() {
   });
 }
 
-function toast(message) {
+function toast(message, undoFn) {
   const el = document.querySelector('#notice-live');
   if (!el) return;
-  el.textContent = message;
+  lastUndoAction = typeof undoFn === 'function' ? undoFn : null;
+  el.innerHTML = lastUndoAction
+    ? `<span>${escHtml(message)}</span><button type="button" class="toast-undo" id="btn-toast-undo">Undo</button>`
+    : escHtml(message);
   el.classList.add('visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('visible'), 1700);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('visible');
+    lastUndoAction = null;
+  }, lastUndoAction ? 3500 : 1900);
 }
 
 function card(p) {
@@ -167,10 +212,51 @@ function card(p) {
       : p.tag
         ? '<span class="card-tag">' + p.tag + '</span>'
         : '';
-  return `<article class="card"><button class="product-link" data-product="${p.id}" aria-label="View ${p.name}, ${money(p.price)}"><div class="card-image"><img src="${photo(p)}" loading="lazy" alt="${p.name} in ${p.shade}">${badge}<span class="card-quick">Quick view +</span></div><div class="product-nameprice"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><div class="product-subrow"><div class="product-shade"><i class="swatch" style="--swatch:${p.color}"></i>${p.shade}</div>${p.rating ? '<span class="card-rating"><b>★</b> ' + p.rating.toFixed(1) + '</span>' : ''}</div></button><button class="icon-btn favorite-btn" data-save="${p.id}" aria-label="Save ${p.name}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button></article>`;
+
+  const quickButtons = !paymentsPaused && totalStock === 0
+    ? ''
+    : `<div class="card-quick-sizes" role="group" aria-label="Quick add ${p.name}">${p.sizes.map(sz => {
+        const disabled = !paymentsPaused && available(p.id, sz) <= 0 ? 'disabled' : '';
+        return `<button type="button" class="qsz-btn" data-quick-add="${p.id}" data-quick-size="${sz}" ${disabled}>${sz}</button>`;
+      }).join('')}</div>`;
+
+  const swatches = p.variants && p.variants.length > 1
+    ? `<span class="card-swatches">${p.variants.map(v => `<i class="swatch" style="--swatch:${v.color}" title="${v.shade}"></i>`).join('')}</span>`
+    : `<i class="swatch" style="--swatch:${p.color}"></i>`;
+
+  const rating = getProductRating(p);
+
+  return `
+    <article class="card">
+      <div class="card-media-wrap">
+        <button class="product-link" data-product="${p.id}" aria-label="View ${p.name}, ${money(p.price)}">
+          <div class="card-image">
+            <img src="${photo(p)}" loading="lazy" alt="${p.name} in ${p.shade}">
+            ${badge}
+            <span class="card-quick">Quick view +</span>
+          </div>
+          <div class="product-nameprice">
+            <h3>${p.name}</h3>
+            <span class="price">${money(p.price)}</span>
+          </div>
+          <div class="product-subrow">
+            <div class="product-shade">${swatches}<span>${p.shade}</span></div>
+            ${rating ? '<span class="card-rating"><b>★</b> ' + rating.toFixed(1) + '</span>' : ''}
+          </div>
+        </button>
+        ${quickButtons}
+        <button class="icon-btn favorite-btn" data-save="${p.id}" aria-label="Save ${p.name}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button>
+      </div>
+    </article>`;
 }
 
 function home() {
+  const lookShirt = findProduct('cabana-shirt');
+  const lookTrouser = findProduct('linen-trouser');
+  const lookFrames = findProduct('sunday-sunglasses');
+  const bundleOriginal = (lookShirt?.price || 78) + (lookTrouser?.price || 88) + (lookFrames?.price || 48);
+  const bundleDiscounted = Math.round(bundleOriginal * 0.85);
+
   main.innerHTML = `
     <section class="hero" aria-labelledby="campaign-title">
       <div class="hero-copy">
@@ -185,7 +271,6 @@ function home() {
       <img class="seal" src="assets/weekend-seal.svg" alt="">
     </section>
 
-    <!-- Editorial Press Strip -->
     <div class="press-strip" aria-label="Press accolades">
       <div class="press-item">
         <span class="press-quote">“The quiet-luxury uniform for summer.”</span>
@@ -201,29 +286,88 @@ function home() {
       </div>
     </div>
 
-    <!-- Arrivals Section -->
     <section class="arrivals" aria-labelledby="arrival-title">
       <div class="section-heading">
         <div class="heading-lockup">
           <h2 id="arrival-title">New arrivals</h2>
           <img src="assets/flower.svg" alt="">
         </div>
-        <a class="underline" href="#shop/all">Shop all</a>
+        <a class="underline" href="#shop/all">Shop all (${products.length})</a>
       </div>
       <div class="product-grid">
-        ${products.slice(0, 4).map(card).join('')}
+        ${products.slice(0, 8).map(card).join('')}
       </div>
     </section>
 
-    <!-- Atelier Brand Story Section -->
+    <section class="look-builder" aria-labelledby="look-title">
+      <div class="look-head">
+        <div>
+          <div class="eyebrow">Featured Capsule Styling</div>
+          <h2 id="look-title">Shop the Editorial Look</h2>
+          <p class="subtle">Add all three pieces from the weekend campaign together and save 15% automatically with code <strong>WEEKEND15</strong>.</p>
+        </div>
+        <div class="look-pricing">
+          <span class="look-compare">${money(bundleOriginal)}</span>
+          <strong class="look-final">${money(bundleDiscounted)}</strong>
+        </div>
+      </div>
+
+      <div class="look-grid">
+        <div class="look-piece">
+          <button type="button" class="look-thumb-btn" data-product="${lookShirt.id}">
+            <img src="${photo(lookShirt)}" alt="${lookShirt.name}">
+          </button>
+          <div class="look-meta">
+            <strong>${lookShirt.name}</strong>
+            <span>${lookShirt.shade} · ${money(lookShirt.price)}</span>
+            <label>Size
+              <select id="look-size-shirt">
+                ${lookShirt.sizes.map(s => `<option value="${s}" ${s === 'S' ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="look-piece">
+          <button type="button" class="look-thumb-btn" data-product="${lookTrouser.id}">
+            <img src="${photo(lookTrouser)}" alt="${lookTrouser.name}">
+          </button>
+          <div class="look-meta">
+            <strong>${lookTrouser.name}</strong>
+            <span>${lookTrouser.shade} · ${money(lookTrouser.price)}</span>
+            <label>Size
+              <select id="look-size-trouser">
+                ${lookTrouser.sizes.map(s => `<option value="${s}" ${s === 'S' ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="look-piece">
+          <button type="button" class="look-thumb-btn" data-product="${lookFrames.id}">
+            <img src="${photo(lookFrames)}" alt="${lookFrames.name}">
+          </button>
+          <div class="look-meta">
+            <strong>${lookFrames.name}</strong>
+            <span>${lookFrames.shade} · ${money(lookFrames.price)}</span>
+            <span class="look-onesize">One size · French bio-acetate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="look-cta-row">
+        <button type="button" class="btn" id="btn-add-look">Add Complete 3-Piece Look (${money(bundleDiscounted)})</button>
+      </div>
+    </section>
+
     <section class="atelier-story" aria-labelledby="atelier-title">
       <div>
         <div class="eyebrow" style="margin-bottom:12px;">Our Workshop &amp; Philosophy</div>
         <h2 id="atelier-title">Slow Tailoring for <i>Sunlit Afternoons.</i></h2>
         <div class="atelier-badges">
-          <span class="atelier-badge">🌾 Normandy Certified Flax</span>
-          <span class="atelier-badge">🧵 French Seam Finishings</span>
-          <span class="atelier-badge">♻️ 100% Plastic-Free Parcels</span>
+          <span class="atelier-badge">Normandy Certified Flax</span>
+          <span class="atelier-badge">French Seam Finishings</span>
+          <span class="atelier-badge">Plastic-Free Parcels</span>
         </div>
       </div>
       <div class="atelier-copy">
@@ -233,7 +377,6 @@ function home() {
       </div>
     </section>
 
-    <!-- Studio Society VIP Newsletter -->
     <section class="newsletter-section" aria-labelledby="newsletter-title">
       <h2 id="newsletter-title">The Studio Society</h2>
       <p>Receive private invitations to seasonal capsule drops and an instant 10% voucher code for your first order.</p>
@@ -247,7 +390,7 @@ function home() {
 }
 
 function listFor(group) {
-  if (group === 'new') return products.slice(0, 4);
+  if (group === 'new') return products.slice(0, 6);
   if (group === 'weekend') return products.filter(p => p.weekend);
   if (group === 'all') return [...products];
   return products.filter(p => p.category === group);
@@ -270,8 +413,24 @@ function currentGroup() {
   return section === 'shop' && Object.hasOwn(groups, key) ? key : '';
 }
 
+function currentProductHashId() {
+  const [section, id] = location.hash.slice(1).split('/');
+  return section === 'product' && id && findProduct(id) ? id : '';
+}
+
 function route() {
   const group = currentGroup();
+  const prodId = currentProductHashId();
+
+  if (prodId) {
+    if (!main.innerHTML.trim()) home();
+    openProduct(prodId, true);
+    document.title = findProduct(prodId).name + ' | Muse Dept.';
+    updateIndicators();
+    return;
+  }
+
+  lastBrowseHash = location.hash && location.hash !== '#bag' && !location.hash.startsWith('#receipt/') ? location.hash : '#home';
   if (panel.open) panel.close();
   if (group) collection(group);
   else home();
@@ -310,49 +469,115 @@ function returnToShop() {
   else location.hash = 'shop/all';
 }
 
-function openProduct(id) {
+function openProduct(id, skipHashUpdate = false) {
   const p = findProduct(id);
   if (!p) return;
+  if (!skipHashUpdate && location.hash !== '#product/' + p.id) {
+    if (!location.hash.startsWith('#product/')) {
+      lastBrowseHash = location.hash || '#home';
+    }
+    history.replaceState(null, '', '#product/' + p.id);
+  }
   currentProduct = p;
   selectedSize = p.sizes.length === 1 ? p.sizes[0] : '';
+  selectedShade = p.shade;
+  const gallery = p.gallery && p.gallery.length ? p.gallery : [{ src: photo(p), label: p.shade }];
+  activeGallerySrc = gallery[0].src;
+
   const stocked = p.sizes.some(size => available(id, size) > 0);
   const sizes = p.sizes
     .map(s => `<button type="button" class="size-btn ${s === selectedSize ? 'active' : ''}" data-size="${s}" ${!paymentsPaused && !available(id, s) ? 'disabled title="Unavailable"' : ''} aria-pressed="${s === selectedSize}">${s}</button>`)
     .join('');
 
-  // Reviews markup
-  const reviewsMarkup = p.reviews && p.reviews.length ? `
+  const variantRow = p.variants && p.variants.length > 1
+    ? `<div class="variant-swatches" role="group" aria-label="Select color">
+        ${p.variants.map(v => `
+          <button type="button" class="variant-pill ${v.shade === selectedShade ? 'active' : ''}" data-variant="${escHtml(v.shade)}" data-variant-img="${v.img}">
+            <i class="swatch" style="--swatch:${v.color}"></i>
+            <span>${v.shade}</span>
+          </button>
+        `).join('')}
+       </div>`
+    : `<div class="color-row"><i class="swatch" style="--swatch:${p.color}"></i><span id="detail-shade-text">${p.shade}</span></div>`;
+
+  const thumbsMarkup = gallery.length > 1
+    ? `<div class="detail-thumbs" role="group" aria-label="Product gallery views">
+        ${gallery.map((g, idx) => `
+          <button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" data-thumb="${g.src}">
+            <img src="${g.src}" alt="${g.label}">
+            <span>${g.label}</span>
+          </button>
+        `).join('')}
+       </div>`
+    : '';
+
+  const productReviews = getProductReviews(p);
+  const avgRating = getProductRating(p);
+  const fitPos = Math.max(8, Math.min(92, p.fitScore ?? 50));
+
+  const reviewsMarkup = `
     <div class="reviews-section">
       <div class="reviews-header">
-        <span>Verified Reviews (${p.reviewCount || p.reviews.length})</span>
-        <span class="star-rating">★ ${p.rating || '5.0'} / 5.0</span>
+        <span>Verified Reviews (${(p.reviewCount || 0) + (customReviews[p.id]?.length || 0)})</span>
+        <span class="star-rating">★ ${avgRating.toFixed(1)} / 5.0</span>
       </div>
-      <div class="reviews-list">
-        ${p.reviews.map(r => `
+      <div class="fit-meter">
+        <div class="fit-meter-labels"><span>Runs small</span><span>True to size</span><span>Runs large</span></div>
+        <div class="fit-meter-track"><span class="fit-meter-dot" style="left:${fitPos}%"></span></div>
+      </div>
+      <div class="reviews-list" id="reviews-list">
+        ${productReviews.map(r => `
           <div class="review-item">
             <div class="review-item-meta">
-              <span class="review-item-author">${r.author} · ${r.location}</span>
-              <span>${r.date}</span>
+              <span class="review-item-author">${escHtml(r.author)} · ${escHtml(r.location)}</span>
+              <span>${escHtml(r.date)}${r.fit ? ' · ' + escHtml(r.fit) : ''}</span>
             </div>
-            <div class="star-rating">${'★'.repeat(r.stars)}</div>
-            <p style="margin-top:6px;color:#494740;">“${r.text}”</p>
+            <div class="star-rating">${'★'.repeat(r.stars || 5)}</div>
+            <p style="margin-top:6px;color:#494740;">“${escHtml(r.text)}”</p>
           </div>
         `).join('')}
       </div>
+      <button type="button" class="guide-link" id="toggle-review-form" style="margin-top:14px;">+ Write a review</button>
+      <form class="review-composer" id="review-composer" hidden>
+        <div class="checkout-row-2">
+          <input type="text" id="rev-author" required placeholder="Your name (e.g. Nadia P.)" maxlength="40">
+          <input type="text" id="rev-city" required placeholder="City" maxlength="30">
+        </div>
+        <div class="checkout-row-2">
+          <select id="rev-stars" aria-label="Rating">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+          </select>
+          <select id="rev-fit" aria-label="Fit feedback">
+            <option value="True to size">Fits true to size</option>
+            <option value="Runs small">Runs small</option>
+            <option value="Slightly relaxed">Slightly relaxed</option>
+          </select>
+        </div>
+        <textarea id="rev-text" rows="2" required maxlength="280" placeholder="How was the fabric weight, drape, and sizing?"></textarea>
+        <button type="submit" class="btn sm">Publish Review</button>
+      </form>
     </div>
-  ` : '';
+  `;
 
   show(`
     <div class="product-layout">
       ${closeButton('close-detail')}
-      <img class="detail-photo" src="${photo(p)}" alt="${p.name} in ${p.shade}">
+      <div class="product-media">
+        <div class="detail-zoom-stage" id="detail-zoom-stage">
+          <img class="detail-photo" id="detail-main-photo" src="${activeGallerySrc}" alt="${p.name} in ${selectedShade}">
+          <span class="zoom-hint">Hover to inspect weave</span>
+        </div>
+        ${thumbsMarkup}
+      </div>
       <div class="detail">
         <div class="eyebrow">${p.type}</div>
         <h2 id="panel-title">${p.name}</h2>
         <div class="detail-price">${money(p.price)}</div>
         <p class="description">${p.description}</p>
-        <div class="color-row"><i class="swatch" style="--swatch:${p.color}"></i>${p.shade}</div>
-        
+        ${variantRow}
+
         ${p.fabric ? `
           <div class="fabric-box">
             <strong>Textile &amp; Workshop Provenance:</strong>
@@ -361,12 +586,34 @@ function openProduct(id) {
             ${p.specs ? '<ul class="fabric-specs-list">' + p.specs.map(s => '<li>' + s + '</li>').join('') + '</ul>' : ''}
           </div>
         ` : ''}
-        
+
         <fieldset class="sizes">
           <div class="size-legend-row">
             <legend>${p.sizes.length === 1 ? 'Size' : 'Select size'}</legend>
-            ${p.measurements ? `<button type="button" class="guide-link" data-size-guide="${p.id}">Size &amp; Fit Guide</button>` : ''}
+            <div class="size-tools-links">
+              ${p.sizes.length > 1 ? `<button type="button" class="guide-link" id="toggle-fit-quiz">Find my size</button>` : ''}
+              ${p.measurements ? `<button type="button" class="guide-link" data-size-guide="${p.id}">Size chart</button>` : ''}
+            </div>
           </div>
+
+          <div class="fit-quiz" id="fit-quiz" hidden>
+            <div class="fit-quiz-row">
+              <label>Preferred drape
+                <select id="fq-drape">
+                  <option value="0">Close / Fitted</option>
+                  <option value="0" selected>Intended Studio Fit</option>
+                  <option value="1">Oversized &amp; Roomy</option>
+                </select>
+              </label>
+              <label>Typical size
+                <select id="fq-usual">
+                  ${p.sizes.map((s, idx) => `<option value="${idx}" ${idx === Math.floor(p.sizes.length / 2) ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+            <button type="button" class="btn sm" id="btn-apply-fit">Apply Recommended Size</button>
+          </div>
+
           <div class="size-list">${sizes}</div>
           ${p.model ? `<p class="model-stat">${p.model}</p>` : ''}
           <p class="size-error" hidden role="alert">Choose a size to add this piece.</p>
@@ -379,7 +626,7 @@ function openProduct(id) {
           <button class="favor-detail" data-save="${p.id}" aria-label="Save ${p.name}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button>
         </div>
         ${paymentsPaused ? '<p class="subtle paused-note">Checkout is paused. Saved items do not reserve stock.</p>' : ''}
-        
+
         <details>
           <summary>Fit &amp; care</summary>
           <p>${p.care}</p>
@@ -437,7 +684,7 @@ function productRow(p) {
 
 function openSearch() {
   searchTerm = '';
-  drawer('Search', `<label class="search-box">${icon('search')}<input type="search" id="query" aria-label="Search the collection" placeholder="Try “stripes” or “bag”" autocomplete="off"></label><div id="results"></div>`, 'search');
+  drawer('Search', `<label class="search-box">${icon('search')}<input type="search" id="query" aria-label="Search the collection" placeholder="Try “trench”, “silk”, or “stripes”" autocomplete="off"></label><div id="results"></div>`, 'search');
   renderResults();
   document.querySelector('#query').focus();
 }
@@ -445,7 +692,7 @@ function openSearch() {
 function renderResults() {
   const term = searchTerm.trim().toLowerCase();
   const matches = products.filter(p => [p.id.replaceAll('-', ' '), p.name, p.shade, p.category, p.type, p.description].join(' ').toLowerCase().includes(term));
-  const items = term ? matches : products.slice(0, 4);
+  const items = term ? matches : products.slice(0, 5);
   document.querySelector('#results').innerHTML = `<p class="small-title search-meta" role="status">${term ? matches.length + ' ' + (matches.length === 1 ? 'result' : 'results') : 'Explore new arrivals'}</p>${items.length ? items.map(productRow).join('') : '<p class="subtle">Try another product name, color, or category.</p>'}`;
 }
 
@@ -458,10 +705,39 @@ function showSaved() {
 
 function toggleSave(id) {
   const isSaved = saved.includes(id);
+  const prevSaved = [...saved];
   saved = isSaved ? saved.filter(value => value !== id) : [...saved, id];
   persist(keys.saved, saved);
   if (activePanel === 'saved' && panel.open) showSaved();
-  toast(isSaved ? 'Piece removed' : 'Piece saved');
+  toast(isSaved ? 'Removed from saved' : 'Piece saved', isSaved ? () => {
+    saved = prevSaved;
+    persist(keys.saved, saved);
+    if (activePanel === 'saved' && panel.open) showSaved();
+  } : null);
+}
+
+function addSpecificToBag(id, size, shadeOverride, openBagAfter = false) {
+  const p = findProduct(id);
+  if (!p) return;
+  const shade = shadeOverride || p.shade;
+  const row = bag.find(line => line.id === id && line.size === size && (line.shade || p.shade) === shade);
+  if (!paymentsPaused && (row?.qty || 0) >= available(id, size)) {
+    toast('Max stock reached for ' + size);
+    return;
+  }
+  const snapshot = bag.map(l => ({ ...l }));
+  if (row) row.qty = Math.min(row.qty + 1, 99);
+  else bag.push({ id, size, qty: 1, shade });
+  persist(keys.bag, bag);
+  if (openBagAfter) {
+    showBag();
+  } else {
+    toast(`Added ${p.name} (${size})`, () => {
+      bag = snapshot;
+      persist(keys.bag, bag);
+      if (activePanel === 'bag' && panel.open) showBag();
+    });
+  }
 }
 
 function addItem() {
@@ -471,17 +747,14 @@ function addItem() {
     document.querySelector('.size-btn').focus();
     return;
   }
-  const row = bag.find(line => line.id === currentProduct.id && line.size === selectedSize);
+  const row = bag.find(line => line.id === currentProduct.id && line.size === selectedSize && (line.shade || currentProduct.shade) === (selectedShade || currentProduct.shade));
   if (!paymentsPaused && (row?.qty || 0) >= available(currentProduct.id, selectedSize)) {
     const message = document.querySelector('.size-error');
     message.textContent = 'No more units are available in this size.';
     message.hidden = false;
     return;
   }
-  if (row) row.qty = Math.min(row.qty + 1, 99);
-  else bag.push({ id: currentProduct.id, size: selectedSize, qty: 1 });
-  persist(keys.bag, bag);
-  showBag();
+  addSpecificToBag(currentProduct.id, selectedSize, selectedShade || currentProduct.shade, true);
 }
 
 function showBag() {
@@ -497,12 +770,13 @@ function showBag() {
 
   const rows = bag.map((line, i) => {
     const p = findProduct(line.id);
+    const shadeLabel = line.shade || p.shade;
     return `
       <div class="bag-item">
-        <img src="${photo(p)}" alt="${p.name}">
+        <img src="${photo(p, shadeLabel)}" alt="${p.name}">
         <div class="item-copy">
           <button data-product="${p.id}">${p.name}</button>
-          <small>${p.shade} · ${line.size === 'One size' ? line.size : 'Size ' + line.size}</small>
+          <small>${shadeLabel} · ${line.size === 'One size' ? line.size : 'Size ' + line.size}</small>
           <div class="qty">
             <button data-qty="-1" data-row="${i}" aria-label="Decrease quantity of ${p.name}">${icon('minus')}</button>
             <span>${line.qty}</span>
@@ -514,7 +788,29 @@ function showBag() {
     `;
   }).join('');
 
-  // Promo code block
+  const bagIds = new Set(bag.map(l => l.id));
+  const upsells = products
+    .filter(p => !bagIds.has(p.id) && (p.category === 'accessories' || p.price <= 75))
+    .slice(0, 2);
+
+  const upsellHtml = upsells.length ? `
+    <div class="bag-upsell">
+      <div class="small-title" style="margin-bottom:8px;">Complete Your Parcel</div>
+      <div class="upsell-grid">
+        ${upsells.map(u => `
+          <div class="upsell-card">
+            <img src="${photo(u)}" alt="${u.name}">
+            <div>
+              <strong>${u.name}</strong>
+              <span>${money(u.price)}</span>
+            </div>
+            <button type="button" class="btn sm outline" data-quick-add="${u.id}" data-quick-size="${u.sizes[0]}" data-refresh-bag="1">+ Add</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
+
   const promoBlock = activePromo ? `
     <div class="promo-applied">
       <span>Promo <strong>${activePromo.code}</strong> applied (-${activePromo.discountPercent ? activePromo.discountPercent + '%' : 'Free Shipping'})</span>
@@ -525,6 +821,7 @@ function showBag() {
       <small style="color:var(--muted);font-weight:600;">Promo code (click to apply)</small>
       <div class="promo-chips">
         <button type="button" class="promo-chip" data-promo="MUSE10">MUSE10 · 10% off</button>
+        <button type="button" class="promo-chip" data-promo="WEEKEND15">WEEKEND15 · 15% off</button>
         <button type="button" class="promo-chip" data-promo="FREESHIP">FREESHIP · Free shipping</button>
       </div>
       <form class="promo-form" id="promo-form">
@@ -535,9 +832,10 @@ function showBag() {
   `;
 
   drawer('Shopping bag (' + countItems() + ')', `
-    <p class="subtle">${remaining ? 'You’re ' + money(remaining) + ' away from free shipping.' : 'Your bag qualifies for free standard shipping.'}</p>
+    <p class="subtle">${remaining ? 'You’re ' + money(remaining) + ' away from complimentary shipping.' : 'Your bag qualifies for complimentary standard shipping.'}</p>
     <div class="ship-progress"><div style="width:${Math.min(100, (finalSubtotal / 150) * 100)}%"></div></div>
     ${rows}
+    ${upsellHtml}
     ${promoBlock}
     <div class="bag-summary">
       <div class="amount-row"><span>Subtotal</span><span>${money(rawSum)}</span></div>
@@ -629,13 +927,13 @@ function showCheckout() {
 
       <h3 class="separate" style="font-size:1.05rem;margin-bottom:12px;">Order Summary</h3>
       ${rows}
-      
+
       <div class="bag-summary" style="margin-top:16px;">
         <div class="amount-row"><span>Subtotal</span><span>${money(rawSum)}</span></div>
         ${discount ? `<div class="amount-row" style="color:#2f6e2b;"><span>Promo (${activePromo.code})</span><span>-${money(discount)}</span></div>` : ''}
         <div class="amount-row"><span>Shipping</span><span id="shipping-cost">${deliveryText(shipCost)}</span></div>
         <div class="amount-row total-row"><span>Total Due</span><span id="checkout-total">${money(orderTotal)}</span></div>
-        <p class="subtle" style="font-size:.82rem;margin-top:8px;">🔒 256-Bit Encrypted Boutique Checkout · Guaranteed Satisfaction</p>
+        <p class="subtle" style="font-size:.82rem;margin-top:8px;">256-Bit Encrypted Boutique Checkout · Guaranteed Satisfaction</p>
         <p class="size-error" data-checkout-message hidden role="alert"></p>
         <button type="submit" class="btn block" id="btn-place-order" style="margin-top:16px;">
           Confirm &amp; Place Order (${money(orderTotal)})
@@ -650,7 +948,6 @@ let paying = false;
 
 async function placeOrder() {
   if (paying || !bag.length || activePanel !== 'checkout') return;
-
   const form = document.querySelector('#checkout-form');
   if (form && !form.reportValidity()) return;
 
@@ -663,7 +960,6 @@ async function placeOrder() {
   }
 
   try {
-    // Attempt live server if available
     const rawSum = subtotal();
     const discount = discountAmount();
     const netSubtotal = Math.max(0, rawSum - discount);
@@ -682,7 +978,6 @@ async function placeOrder() {
       }
     };
 
-    // Simulated robust local order generation
     const orderId = 'md_' + Math.random().toString(36).substring(2, 10);
     const trackingRef = 'USPS-' + Math.floor(94001000000000 + Math.random() * 899999999999);
 
@@ -691,7 +986,7 @@ async function placeOrder() {
       created_at: Math.floor(Date.now() / 1000),
       state: 'paid',
       shipping: delivery === 'express' ? 'Express' : 'Standard',
-      total: finalTotal * 100, // cents
+      total: finalTotal * 100,
       items: bag.map(l => ({
         id: l.id,
         name: findProduct(l.id).name,
@@ -703,12 +998,10 @@ async function placeOrder() {
       tracking: trackingRef
     };
 
-    // Save order to localStorage
     const existingOrders = readArray(keys.orders);
     existingOrders.unshift(savedOrder);
     localStorage.setItem(keys.orders, JSON.stringify(existingOrders));
 
-    // Deduct stock from inventory
     const currentStock = getLocalStock();
     bag.forEach(l => {
       const key = l.id + '|' + l.size;
@@ -719,12 +1012,10 @@ async function placeOrder() {
     localStorage.setItem(keys.stock, JSON.stringify(currentStock));
     inventory = currentStock;
 
-    // Clear bag and promo
     bag = [];
     persist(keys.bag, bag);
     activePromo = null;
 
-    // Transition to receipt view
     location.hash = 'receipt/' + orderId;
   } catch (e) {
     if (message) {
@@ -742,13 +1033,10 @@ async function placeOrder() {
 
 async function showReceipt(id) {
   drawer('Order Confirmation', '<p>Retrieving your order details…</p>', 'receipt');
-
-  // Search local orders first
   const existingOrders = readArray(keys.orders);
   let o = existingOrders.find(ord => ord.id === id || ord.id === 'md_' + id || id.endsWith(ord.id.slice(3)));
 
   if (!o) {
-    // Attempt API fetch
     try {
       const res = await fetch('/api/receipt/' + encodeURIComponent(id), { cache: 'no-store' });
       if (res.ok) o = await res.json();
@@ -756,7 +1044,6 @@ async function showReceipt(id) {
   }
 
   if (!o) {
-    // Fallback sample order summary
     o = {
       id,
       state: 'paid',
@@ -828,10 +1115,9 @@ function showJournal() {
 function showSustainability() {
   drawer('Studio Commitments', `
     <div class="text-copy">
-      <p><strong>Low-Impact Natural Textiles:</strong> 100% of our linen is certified European Flax, grown in Normandy without artificial irrigation. Our cotton is GOTS-certified organic, preserving soil and clean water tables.</p>
-      <p><strong>Small-Batch Artisan Production:</strong> We produce in limited capsule runs of 100–250 pieces per style in Portugal, France, and Italy. Zero overproduction. Zero deadstock dumping.</p>
-      <p><strong>Plastic-Free Packaging:</strong> Every order arrives wrapped in FSC-certified tissue paper and compostable water-soluble garment bags, sealed with recyclable kraft paper tape.</p>
-      <p><strong>Fair Wages &amp; Craft Preservation:</strong> We partner exclusively with multi-generational workshops that respect EU living wage standards and artisanal craft techniques.</p>
+      <p><strong>Low-Impact Natural Textiles:</strong> 100% of our linen is certified European Flax, grown in Normandy without artificial irrigation. Our cotton is GOTS-certified organic.</p>
+      <p><strong>Small-Batch Artisan Production:</strong> We produce in limited capsule runs of 100–250 pieces per style in Portugal, France, and Italy.</p>
+      <p><strong>Plastic-Free Packaging:</strong> Every order arrives wrapped in FSC-certified tissue paper and compostable garment bags.</p>
       <button class="btn block" data-shop style="margin-top:16px;">Shop With Confidence</button>
     </div>
   `, 'sustainability');
@@ -873,18 +1159,80 @@ function openPanel(kind) {
   }
 }
 
+// Zoom pan on product detail image
+document.addEventListener('mousemove', event => {
+  const stage = event.target.closest('#detail-zoom-stage');
+  if (!stage) return;
+  const img = stage.querySelector('#detail-main-photo');
+  if (!img) return;
+  const rect = stage.getBoundingClientRect();
+  const xPct = ((event.clientX - rect.left) / rect.width) * 100;
+  const yPct = ((event.clientY - rect.top) / rect.height) * 100;
+  img.style.transformOrigin = `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`;
+});
+
 // Click listener
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
 
-  // Handle Size & Fit Guide link
+  if (event.target.id === 'btn-toast-undo' || button?.id === 'btn-toast-undo') {
+    if (lastUndoAction) {
+      const fn = lastUndoAction;
+      lastUndoAction = null;
+      fn();
+      toast('Restored');
+    }
+    return;
+  }
+
   if (event.target.dataset?.sizeGuide || button?.dataset?.sizeGuide) {
     const pId = event.target.dataset?.sizeGuide || button?.dataset?.sizeGuide;
     showSizeGuide(pId);
     return;
   }
 
-  // Handle Demo Auto-Fill in checkout
+  if (button?.id === 'btn-add-look') {
+    const shirtSize = document.querySelector('#look-size-shirt')?.value || 'S';
+    const trouserSize = document.querySelector('#look-size-trouser')?.value || 'S';
+    addSpecificToBag('cabana-shirt', shirtSize, 'Pink stripe', false);
+    addSpecificToBag('linen-trouser', trouserSize, 'Ecru', false);
+    addSpecificToBag('sunday-sunglasses', 'One size', 'Cherry', false);
+    activePromo = { code: 'WEEKEND15', discountPercent: 15 };
+    showBag();
+    toast('Complete Weekend Look added with 15% savings!');
+    return;
+  }
+
+  if (button?.id === 'toggle-fit-quiz') {
+    const box = document.querySelector('#fit-quiz');
+    if (box) box.hidden = !box.hidden;
+    return;
+  }
+
+  if (button?.id === 'btn-apply-fit' && currentProduct) {
+    const offset = Number(document.querySelector('#fq-drape')?.value || 0);
+    const baseIdx = Number(document.querySelector('#fq-usual')?.value || 0);
+    const targetIdx = Math.min(currentProduct.sizes.length - 1, baseIdx + offset);
+    const recSize = currentProduct.sizes[targetIdx];
+    if (recSize) {
+      selectedSize = recSize;
+      document.querySelectorAll('[data-size]').forEach(b => {
+        const selected = b.dataset.size === selectedSize;
+        b.classList.toggle('active', selected);
+        b.setAttribute('aria-pressed', selected);
+      });
+      document.querySelector('.size-error').hidden = true;
+      toast(`Recommended size ${recSize} selected`);
+    }
+    return;
+  }
+
+  if (button?.id === 'toggle-review-form') {
+    const rf = document.querySelector('#review-composer');
+    if (rf) rf.hidden = !rf.hidden;
+    return;
+  }
+
   if (button?.id === 'btn-demo-fill') {
     const n = document.querySelector('#cust-name');
     const e = document.querySelector('#cust-email');
@@ -892,7 +1240,7 @@ document.addEventListener('click', event => {
     const c = document.querySelector('#cust-city');
     const s = document.querySelector('#cust-state');
     const z = document.querySelector('#cust-zip');
-    const card = document.querySelector('#cust-card');
+    const cardInput = document.querySelector('#cust-card');
     const exp = document.querySelector('#cust-exp');
     const cvc = document.querySelector('#cust-cvc');
     if (n) n.value = 'Camille De La Tour';
@@ -901,14 +1249,13 @@ document.addEventListener('click', event => {
     if (c) c.value = 'SoHo, New York';
     if (s) s.value = 'NY';
     if (z) z.value = '10012';
-    if (card) card.value = '4242 •••• •••• 4242';
+    if (cardInput) cardInput.value = '4242 •••• •••• 4242';
     if (exp) exp.value = '08/29';
     if (cvc) cvc.value = '882';
     toast('Demo info populated');
     return;
   }
 
-  // Remove promo code
   if (button?.id === 'btn-remove-promo') {
     activePromo = null;
     toast('Promo removed');
@@ -932,8 +1279,40 @@ document.addEventListener('click', event => {
   }
 
   const d = button.dataset;
+  if (d.quickAdd) {
+    event.stopPropagation();
+    addSpecificToBag(d.quickAdd, d.quickSize || 'One size', null, d.refreshBag === '1');
+    return;
+  }
+  if (d.variant) {
+    selectedShade = d.variant;
+    const mainPhoto = document.querySelector('#detail-main-photo');
+    if (mainPhoto && d.variantImg) {
+      mainPhoto.src = d.variantImg;
+      mainPhoto.alt = `${currentProduct?.name || ''} in ${selectedShade}`;
+    }
+    document.querySelectorAll('[data-variant]').forEach(el => {
+      el.classList.toggle('active', el.dataset.variant === selectedShade);
+    });
+    document.querySelectorAll('[data-thumb]').forEach(el => {
+      el.classList.toggle('active', el.dataset.thumb === d.variantImg);
+    });
+    return;
+  }
+  if (d.thumb) {
+    const mainPhoto = document.querySelector('#detail-main-photo');
+    if (mainPhoto) mainPhoto.src = d.thumb;
+    document.querySelectorAll('[data-thumb]').forEach(el => {
+      el.classList.toggle('active', el.dataset.thumb === d.thumb);
+    });
+    return;
+  }
   if (d.promo) {
-    activePromo = d.promo === 'MUSE10' ? { code: 'MUSE10', discountPercent: 10 } : { code: 'FREESHIP', freeShipping: true };
+    activePromo = d.promo === 'MUSE10'
+      ? { code: 'MUSE10', discountPercent: 10 }
+      : d.promo === 'WEEKEND15'
+      ? { code: 'WEEKEND15', discountPercent: 15 }
+      : { code: 'FREESHIP', freeShipping: true };
     toast(`Promo ${d.promo} applied!`);
     showBag();
     return;
@@ -956,15 +1335,28 @@ document.addEventListener('click', event => {
     const idx = Number(d.row),
       line = bag[idx];
     if (!line) return;
+    const prevBag = bag.map(l => ({ ...l }));
     line.qty = Math.min(99, line.qty + Number(d.qty));
-    if (line.qty <= 0) bag.splice(idx, 1);
+    let removedName = '';
+    if (line.qty <= 0) {
+      removedName = findProduct(line.id)?.name || 'Item';
+      bag.splice(idx, 1);
+    }
     persist(keys.bag, bag);
     showBag();
-    panel.querySelector('[data-row="' + idx + '"][data-qty="' + d.qty + '"]')?.focus();
+    if (removedName) {
+      toast(`Removed ${removedName}`, () => {
+        bag = prevBag;
+        persist(keys.bag, bag);
+        showBag();
+      });
+    } else {
+      panel.querySelector('[data-row="' + idx + '"][data-qty="' + d.qty + '"]')?.focus();
+    }
   }
 });
 
-// Submit listener for Checkout & Promo Forms
+// Submit listener
 document.addEventListener('submit', event => {
   if (event.target.id === 'checkout-form') {
     event.preventDefault();
@@ -976,6 +1368,10 @@ document.addEventListener('submit', event => {
     if (val === 'MUSE10') {
       activePromo = { code: 'MUSE10', discountPercent: 10 };
       toast('10% discount applied!');
+      showBag();
+    } else if (val === 'WEEKEND15') {
+      activePromo = { code: 'WEEKEND15', discountPercent: 15 };
+      toast('15% lookbook discount applied!');
       showBag();
     } else if (val === 'FREESHIP') {
       activePromo = { code: 'FREESHIP', freeShipping: true };
@@ -991,6 +1387,27 @@ document.addEventListener('submit', event => {
       status.innerHTML = `✓ Welcome to the Studio Society! Use code <strong style="color:#24221e;background:#fff9ef;padding:2px 6px;border-radius:3px;font-family:monospace;">MUSE10</strong> for 10% off at checkout.`;
     }
     toast('Welcome to the Studio Society!');
+  } else if (event.target.id === 'review-composer' && currentProduct) {
+    event.preventDefault();
+    const author = document.querySelector('#rev-author')?.value.trim();
+    const locationStr = document.querySelector('#rev-city')?.value.trim();
+    const stars = Number(document.querySelector('#rev-stars')?.value || 5);
+    const fit = document.querySelector('#rev-fit')?.value || 'True to size';
+    const text = document.querySelector('#rev-text')?.value.trim();
+    if (!author || !text) return;
+    const entry = {
+      author,
+      location: locationStr || 'Verified Buyer',
+      stars,
+      fit,
+      date: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit' }),
+      text
+    };
+    if (!Array.isArray(customReviews[currentProduct.id])) customReviews[currentProduct.id] = [];
+    customReviews[currentProduct.id].unshift(entry);
+    try { localStorage.setItem(keys.reviews, JSON.stringify(customReviews)); } catch {}
+    toast('Review published');
+    openProduct(currentProduct.id, true);
   }
 });
 
@@ -1021,13 +1438,20 @@ document.addEventListener('change', event => {
 });
 
 panel.addEventListener('close', () => {
-  if (!panel.open) activePanel = '';
+  if (!panel.open) {
+    const wasProduct = activePanel === 'product';
+    activePanel = '';
+    if (wasProduct && location.hash.startsWith('#product/')) {
+      history.replaceState(null, '', lastBrowseHash || '#home');
+      document.title = 'Clothing & Accessories | Muse Dept.';
+    }
+  }
 });
 
 window.addEventListener('hashchange', () => {
   sort = 'featured';
   route();
-  if (location.hash !== '#main') window.scrollTo(0, 0);
+  if (location.hash !== '#main' && !location.hash.startsWith('#product/')) window.scrollTo(0, 0);
 });
 
 window.addEventListener('storage', event => {
@@ -1046,11 +1470,10 @@ document.querySelector('.skip').addEventListener('click', event => {
   main.scrollIntoView();
 });
 
-// Initial boot
 restore();
 route();
 refreshStock().then(() => {
-  if (panel.open && activePanel === 'product') openProduct(currentProduct.id);
+  if (panel.open && activePanel === 'product' && currentProduct) openProduct(currentProduct.id, true);
   if (panel.open && activePanel === 'bag') showBag();
 });
 

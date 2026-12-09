@@ -13,18 +13,23 @@ const keys = {
 };
 
 function getLocalStock() {
+  let stored = {};
   try {
     const s = JSON.parse(localStorage.getItem(keys.stock));
-    if (s && typeof s === 'object') return s;
+    if (s && typeof s === 'object') stored = s;
   } catch {}
-  const seeded = {};
+  let dirty = false;
   products.forEach(p => {
     p.sizes.forEach(sz => {
-      seeded[p.id + '|' + sz] = 12;
+      const k = p.id + '|' + sz;
+      if (typeof stored[k] !== 'number') {
+        stored[k] = 12;
+        dirty = true;
+      }
     });
   });
-  localStorage.setItem(keys.stock, JSON.stringify(seeded));
-  return seeded;
+  if (dirty) localStorage.setItem(keys.stock, JSON.stringify(stored));
+  return stored;
 }
 
 function getLocalOrders() {
@@ -91,7 +96,8 @@ function render() {
     work.innerHTML = kpiHtml + `<div class="manage-section-head" style="margin-top:26px;"><div>${title('Available inventory')}<p class="subtle">Enter the units you have ready to sell for each size. Changes update immediately across the storefront.</p></div><button class="btn outline sm" type="button" id="btn-restock-all">Restock all (+10)</button></div><div class="stock-list">` + products.map(p => {
       const n = p.sizes.reduce((sum, s) => sum + count(p.id, s), 0);
       const hasLow = p.sizes.some(s => count(p.id, s) <= 3);
-      return `<article class="stock-card"><div class="stock-product"><img src="assets/${p.id}.webp" alt=""><div><h3>${p.name}${hasLow ? '<span class="low-stock-pill">Low stock</span>' : ''}</h3><p class="subtle">${p.shade}</p></div><span class="stock-count" data-total>${n} units</span></div><form class="inventory-form" data-stock="${p.id}"><label>Size<select name="size" aria-label="Size for ${p.name}">${p.sizes.map(s => '<option>' + s + '</option>').join('')}</select></label><label>Available units<input name="units" type="number" min="0" max="100000" step="1" value="${count(p.id, p.sizes[0])}" required></label><button class="btn" type="submit">Save stock</button><button class="btn outline sm" type="button" data-quick-restock="${p.id}">+10</button></form><p class="form-status" role="status"></p></article>`;
+      const imgPath = p.img || ('assets/' + p.id + '.webp');
+      return `<article class="stock-card"><div class="stock-product"><img src="${imgPath}" alt=""><div><h3>${p.name}${hasLow ? '<span class="low-stock-pill">Low stock</span>' : ''}</h3><p class="subtle">${p.shade}</p></div><span class="stock-count" data-total>${n} units</span></div><form class="inventory-form" data-stock="${p.id}"><label>Size<select name="size" aria-label="Size for ${p.name}">${p.sizes.map(s => '<option>' + s + '</option>').join('')}</select></label><label>Available units<input name="units" type="number" min="0" max="100000" step="1" value="${count(p.id, p.sizes[0])}" required></label><button class="btn" type="submit">Save stock</button><button class="btn outline sm" type="button" data-quick-restock="${p.id}">+10</button></form><p class="form-status" role="status"></p></article>`;
     }).join('') + '</div>';
   } else if (tab === 'orders') {
     const cards = state.orders.map(order => {
