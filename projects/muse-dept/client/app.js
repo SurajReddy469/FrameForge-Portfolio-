@@ -572,10 +572,11 @@ function openProduct(id, skipHashUpdate = false) {
         ${thumbsMarkup}
       </div>
       <div class="detail">
-        <div class="eyebrow">${p.type}</div>
+        <div class="eyebrow">${p.type}${p.sku ? ' · ' + p.sku : ''}</div>
         <h2 id="panel-title">${p.name}</h2>
         <div class="detail-price">${money(p.price)}</div>
         <p class="description">${p.description}</p>
+        ${p.occasions && p.occasions.length ? `<div class="occasion-row">${p.occasions.map(o => `<span class="occasion-pill">${o}</span>`).join('')}</div>` : ''}
         ${variantRow}
 
         ${p.fabric ? `
@@ -583,6 +584,7 @@ function openProduct(id, skipHashUpdate = false) {
             <strong>Textile &amp; Workshop Provenance:</strong>
             <p style="margin:2px 0 4px;color:#35332c;">${p.fabric}</p>
             <p class="subtle" style="font-size:.82rem;">${p.origin}</p>
+            ${p.craftHours ? `<p class="craft-line">${p.craftHours}</p>` : ''}
             ${p.specs ? '<ul class="fabric-specs-list">' + p.specs.map(s => '<li>' + s + '</li>').join('') + '</ul>' : ''}
           </div>
         ` : ''}
@@ -627,9 +629,24 @@ function openProduct(id, skipHashUpdate = false) {
         </div>
         ${paymentsPaused ? '<p class="subtle paused-note">Checkout is paused. Saved items do not reserve stock.</p>' : ''}
 
+        ${p.stylingNote ? `
+          <details open>
+            <summary>How to style &amp; wear</summary>
+            <p>${p.stylingNote}</p>
+          </details>
+        ` : ''}
+
+        ${p.sustainability ? `
+          <details>
+            <summary>Sustainability &amp; trace</summary>
+            <p>${p.sustainability}</p>
+          </details>
+        ` : ''}
+
         <details>
-          <summary>Fit &amp; care</summary>
+          <summary>Care, dispatch &amp; exchanges</summary>
           <p>${p.care}</p>
+          <p style="margin-top:8px;"><strong>Delivery:</strong> Ships plastic-free within 24 hours · 30-day complimentary size exchanges.</p>
         </details>
 
         ${(() => {

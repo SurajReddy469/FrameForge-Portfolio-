@@ -175,5 +175,9 @@ button:disabled{cursor:default}.btn:disabled{background:#dfddd5;color:#55534c;tr
 .upsell-card span{color:var(--muted);font-size:.76rem}
 .announce{display:inline-flex;align-items:center;gap:10px;pointer-events:auto}
 .toast-undo{background:#deedaa;color:#24221e;border-radius:16px;padding:3px 10px;font-size:.78rem;font-weight:700}
+.occasion-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.occasion-pill{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:14px;background:#f3f1e9;border:1px solid var(--line);color:#494740}
+.craft-line{font-size:.8rem;color:#2f6e2b;font-weight:700;margin-top:4px}
+.detail details+details{margin-top:0}
 @media(max-width:860px){.look-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.product-media{position:static}.detail-thumbs{grid-template-columns:repeat(4,1fr)}.zoom-hint{display:none}}
