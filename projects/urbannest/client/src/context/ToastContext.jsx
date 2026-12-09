@@ -22,33 +22,35 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={{ addToast }}>
       {children}
-      {/* Toast Notification Container */}
-      <div 
-        aria-live="polite" 
+      <div
+        aria-live="polite"
         className="fixed top-24 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none"
       >
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold transition-all duration-300 transform translate-y-0 opacity-100 ${
+            role="status"
+            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-xl border text-xs font-semibold transition-all duration-300 ${
               toast.type === 'success'
-                ? 'bg-slate-950 text-white border-emerald-500/40 shadow-emerald-500/10'
+                ? 'bg-[#0F1B17] text-white border-[#0B5D47]'
                 : toast.type === 'error'
-                ? 'bg-rose-950 text-white border-rose-500/40 shadow-rose-500/10'
+                ? 'bg-rose-950 text-white border-rose-500/40'
                 : 'bg-slate-900 text-white border-slate-700'
             }`}
           >
             <div className="flex items-center gap-2.5">
-              {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-              {toast.type === 'error' && <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />}
-              {toast.type === 'info' && <Info className="w-4 h-4 text-blue-400 shrink-0" />}
+              {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />}
+              {toast.type === 'error' && <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" aria-hidden="true" />}
+              {toast.type === 'info' && <Info className="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" />}
               <span>{toast.message}</span>
             </div>
             <button
+              type="button"
               onClick={() => removeToast(toast.id)}
+              aria-label="Dismiss notification"
               className="p-1 text-slate-400 hover:text-white transition cursor-pointer"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         ))}
@@ -57,6 +59,7 @@ export const ToastProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useToast = () => {
   const ctx = useContext(ToastContext);
   if (!ctx) throw new Error('useToast must be used within a ToastProvider');

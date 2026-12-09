@@ -117,8 +117,8 @@ const DEFAULT_PRODUCTS = [
     active: true
   },
   {
-    id: "iphone-16-pro",
-    title: "Apple iPhone 16 Pro (256GB, Desert Titanium)",
+    id: "iphone-16-pro-titanium",
+    title: "Apple iPhone 16 Pro (256GB, Natural Titanium)",
     category: "phones",
     brand: "Apple",
     image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80",

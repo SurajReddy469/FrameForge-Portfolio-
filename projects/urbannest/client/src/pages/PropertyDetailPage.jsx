@@ -10,6 +10,7 @@ import { useCompare } from '../context/CompareContext';
 import { useToast } from '../context/ToastContext';
 import MortgageCalculator from '../components/MortgageCalculator';
 import ImageLightbox from '../components/ImageLightbox';
+import { initialMockProperties } from '../data/mockProperties';
 import { 
   Bed, 
   Bath, 
@@ -76,17 +77,17 @@ const PropertyDetailPage = () => {
         const res = await propertyService.getById(id);
         if (res && res.data) {
           setProperty(res.data);
-          document.title = `${res.data.title} – UrbanNest | FStack Luxury`;
+          document.title = `${res.data.title} – UrbanNest Real Estate`;
         } else {
           const match = initialMockProperties.find(p => p._id === id || p.id === id) || initialMockProperties[0];
           setProperty(match);
-          document.title = `${match.title} – UrbanNest | FStack Luxury`;
+          document.title = `${match.title} – UrbanNest Real Estate`;
         }
       } catch (err) {
         console.warn('Fallback applied for property detail', err);
         const match = initialMockProperties.find(p => p._id === id || p.id === id) || initialMockProperties[0];
         setProperty(match);
-        document.title = `${match.title} – UrbanNest | FStack Luxury`;
+        document.title = `${match.title} – UrbanNest Real Estate`;
       } finally {
         setLoading(false);
       }
@@ -94,7 +95,7 @@ const PropertyDetailPage = () => {
     fetchProperty();
 
     return () => {
-      document.title = 'UrbanNest – Luxury & Modern Real Estate | FStack';
+      document.title = 'UrbanNest – Luxury & Modern Real Estate';
     };
   }, [id]);
 

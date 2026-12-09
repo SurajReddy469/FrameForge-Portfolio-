@@ -316,8 +316,8 @@ let PRODUCTS_DATA = [
     ]
   },
   {
-    id: "iphone-16-pro",
-    title: "Apple iPhone 16 Pro (256GB, Desert Titanium)",
+    id: "iphone-16-pro-titanium",
+    title: "Apple iPhone 16 Pro (256GB, Natural Titanium)",
     category: "phones",
     brand: "Apple",
     image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80",
@@ -1473,7 +1473,7 @@ function renderQuickViewModalContent(product) {
                     onclick="selectVariant(${i})"
                     class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${selectedVariantIndex === i ? 'border-teal-600 bg-teal-50 text-teal-900' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}"
                   >
-                    ${v.name}
+                    ${v.name || v.label}
                   </button>
                 `).join("")}
               </div>
@@ -1648,18 +1648,9 @@ function completeOrder(name, paymentMethod) {
   };
 
   try {
-    const existing = JSON.parse(localStorage.getItem("estore_orders") || "[]");
-    existing.unshift({
-      ref: orderRef,
-      customer: name,
-      pincode: deliveryPincode,
-      items: cart.map(i => `${i.title} (×${i.quantity})`).join(", "),
-      total: parseInt((lastCreatedOrder.total || "0").replace(/[^0-9]/g, ""), 10) || 0,
-      payment: paymentMethod,
-      status: "Packing",
-      date: lastCreatedOrder.date
-    });
-    localStorage.setItem("estore_orders", JSON.stringify(existing));
+    const existing = JSON.parse(localStorage.getItem("estore_flash_orders") || "[]");
+    existing.unshift(lastCreatedOrder);
+    localStorage.setItem("estore_flash_orders", JSON.stringify(existing));
   } catch {}
 
   closeCheckout();
@@ -1719,7 +1710,7 @@ function openReceipt(order) {
         </div>
         <div class="flex justify-between py-1 border-b border-slate-200">
           <span class="text-slate-500">Courier Tracking:</span>
-          <span class="font-bold text-teal-700">BLUEDART-CR-${Math.floor(100000 + Math.random() * 900000)}</span>
+          <span class="font-bold text-teal-700">BLUEDART-ES-${Math.floor(100000 + Math.random() * 900000)}</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-200">
           <span class="text-slate-500">Express Delivery:</span>
@@ -1858,7 +1849,7 @@ function openWishlistModal() {
   const body = document.getElementById("wishlist-modal-body");
   if (!modal || !body) return;
   const list = getWishlist();
-  const savedItems = products.filter(p => list.includes(p.id));
+  const savedItems = PRODUCTS_DATA.filter(p => list.includes(p.id));
   body.innerHTML = savedItems.length
     ? savedItems.map(p => `
       <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
@@ -1884,21 +1875,26 @@ function openOrdersModal() {
   const body = document.getElementById("orders-modal-body");
   if (!modal || !body) return;
   let orders = [];
-  try { orders = JSON.parse(localStorage.getItem("estore_orders") || "[]"); } catch {}
+  try { orders = JSON.parse(localStorage.getItem("estore_flash_orders") || localStorage.getItem("estore_orders") || "[]"); } catch {}
   body.innerHTML = orders.length
-    ? orders.map(o => `
+    ? orders.map(o => {
+      const itemSummary = Array.isArray(o.items)
+        ? o.items.map(i => `${i.title} (×${i.quantity || 1})`).join(", ")
+        : (o.items || "");
+      const payLabel = o.paymentMethod || o.payment || "";
+      return `
       <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="font-mono text-xs font-extrabold text-slate-900">${o.ref}</span>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800">${o.status || 'Confirmed'}</span>
         </div>
-        <div class="text-xs text-slate-600">${o.items}</div>
+        <div class="text-xs text-slate-600">${itemSummary}</div>
         <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-          <span>${o.date || 'Today'} · ${o.payment || ''}</span>
+          <span>${o.date || 'Today'} · ${payLabel}</span>
           <span class="font-mono font-bold text-slate-900">${typeof o.total === 'number' ? formatINR(o.total) : o.total}</span>
         </div>
-      </div>
-    `).join("")
+      </div>`;
+    }).join("")
     : `<div class="text-center py-8 text-xs text-slate-500">No orders placed yet. Complete a flash checkout to track it here.</div>`;
   modal.classList.add("open");
 }

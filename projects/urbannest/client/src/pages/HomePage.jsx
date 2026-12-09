@@ -47,12 +47,13 @@ const HomePage = () => {
   }, []);
 
   const displayedProperties = React.useMemo(() => {
-    let list = initialMockProperties;
+    const source = featuredProperties.length > 0 ? featuredProperties : initialMockProperties;
     if (searchPurpose && searchPurpose !== 'All') {
-      list = initialMockProperties.filter(p => p.purpose === searchPurpose);
+      const filtered = source.filter(p => p.purpose === searchPurpose);
+      return filtered.length > 0 ? filtered : initialMockProperties.filter(p => p.purpose === searchPurpose);
     }
-    return list;
-  }, [searchPurpose]);
+    return source;
+  }, [featuredProperties, searchPurpose]);
 
   const handleHeroSearch = (e) => {
     e.preventDefault();

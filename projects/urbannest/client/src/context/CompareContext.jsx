@@ -7,17 +7,16 @@ export const CompareProvider = ({ children }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const toggleCompare = (property) => {
-    setCompareList((prev) => {
-      const exists = prev.some((p) => p._id === property._id);
-      if (exists) {
-        return prev.filter((p) => p._id !== property._id);
-      }
-      if (prev.length >= 3) {
-        alert('You can compare a maximum of 3 properties side by side.');
-        return prev;
-      }
-      return [...prev, property];
-    });
+    const exists = compareList.some((p) => p._id === property._id);
+    if (exists) {
+      setCompareList((prev) => prev.filter((p) => p._id !== property._id));
+      return { action: 'removed' };
+    }
+    if (compareList.length >= 3) {
+      return { action: 'limit' };
+    }
+    setCompareList((prev) => [...prev, property]);
+    return { action: 'added' };
   };
 
   const removeCompare = (propertyId) => {
@@ -39,13 +38,10 @@ export const CompareProvider = ({ children }) => {
     isComparing: (id) => compareList.some((p) => p._id === id)
   };
 
-  return (
-    <CompareContext.Provider value={value}>
-      {children}
-    </CompareContext.Provider>
-  );
+  return <CompareContext.Provider value={value}>{children}</CompareContext.Provider>;
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useCompare = () => {
   const ctx = useContext(CompareContext);
   if (!ctx) throw new Error('useCompare must be used within a CompareProvider');

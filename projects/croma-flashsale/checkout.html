@@ -384,18 +384,21 @@
       const ref = "ES-FLASH-" + Math.floor(10000 + Math.random() * 90000);
       const date = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
-      const orders = JSON.parse(localStorage.getItem("estore_orders") || "[]");
+      const phone = document.getElementById("co-phone").value.trim() || "+91 98765 43210";
+      const orders = JSON.parse(localStorage.getItem("estore_flash_orders") || "[]");
       orders.unshift({
         ref,
-        customer: name,
+        customerName: name,
+        phone,
         pincode: pin,
-        items: cart.map(i => `${i.title} (×${i.quantity})`).join(", "),
-        total: t.total,
-        payment: method,
+        storeHub: document.getElementById("hub-label")?.textContent || "Estore Regional Fulfillment Center",
+        items: cart.map(i => ({ title: i.title, quantity: i.quantity, flashPrice: i.flashPrice || i.price || 0 })),
+        total: "₹" + Math.round(t.total).toLocaleString("en-IN"),
+        paymentMethod: method,
         status: "Packing",
         date
       });
-      localStorage.setItem("estore_orders", JSON.stringify(orders));
+      localStorage.setItem("estore_flash_orders", JSON.stringify(orders));
 
       cart = [];
       meta.appliedCoupon = null;
