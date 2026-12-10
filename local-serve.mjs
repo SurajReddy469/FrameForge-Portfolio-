@@ -16,6 +16,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
@@ -30,6 +31,7 @@ const SITES = [
   { port: 4004, name: 'UrbanNest Real Estate', dir: 'projects/urbannest/client/dist', spa: true },
   { port: 4006, name: 'Aurelia Medical Center', dir: 'projects/aurelia-medical/out', spa: false },
   { port: 4007, name: 'Helios Home Energy', dir: 'projects/helios-home/out', spa: false },
+  { port: 4008, name: 'AAG — The Art of Fire', dir: 'AAG/dist', spa: true },
   { port: 4019, name: 'TouchTree', dir: 'projects/touchtree/out', spa: false },
   { port: 4020, name: 'FreshBasket', dir: 'projects/freshbasket/dist', spa: true },
 ];
