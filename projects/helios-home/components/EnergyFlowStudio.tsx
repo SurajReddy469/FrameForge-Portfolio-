@@ -9,18 +9,43 @@ import {
   Sun,
   Zap,
 } from "lucide-react";
-import { motion } from "framer-motion";
-import { ENERGY_SCENARIOS, EnergyScenarioId } from "@/lib/energy-data";
+import { computeHourlyTelemetry } from "@/lib/energy-data";
 
-export function EnergyFlowStudio() {
-  const [scenarioId, setScenarioId] = useState<EnergyScenarioId>("noon");
-  const active =
-    ENERGY_SCENARIOS.find((s) => s.id === scenarioId) ?? ENERGY_SCENARIOS[1];
+interface EnergyFlowStudioProps {
+  arrayKw: number;
+  batteryCount: number;
+  includeEvCharger: boolean;
+}
 
-  const solarActive = active.solarKw > 0.4;
+const PRESETS = [
+  { label: "07 AM · Morning", hour: 7, outage: false },
+  { label: "01 PM · Solar Peak", hour: 13, outage: false },
+  { label: "07 PM · Evening TOU", hour: 19, outage: false },
+  { label: "Outage Drill", hour: 21, outage: true },
+] as const;
+
+export function EnergyFlowStudio({
+  arrayKw,
+  batteryCount,
+  includeEvCharger,
+}: EnergyFlowStudioProps) {
+  const [hour, setHour] = useState<number>(13);
+  const [outageActive, setOutageActive] = useState<boolean>(false);
+
+  const active = computeHourlyTelemetry({
+    hour,
+    outageActive,
+    arrayKw,
+    batteryCount,
+    includeEvCharger,
+  });
+
+  const solarActive = active.solarKw > 0.2;
   const batteryCharging = active.batteryKw > 0;
   const batteryDischarging = active.batteryKw < 0;
   const evCharging = active.evKw > 0;
+  const exporting = active.gridKw < -0.1;
+  const importing = active.gridKw > 0.1;
 
   return (
     <section
@@ -33,53 +58,55 @@ export function EnergyFlowStudio() {
             24-Hour Autonomous Microgrid Simulation
           </h2>
           <p className="mt-2.5 max-w-[60ch] text-base text-[#4B5955]">
-            Switch through any hour of the day to watch how Helios Smart Gateway
-            routes rooftop watts across your home loads, battery reserve, EV
-            wallbox, and utility grid.
+            Drag across the day or simulate a utility blackout to watch live
+            power beams balance your {arrayKw} kW solar roof,{" "}
+            {(batteryCount * 13.5).toFixed(1)} kWh battery reserve, and EV load.
           </p>
         </div>
 
         <div
-          role="tablist"
-          aria-label="Select time-of-day scenario"
+          role="group"
+          aria-label="Quick time-of-day scenarios"
           className="inline-flex flex-wrap gap-1.5 rounded-full border border-[#111917]/12 bg-white p-1"
         >
-          {ENERGY_SCENARIOS.map((sc) => {
-            const isSelected = sc.id === scenarioId;
+          {PRESETS.map((p) => {
+            const selected = hour === p.hour && outageActive === p.outage;
             return (
               <button
-                key={sc.id}
+                key={p.label}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setScenarioId(sc.id)}
+                aria-pressed={selected}
+                onClick={() => {
+                  setHour(p.hour);
+                  setOutageActive(p.outage);
+                }}
                 className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
-                  isSelected
-                    ? sc.id === "outage"
+                  selected
+                    ? p.outage
                       ? "bg-[#B45309] text-white"
                       : "bg-[#111917] text-white"
                     : "text-[#4B5955] hover:text-[#111917]"
                 }`}
               >
-                {sc.title}
+                {p.label}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Main Split Telemetry Surface (Flat architectural divider layout, zero nested card stacks) */}
       <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
-        {/* Left Interactive Vector Microgrid Diagram */}
+        {/* Left Interactive Topology Canvas */}
         <div className="lg:col-span-7">
           <div className="relative overflow-hidden rounded-[24px] border border-[#111917]/12 bg-[#111917] p-6 text-white sm:p-8">
+            {/* Status Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
               <div className="flex items-center gap-2.5">
                 <span className="tabular-nums font-mono text-sm font-semibold text-[#FBBF24]">
                   {active.timeLabel}
                 </span>
                 <span className="text-sm font-medium text-white/80">
-                  {active.title}
+                  {active.phaseTitle}
                 </span>
               </div>
               <span
@@ -90,117 +117,279 @@ export function EnergyFlowStudio() {
                 }`}
               >
                 {active.gridOnline
-                  ? `Grid Connected · ${active.selfPoweredPct}% Self-Powered`
-                  : "Grid Offline · Island Backup Active"}
+                  ? `Grid Online · ${active.selfPoweredPct}% Self-Powered`
+                  : "Utility Outage · <16ms Island Mode"}
               </span>
             </div>
 
-            {/* 5-Node Energy Topology Grid */}
-            <div className="relative mt-8 grid grid-cols-3 gap-4 text-center sm:gap-6">
-              {/* Top Center: Solar Array */}
-              <div className="col-start-2 flex flex-col items-center">
-                <div
-                  className={`flex h-16 w-16 items-center justify-center rounded-2xl border transition-colors ${
-                    solarActive
-                      ? "border-[#FBBF24] bg-[#FBBF24]/15 text-[#FBBF24]"
-                      : "border-white/15 bg-white/5 text-white/45"
-                  }`}
-                >
-                  <Sun className="h-7 w-7" aria-hidden="true" />
-                </div>
-                <span className="mt-2 text-xs font-medium text-white/75">
-                  Solar Roof
-                </span>
-                <span className="tabular-nums font-mono text-base font-semibold text-white">
-                  {active.solarKw.toFixed(1)} kW
-                </span>
-              </div>
+            {/* Interactive SVG Circuit Topology */}
+            <div className="relative mx-auto mt-6 max-w-[560px]">
+              <svg
+                viewBox="0 0 600 400"
+                className="w-full h-auto"
+                role="img"
+                aria-label={`Energy flow at ${active.timeLabel}: Solar ${active.solarKw} kW, Home ${active.homeKw} kW, Battery ${active.batteryKw} kW, EV ${active.evKw} kW`}
+              >
+                {/* Static conduit tracks */}
+                <g stroke="rgba(255,255,255,0.14)" strokeWidth="2.5" fill="none" strokeLinecap="round">
+                  <line x1="300" y1="88" x2="300" y2="164" />
+                  <line x1="252" y1="204" x2="136" y2="204" />
+                  <line x1="348" y1="204" x2="464" y2="204" />
+                  <line x1="300" y1="244" x2="300" y2="320" />
+                </g>
 
-              {/* Row 2: Battery Left, Gateway Home Center, EV Right */}
-              <div className="col-span-3 my-2 grid grid-cols-3 items-center gap-3 sm:gap-5">
-                {/* Battery Node */}
-                <div className="flex flex-col items-center">
-                  <div
-                    className={`flex h-16 w-16 items-center justify-center rounded-2xl border transition-colors ${
-                      batteryCharging || batteryDischarging
-                        ? "border-[#34D399] bg-[#15803D]/25 text-[#6EE7B7]"
-                        : "border-white/15 bg-white/5 text-white/60"
-                    }`}
-                  >
-                    <BatteryCharging className="h-7 w-7" aria-hidden="true" />
-                  </div>
-                  <span className="mt-2 text-xs font-medium text-white/75">
-                    Helios Core ({active.batterySoc}%)
-                  </span>
-                  <span className="tabular-nums font-mono text-sm font-semibold text-[#6EE7B7]">
+                {/* Animated Solar -> Gateway Beam */}
+                {solarActive && (
+                  <line
+                    x1="300"
+                    y1="88"
+                    x2="300"
+                    y2="164"
+                    stroke="#FBBF24"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    className="flow-beam-forward"
+                  />
+                )}
+
+                {/* Animated Gateway <-> Battery Beam */}
+                {batteryCharging && (
+                  <line
+                    x1="252"
+                    y1="204"
+                    x2="136"
+                    y2="204"
+                    stroke="#34D399"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    className="flow-beam-forward"
+                  />
+                )}
+                {batteryDischarging && (
+                  <line
+                    x1="136"
+                    y1="204"
+                    x2="252"
+                    y2="204"
+                    stroke="#FBBF24"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    className="flow-beam-forward"
+                  />
+                )}
+
+                {/* Animated Gateway -> EV Charger Beam */}
+                {evCharging && (
+                  <line
+                    x1="348"
+                    y1="204"
+                    x2="464"
+                    y2="204"
+                    stroke="#60A5FA"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    className="flow-beam-forward"
+                  />
+                )}
+
+                {/* Animated Gateway <-> Utility Grid Beam or Break */}
+                {!active.gridOnline ? (
+                  <g stroke="#F59E0B" strokeWidth="2.6" strokeLinecap="round">
+                    <line x1="291" y1="274" x2="309" y2="292" />
+                    <line x1="309" y1="274" x2="291" y2="292" />
+                  </g>
+                ) : exporting ? (
+                  <line
+                    x1="300"
+                    y1="244"
+                    x2="300"
+                    y2="320"
+                    stroke="#34D399"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    className="flow-beam-forward"
+                  />
+                ) : importing ? (
+                  <line
+                    x1="300"
+                    y1="320"
+                    x2="300"
+                    y2="244"
+                    stroke="#FCD34D"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    className="flow-beam-forward"
+                  />
+                ) : null}
+
+                {/* Node 1: Solar Roof (Top Center) */}
+                <g transform="translate(300, 52)">
+                  <circle
+                    r="34"
+                    fill={solarActive ? "rgba(251, 191, 36, 0.16)" : "rgba(255,255,255,0.06)"}
+                    stroke={solarActive ? "#FBBF24" : "rgba(255,255,255,0.2)"}
+                    strokeWidth="2"
+                  />
+                  <foreignObject x="-12" y="-22" width="24" height="24">
+                    <div className="flex h-6 w-6 items-center justify-center text-[#FBBF24]">
+                      <Sun className="h-5 w-5" />
+                    </div>
+                  </foreignObject>
+                  <text y="18" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="600" className="tabular-nums font-mono">
+                    {active.solarKw.toFixed(1)} kW
+                  </text>
+                  <text y="-42" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="11.5" fontWeight="500">
+                    Solar Roof ({arrayKw} kW)
+                  </text>
+                </g>
+
+                {/* Node 2: Helios Core Battery (Center Left) */}
+                <g transform="translate(96, 204)">
+                  <circle
+                    r="38"
+                    fill={batteryCharging || batteryDischarging ? "rgba(52, 211, 153, 0.14)" : "rgba(255,255,255,0.06)"}
+                    stroke={batteryCharging ? "#34D399" : batteryDischarging ? "#FBBF24" : "rgba(255,255,255,0.22)"}
+                    strokeWidth="2"
+                  />
+                  <foreignObject x="-12" y="-22" width="24" height="24">
+                    <div className="flex h-6 w-6 items-center justify-center text-[#6EE7B7]">
+                      <BatteryCharging className="h-5 w-5" />
+                    </div>
+                  </foreignObject>
+                  <text y="18" textAnchor="middle" fill="#6EE7B7" fontSize="12" fontWeight="600" className="tabular-nums font-mono">
                     {active.batteryKw > 0
-                      ? `+${active.batteryKw.toFixed(1)} kW chg`
-                      : `${Math.abs(active.batteryKw).toFixed(1)} kW out`}
+                      ? `+${active.batteryKw.toFixed(1)}`
+                      : active.batteryKw < 0
+                      ? `${active.batteryKw.toFixed(1)}`
+                      : "0.0"}{" "}
+                    kW
+                  </text>
+                  <text y="56" textAnchor="middle" fill="rgba(255,255,255,0.78)" fontSize="11.5" fontWeight="500">
+                    Battery ({active.batterySoc}%)
+                  </text>
+                </g>
+
+                {/* Node 3: Home Gateway Center */}
+                <g transform="translate(300, 204)">
+                  <circle
+                    r="42"
+                    fill="rgba(255, 255, 255, 0.1)"
+                    stroke="rgba(255, 255, 255, 0.45)"
+                    strokeWidth="2.2"
+                  />
+                  <foreignObject x="-12" y="-24" width="24" height="24">
+                    <div className="flex h-6 w-6 items-center justify-center text-white">
+                      <Home className="h-5 w-5" />
+                    </div>
+                  </foreignObject>
+                  <text y="18" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" className="tabular-nums font-mono">
+                    {active.homeKw.toFixed(1)} kW
+                  </text>
+                  <text y="-50" x="58" textAnchor="start" fill="rgba(255,255,255,0.65)" fontSize="11">
+                    Home Load
+                  </text>
+                </g>
+
+                {/* Node 4: EV Wallbox (Center Right) */}
+                <g transform="translate(504, 204)">
+                  <circle
+                    r="38"
+                    fill={evCharging ? "rgba(96, 165, 250, 0.16)" : "rgba(255,255,255,0.06)"}
+                    stroke={evCharging ? "#60A5FA" : "rgba(255,255,255,0.22)"}
+                    strokeWidth="2"
+                  />
+                  <foreignObject x="-12" y="-22" width="24" height="24">
+                    <div className="flex h-6 w-6 items-center justify-center text-[#93C5FD]">
+                      <Car className="h-5 w-5" />
+                    </div>
+                  </foreignObject>
+                  <text y="18" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="600" className="tabular-nums font-mono">
+                    {evCharging ? `${active.evKw.toFixed(1)} kW` : "Standby"}
+                  </text>
+                  <text y="56" textAnchor="middle" fill="rgba(255,255,255,0.78)" fontSize="11.5" fontWeight="500">
+                    EV Wallbox
+                  </text>
+                </g>
+
+                {/* Node 5: Utility Feeder (Bottom Center) */}
+                <g transform="translate(300, 354)">
+                  <circle
+                    r="34"
+                    fill={active.gridOnline ? "rgba(255,255,255,0.08)" : "rgba(180, 83, 9, 0.25)"}
+                    stroke={active.gridOnline ? "rgba(255,255,255,0.28)" : "#F59E0B"}
+                    strokeWidth="2"
+                  />
+                  <foreignObject x="-12" y="-22" width="24" height="24">
+                    <div className="flex h-6 w-6 items-center justify-center text-white">
+                      {active.gridOnline ? (
+                        <Zap className="h-5 w-5 text-white" />
+                      ) : (
+                        <ShieldAlert className="h-5 w-5 text-[#FCD34D]" />
+                      )}
+                    </div>
+                  </foreignObject>
+                  <text y="18" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="600" className="tabular-nums font-mono">
+                    {!active.gridOnline
+                      ? "OFFLINE"
+                      : exporting
+                      ? `${Math.abs(active.gridKw).toFixed(1)} Exp`
+                      : importing
+                      ? `${active.gridKw.toFixed(1)} Imp`
+                      : "0.0 kW"}
+                  </text>
+                  <text y="46" textAnchor="middle" fill="rgba(255,255,255,0.72)" fontSize="11.5" fontWeight="500">
+                    Utility Grid
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            {/* Interactive 24-Hour Time Scrubber & Blackout Toggle inside Telemetry Stage */}
+            <div className="mt-6 border-t border-white/12 pt-5 space-y-4">
+              <div>
+                <div className="flex items-center justify-between text-xs font-medium text-white/80">
+                  <label htmlFor="hour-scrubber">
+                    Interactive Time-of-Day Scrubber
+                  </label>
+                  <span className="tabular-nums font-mono text-[#FBBF24]">
+                    {active.timeLabel}
                   </span>
                 </div>
-
-                {/* Central Home Microgrid Node */}
-                <motion.div
-                  key={active.id}
-                  initial={{ scale: 0.96, opacity: 0.85 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.25 }}
-                  className="flex flex-col items-center"
-                >
-                  <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/30 bg-white/12 text-white">
-                    <Home className="h-7 w-7" aria-hidden="true" />
-                  </span>
-                  <span className="mt-2 text-xs font-medium text-white/80">
-                    Home Load
-                  </span>
-                  <span className="tabular-nums font-mono text-lg font-semibold text-white">
-                    {active.homeKw.toFixed(1)} kW
-                  </span>
-                </motion.div>
-
-                {/* EV Wallbox Node */}
-                <div className="flex flex-col items-center">
-                  <div
-                    className={`flex h-16 w-16 items-center justify-center rounded-2xl border transition-colors ${
-                      evCharging
-                        ? "border-[#60A5FA] bg-[#2563EB]/20 text-[#93C5FD]"
-                        : "border-white/15 bg-white/5 text-white/45"
-                    }`}
-                  >
-                    <Car className="h-7 w-7" aria-hidden="true" />
-                  </div>
-                  <span className="mt-2 text-xs font-medium text-white/75">
-                    EV Wallbox
-                  </span>
-                  <span className="tabular-nums font-mono text-sm font-semibold text-white">
-                    {evCharging ? `${active.evKw.toFixed(1)} kW` : "Standby"}
-                  </span>
+                <input
+                  id="hour-scrubber"
+                  type="range"
+                  min={6}
+                  max={23}
+                  step={1}
+                  value={hour}
+                  onChange={(e) => setHour(Number(e.target.value))}
+                  className="mt-2.5 w-full accent-[#FBBF24] cursor-pointer"
+                />
+                <div className="mt-1 flex justify-between font-mono text-[11px] text-white/55">
+                  <span>06 AM</span>
+                  <span>10 AM</span>
+                  <span>02 PM</span>
+                  <span>07 PM</span>
+                  <span>11 PM</span>
                 </div>
               </div>
 
-              {/* Bottom Center: Utility Grid Node */}
-              <div className="col-start-2 flex flex-col items-center">
-                <div
-                  className={`flex h-14 w-14 items-center justify-center rounded-2xl border transition-colors ${
-                    active.gridOnline
-                      ? "border-white/25 bg-white/10 text-white"
-                      : "border-[#F59E0B] bg-[#B45309]/25 text-[#FCD34D]"
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span className="text-xs text-white/75">
+                  Test seamless microgrid transfer during utility grid failure:
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOutageActive((prev) => !prev)}
+                  aria-pressed={outageActive}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    outageActive
+                      ? "bg-[#B45309] text-white"
+                      : "border border-white/25 bg-white/10 text-white hover:bg-white/20"
                   }`}
                 >
-                  {active.gridOnline ? (
-                    <Zap className="h-6 w-6" aria-hidden="true" />
-                  ) : (
-                    <ShieldAlert className="h-6 w-6" aria-hidden="true" />
-                  )}
-                </div>
-                <span className="mt-2 text-xs font-medium text-white/75">
-                  Utility Feeder
-                </span>
-                <span className="tabular-nums font-mono text-sm font-semibold text-white">
-                  {active.gridOnline
-                    ? `${active.gridKw.toFixed(1)} kW import`
-                    : "Isolated (<16ms)"}
-                </span>
+                  {outageActive ? "Restore Utility Grid" : "Simulate Blackout"}
+                </button>
               </div>
             </div>
           </div>
@@ -220,7 +409,7 @@ export function EnergyFlowStudio() {
           <dl className="grid grid-cols-2 gap-5 border-t border-[#111917]/12 pt-6">
             <div>
               <dt className="text-xs font-medium text-[#4B5955]">
-                Battery State of Charge
+                Battery Reserve ({(batteryCount * 13.5).toFixed(1)} kWh)
               </dt>
               <dd className="mt-1 tabular-nums font-display text-2xl font-semibold text-[#111917]">
                 {active.batterySoc}%
@@ -241,18 +430,22 @@ export function EnergyFlowStudio() {
                 {active.selfPoweredPct}%
               </dd>
               <p className="mt-1 text-xs text-[#4B5955]">
-                Zero utility import in this state
+                {exporting
+                  ? `Sending ${Math.abs(active.gridKw).toFixed(1)} kW net credit`
+                  : importing
+                  ? `Drawing ${active.gridKw.toFixed(1)} kW off-peak`
+                  : "Zero utility import right now"}
               </p>
             </div>
           </dl>
 
           <div className="border-t border-[#111917]/12 pt-5 text-xs leading-relaxed text-[#4B5955]">
             <strong className="font-semibold text-[#111917]">
-              Automated Storm Watch:
+              Synchronized Sizing:
             </strong>{" "}
-            Before severe weather advisories, Helios Gateway pulls off-peak
-            reserve energy automatically so your battery reaches 100% prior to
-            outage risk.
+            Adjusting your solar array or battery count in the ROI Configurator
+            below immediately scales live charge capacity and outage reserve
+            here.
           </div>
         </div>
       </div>

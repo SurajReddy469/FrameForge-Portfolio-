@@ -222,7 +222,7 @@ export function SavingsCalculator({
                     +${plan.savings25Yr.toLocaleString()}
                   </div>
                   <div className="mt-1 tabular-nums text-xs text-[#4B5955]">
-                    {plan.offsetPct}% utility offset · ${plan.annualSavings.toLocaleString()}/yr
+                    {plan.offsetPct}% utility offset · Est. bill ~${Math.max(12, Math.round(monthlyBill * (1 - plan.offsetPct / 100)))}/mo
                   </div>
                 </div>
               </div>

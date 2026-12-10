@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   buildInitialSurveys,
   calculateSolarPlan,
+  computeHourlyTelemetry,
   ENERGY_SCENARIOS,
+  formatHourLabel,
 } from "@/lib/energy-data";
 import {
   createSurveyRef,
@@ -44,6 +46,30 @@ describe("Helios Home Energy Engine & Ops Store", () => {
     expect(outage).toBeDefined();
     expect(outage?.gridOnline).toBe(false);
     expect(outage?.batteryKw).toBeLessThan(0);
+  });
+
+  it("computes dynamic hourly microgrid flows and blackout islanding", () => {
+    expect(formatHourLabel(13)).toBe("01:00 PM");
+    const noon = computeHourlyTelemetry({
+      hour: 13,
+      outageActive: false,
+      arrayKw: 9.6,
+      batteryCount: 2,
+      includeEvCharger: true,
+    });
+    expect(noon.solarKw).toBeGreaterThan(7);
+    expect(noon.evKw).toBeGreaterThan(0);
+
+    const outageNight = computeHourlyTelemetry({
+      hour: 21,
+      outageActive: true,
+      arrayKw: 9.6,
+      batteryCount: 2,
+      includeEvCharger: true,
+    });
+    expect(outageNight.gridOnline).toBe(false);
+    expect(outageNight.batteryKw).toBeLessThan(0);
+    expect(outageNight.evKw).toBe(0);
   });
 
   it("persists scheduled surveys and crews in localStorage", () => {

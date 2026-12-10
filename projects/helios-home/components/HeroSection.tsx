@@ -87,12 +87,21 @@ export function HeroSection({
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
-          <div className="relative aspect-[16/11] overflow-hidden rounded-[28px] border border-[#111917]/10 bg-[#ECEEE9] shadow-[0_24px_60px_-24px_rgba(17,25,23,0.2)]">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-[28px] border border-[#111917]/10 bg-[#ECEEE9] shadow-[0_24px_60px_-24px_rgba(17,25,23,0.22)]">
             <img
               src="/images/hero-solar-house.jpg"
               alt="Nordic modern timber and limestone home with flush matte-black Helios solar roof and EV charger"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
             />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#111917]/55 to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/40 bg-white/95 px-4 py-3 text-xs text-[#111917] backdrop-blur-md">
+              <span className="font-semibold">
+                Live Microgrid Telemetry Demo · Bay Area Profile
+              </span>
+              <span className="tabular-nums font-mono font-semibold text-[#15803D]">
+                30% Federal ITC Eligible
+              </span>
+            </div>
           </div>
         </motion.div>
       </div>

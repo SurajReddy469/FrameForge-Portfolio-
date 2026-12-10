@@ -40,14 +40,14 @@ export function HardwareShowcase({ onConfigure }: HardwareShowcaseProps) {
         {HARDWARE_PILLARS.map((item) => (
           <article
             key={item.id}
-            className="flex flex-col justify-between rounded-[24px] border border-[#111917]/10 bg-white overflow-hidden"
+            className="group flex flex-col justify-between rounded-[24px] border border-[#111917]/10 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#15803D]/35 hover:shadow-[0_20px_44px_-24px_rgba(17,25,23,0.18)]"
           >
             <div>
               <div className="aspect-[16/10] overflow-hidden bg-[#ECEEE9]">
                 <img
                   src={item.image}
                   alt={item.alt}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
 

@@ -129,6 +129,176 @@ export const ENERGY_SCENARIOS: EnergyScenario[] = [
   },
 ];
 
+export interface HourlyTelemetry {
+  hour: number;
+  timeLabel: string;
+  phaseTitle: string;
+  headline: string;
+  summary: string;
+  solarKw: number;
+  homeKw: number;
+  batteryKw: number; // + charging, - discharging
+  evKw: number;
+  gridKw: number; // + importing, - exporting surplus
+  batterySoc: number;
+  gridOnline: boolean;
+  selfPoweredPct: number;
+}
+
+export function formatHourLabel(hour: number): string {
+  const h = Math.max(0, Math.min(23, Math.round(hour)));
+  const period = h >= 12 ? "PM" : "AM";
+  const display12 = h % 12 === 0 ? 12 : h % 12;
+  return `${String(display12).padStart(2, "0")}:00 ${period}`;
+}
+
+export function computeHourlyTelemetry(params: {
+  hour: number;
+  outageActive: boolean;
+  arrayKw: number;
+  batteryCount: number;
+  includeEvCharger: boolean;
+}): HourlyTelemetry {
+  const { hour, outageActive, arrayKw, batteryCount, includeEvCharger } = params;
+  const clampedHour = Math.max(6, Math.min(23, Math.round(hour)));
+
+  // Smooth daytime solar bell curve (sunrise ~6:30, zenith ~13:00, sunset ~19:30)
+  const rawSun =
+    clampedHour >= 7 && clampedHour <= 19
+      ? Math.sin(((clampedHour - 6.5) / 13) * Math.PI)
+      : 0;
+  const solarKw = Number((arrayKw * 0.92 * Math.pow(Math.max(0, rawSun), 1.15)).toFixed(1));
+
+  // Typical architectural home baseload + HVAC/cooking peak 17:00-21:00
+  const homeProfile: Record<number, number> = {
+    6: 1.2,
+    7: 1.6,
+    8: 1.8,
+    9: 1.5,
+    10: 1.4,
+    11: 1.6,
+    12: 1.8,
+    13: 1.9,
+    14: 2.0,
+    15: 2.1,
+    16: 2.3,
+    17: 2.8,
+    18: 3.4,
+    19: 3.2,
+    20: 2.9,
+    21: 2.4,
+    22: 1.8,
+    23: 1.4,
+  };
+  const homeKw = homeProfile[clampedHour] ?? 1.6;
+
+  // Simulated battery State of Charge progression across the day
+  const socCurve: Record<number, number> = {
+    6: 36,
+    7: 39,
+    8: 46,
+    9: 56,
+    10: 68,
+    11: 80,
+    12: 89,
+    13: 94,
+    14: 96,
+    15: 97,
+    16: 94,
+    17: 88,
+    18: 79,
+    19: 71,
+    20: 64,
+    21: 57,
+    22: 51,
+    23: 46,
+  };
+  const batterySoc = socCurve[clampedHour] ?? 65;
+
+  // Smart surplus EV charging during sunny window when not in outage
+  const surplusAfterHome = Math.max(0, solarKw - homeKw);
+  const evKw =
+    !outageActive && includeEvCharger && clampedHour >= 10 && clampedHour <= 16 && surplusAfterHome >= 1.8
+      ? Number(Math.min(5.2, surplusAfterHome * 0.55).toFixed(1))
+      : !outageActive && includeEvCharger && (clampedHour === 19 || clampedHour === 20)
+      ? 1.4
+      : 0;
+
+  const totalDemand = Number((homeKw + evKw).toFixed(1));
+  const netBalance = Number((solarKw - totalDemand).toFixed(1));
+
+  const maxBatteryRate = Number((batteryCount * 4.5).toFixed(1));
+  let batteryKw = 0;
+  let gridKw = 0;
+
+  if (netBalance >= 0) {
+    // Excess solar charges battery if < 97%, rest exports to utility (unless outage islanded)
+    const chargeRoom = batterySoc < 97 ? Math.min(maxBatteryRate, netBalance) : 0;
+    batteryKw = Number(chargeRoom.toFixed(1));
+    const leftoverExport = Number((netBalance - chargeRoom).toFixed(1));
+    gridKw = outageActive ? 0 : leftoverExport > 0.1 ? -leftoverExport : 0;
+  } else {
+    // Deficit supplied by Helios Core discharge up to maxBatteryRate
+    const needed = Math.abs(netBalance);
+    const discharge = Math.min(maxBatteryRate, needed);
+    batteryKw = Number((-discharge).toFixed(1));
+    const gridImport = Number((needed - discharge).toFixed(1));
+    gridKw = outageActive ? 0 : gridImport > 0.1 ? gridImport : 0;
+  }
+
+  const selfPoweredPct =
+    outageActive || gridKw <= 0
+      ? 100
+      : Math.max(0, Math.round((1 - gridKw / Math.max(0.5, totalDemand)) * 100));
+
+  let phaseTitle = "Balanced Daylight";
+  let headline = "Whole-home solar balanced cleanly in real time";
+  let summary =
+    "Helios Gateway continuously orchestrates rooftop production, battery charge, and home demand without manual intervention.";
+
+  if (outageActive) {
+    phaseTitle = "Grid Outage Island";
+    headline = "Utility feeder severed — sub-16ms island backup holding steady";
+    summary =
+      solarKw > 0.5
+        ? `Even with the utility grid down, your ${arrayKw} kW roof runs home loads and recharges Helios Core reserves simultaneously.`
+        : `Helios Core (${batterySoc}% SoC) seamlessly powers essential circuits with ${Math.round((batteryCount * 13.5 * (batterySoc / 100)) / Math.max(1, homeKw))}h estimated reserve remaining.`;
+  } else if (clampedHour <= 9) {
+    phaseTitle = "Morning Ramp";
+    headline = "Sunrise generation covers morning load & replenishes reserves";
+    summary =
+      "As sun angle climbs, rooftop slate covers morning HVAC and kitchen demand before shifting surplus into storage.";
+  } else if (clampedHour <= 16) {
+    phaseTitle = "Peak Solar Surplus";
+    headline = "Peak rooftop output charges Helios Core & EV on clean sunshine";
+    summary =
+      gridKw < 0
+        ? `Your battery & EV are thriving on pure solar while exporting ${Math.abs(gridKw).toFixed(1)} kW net metering credit back to the grid.`
+        : "Peak irradiance maximizes clean EV miles and fills storage ahead of evening utility peak rates.";
+  } else {
+    phaseTitle = "Evening Peak Shield";
+    headline = "Stored solar energy blocks expensive utility peak tariffs";
+    summary =
+      "With the sun set, Helios Core automatically discharges daytime clean power so you pay $0 during peak evening grid hours.";
+  }
+
+  return {
+    hour: clampedHour,
+    timeLabel: formatHourLabel(clampedHour),
+    phaseTitle,
+    headline,
+    summary,
+    solarKw,
+    homeKw,
+    batteryKw,
+    evKw,
+    gridKw,
+    batterySoc,
+    gridOnline: !outageActive,
+    selfPoweredPct,
+  };
+}
+
 export const HARDWARE_PILLARS: HardwareSpec[] = [
   {
     id: "solar-roof",

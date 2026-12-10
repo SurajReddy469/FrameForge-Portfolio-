@@ -76,7 +76,11 @@ export function HeliosExperience() {
           }}
         />
 
-        <EnergyFlowStudio />
+        <EnergyFlowStudio
+          arrayKw={arrayKw}
+          batteryCount={batteryCount}
+          includeEvCharger={includeEvCharger}
+        />
 
         <SavingsCalculator
           monthlyBill={monthlyBill}

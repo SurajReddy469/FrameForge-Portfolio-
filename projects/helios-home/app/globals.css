@@ -42,6 +42,34 @@ h3,
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes helios-flow-forward {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes helios-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 36;
+  }
+}
+
+.flow-beam-forward {
+  stroke-dasharray: 8 10;
+  animation: helios-flow-forward 1.05s linear infinite;
+}
+
+.flow-beam-reverse {
+  stroke-dasharray: 8 10;
+  animation: helios-flow-reverse 1.05s linear infinite;
+}
+
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
