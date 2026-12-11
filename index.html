@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code by Suraj — GitHub Pages Directory</title>
+    <meta
+      name="description"
+      content="Organized live directory for Suraj Reddy Chalamalla (Code by Suraj) — 9 full-stack web applications deployed on Vercel."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f4f5f6;
+        --ink: #1c1d20;
+        --muted: #5a5d64;
+        --border: rgba(28, 29, 32, 0.14);
+        --accent: #455ce9;
+        --green: #16a34a;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .wrap {
+        width: min(1160px, 100% - 2.5rem);
+        margin-inline: auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.35rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .navlinks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      .navlinks a:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 3.75rem);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        max-width: 15ch;
+      }
+
+      .lead {
+        margin: 0 0 2rem;
+        max-width: 58ch;
+        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 44px;
+        padding: 0.65rem 1.3rem;
+        border-radius: 999px;
+        font-size: 0.94rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .btn-primary {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent);
+      }
+
+      .btn-outline {
+        border: 1px solid var(--border);
+        color: var(--ink);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--ink);
+      }
+
+      .section {
+        padding: clamp(2.5rem, 5vw, 4rem) 0;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        margin-bottom: 1.75rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+
+      .count {
+        font-size: 0.94rem;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      @media (max-width: 960px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 620px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.15rem;
+        padding: 1.35rem;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--bg);
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .card:hover {
+        border-color: rgba(28, 29, 32, 0.36);
+        transform: translateY(-2px);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .card h3 {
+        margin: 0 0 0.45rem;
+        font-size: 1.28rem;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+      }
+
+      .desc {
+        margin: 0;
+        font-size: 0.94rem;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.85rem;
+      }
+
+      .tag {
+        padding: 0.22rem 0.6rem;
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 0.78rem;
+        color: var(--ink);
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.9rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.86rem;
+        font-weight: 500;
+      }
+
+      .links a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .links a.primary-link {
+        color: var(--accent);
+      }
+
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        padding: 1.75rem 0 2.5rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a href="https://code-by-suraj.vercel.app">© Code by Suraj</a>
+        <nav class="navlinks" aria-label="Directory navigation">
+          <a href="https://code-by-suraj.vercel.app">Interactive Hub</a>
+          <a href="https://code-by-suraj.vercel.app/work">Case Studies</a>
+          <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-">Repository</a>
+          <a href="https://code-by-suraj.vercel.app/contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            All 9 Applications Live on Vercel
+          </div>
+          <h1>Suraj Reddy — Code by Suraj</h1>
+          <p class="lead">
+            Full-stack web developer building responsive editorial websites, interactive 3D showcases, and database-backed commerce platforms. Launch the interactive portfolio hub below or open any deployed build directly.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://code-by-suraj.vercel.app">
+              Open Interactive Portfolio ↗
+            </a>
+            <a class="btn btn-outline" href="https://github.com/SurajReddy469/FrameForge-Portfolio-">
+              Browse GitHub Repository ↗
+            </a>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="projects-heading">
+          <div class="section-head">
+            <h2 id="projects-heading">Deployed Projects Directory</h2>
+            <span class="count">09 live web applications</span>
+          </div>
+
+          <div class="grid">
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>01 · CleanTech Platform</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>Helios Home</h3>
+                <p class="desc">Residential solar, battery storage, and EV energy configurator with 24h flow studio and ITC ROI calculator.</p>
+                <div class="tags">
+                  <span class="tag">Next.js 16</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Framer Motion</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://helios-home-solar.vercel.app/">Live Site ↗</a>
+                <a href="https://helios-home-solar.vercel.app/admin/">Admin ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/helios-home">Case Study</a>
+                <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/helios-home">Source</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>02 · Fine Dining &amp; Motion</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>AAG — The Art of Fire</h3>
+                <p class="desc">Indian hearth-dining showcase with video hero choreography, tasting menu, table selector, and Maître d’ desk.</p>
+                <div class="tags">
+                  <span class="tag">React 19</span>
+                  <span class="tag">GSAP</span>
+                  <span class="tag">Lenis</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://aag-art-of-fire.vercel.app/">Live Site ↗</a>
+                <a href="https://aag-art-of-fire.vercel.app/admin">Admin ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/aag-the-art-of-fire">Case Study</a>
+                <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/AAG">Source</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>03 · Luxury Fashion</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>Muse Dept.</h3>
+                <p class="desc">12-piece fashion atelier storefront with hover zoom loupe, Look Builder, Fit Quiz, and catalog manager.</p>
+                <div class="tags">
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Editorial UI</span>
+                  <span class="tag">Catalog Manager</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://muse-dept-atelier.vercel.app/">Live Site ↗</a>
+                <a href="https://muse-dept-atelier.vercel.app/manage">Manage ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/muse-dept">Case Study</a>
+                <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/muse-dept">Source</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>04 · 3D Travel Atlas</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>TouchTree</h3>
+                <p class="desc">Spatial 3D architectural stays discovery atlas with React Three Fiber navigation and host reservation console.</p>
+                <div class="tags">
+                  <span class="tag">Next.js 16</span>
+                  <span class="tag">Three.js</span>
+                  <span class="tag">GSAP</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://touchtree-atlas.vercel.app/">Live Site ↗</a>
+                <a href="https://touchtree-atlas.vercel.app/admin/">Admin ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/touchtree">Case Study</a>
+                <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/touchtree">Source</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>05 · Full-Stack Commerce</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>STRIDE Athletics</h3>
+                <p class="desc">Performance footwear store powered by Node.js 22 serverless runtime and SQLite persistence with /admin.</p>
+                <div class="tags">
+                  <span class="tag">Node.js 22</span>
+                  <span class="tag">SQLite</span>
+                  <span class="tag">Serverless API</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://stride-athletics-store.vercel.app/">Live Site ↗</a>
+                <a href="https://stride-athletics-store.vercel.app/admin">Admin ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/stride-athletics">Case Study</a>
+                <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/stride-athletics">Source</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>06 · Grocery Marketplace</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>FreshBasket</h3>
+                <p class="desc">Organic grocery marketplace with a 68-product catalog, shoppable recipe bundles, delivery slots, and Redux state.</p>
+                <div class="tags">
+                  <span class="tag">React 19</span>
+                  <span class="tag">Redux Toolkit</span>
+                  <span class="tag">Vite</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://freshbasket-market.vercel.app/">Live Site ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/freshbasket">Case Study</a>
+                <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/freshbasket">Source</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>07 · Farm E-Commerce</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>Greeni Microgreens</h3>
+                <p class="desc">Full-stack Next.js App Router storefront running PostgreSQL via embedded PGlite with subscriptions &amp; catalog.</p>
+                <div class="tags">
+                  <span class="tag">Next.js 16</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">PGlite</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://greeni-microgreens-store.vercel.app/">Live Site ↗</a>
+                <a href="https://greeni-microgreens-store.vercel.app/shop">Farm Shop ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/greeni-microgreens">Case Study</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>08 · Real Estate Portal</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>UrbanNest Real Estate</h3>
+                <p class="desc">Luxury residential property marketplace with multi-criteria search, side-by-side compare, EMI calculator, and admin.</p>
+                <div class="tags">
+                  <span class="tag">React</span>
+                  <span class="tag">Vite</span>
+                  <span class="tag">Tailwind CSS</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://urbannest-estates.vercel.app/">Live Site ↗</a>
+                <a href="https://urbannest-estates.vercel.app/admin">Admin ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/urbannest">Case Study</a>
+                <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/urbannest">Source</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span>09 · Acoustic Hardware</span>
+                  <span class="status-pill"><span class="dot" aria-hidden="true"></span> Live</span>
+                </div>
+                <h3>SONIQ X1 Pro</h3>
+                <p class="desc">Flagship ANC headphone launch site featuring anodized finish switching, acoustic specs, checkout, and tracking.</p>
+                <div class="tags">
+                  <span class="tag">Next.js 16</span>
+                  <span class="tag">Framer Motion</span>
+                  <span class="tag">Tailwind CSS</span>
+                </div>
+              </div>
+              <div class="links">
+                <a class="primary-link" href="https://soniq-x1-pro-audio.vercel.app/">Live Site ↗</a>
+                <a href="https://soniq-x1-pro-audio.vercel.app/checkout">Checkout ↗</a>
+                <a href="https://code-by-suraj.vercel.app/work/soniq-x1-pro">Case Study</a>
+                <a href="https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/soniq-x1-pro">Source</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Suraj Reddy Chalamalla · Code by Suraj</span>
+        <span>India · <a href="mailto:surajreddychalamalla@gmail.com">surajreddychalamalla@gmail.com</a></span>
+      </footer>
+    </div>
+  </body>
+</html>
