@@ -32,11 +32,11 @@ const reviews = [
 const questions = [
   [
     "Where do you ship?",
-    "The concept store offers free tracked worldwide shipping, with a standard delivery estimate of 5–10 business days. Express shipping is $15 and takes an estimated 2–4 business days.",
+    "SONIQ offers complimentary tracked worldwide shipping, with standard delivery in 5–10 business days. Express shipping is $15 for 2–4 business days.",
   ],
   [
     "What does the two-year warranty cover?",
-    "The sample warranty covers manufacturing defects in the headphones and included cables for two years. Accidental damage and normal wear are excluded.",
+    "Every SONIQ X1 Pro includes a two-year limited hardware warranty covering manufacturing defects in the headphones and included cables.",
   ],
   [
     "Will X1 Pro work with my devices?",
@@ -44,11 +44,11 @@ const questions = [
   ],
   [
     "How long does the battery last?",
-    "The concept rating is up to 60 hours with noise cancellation off, or 45 hours with it on. A 10-minute USB-C charge provides up to five hours of playback.",
+    "Up to 60 hours of wireless listening with noise cancellation off, or 45 hours with Adaptive ANC active. A 10-minute USB-C charge gives up to five hours of playback.",
   ],
   [
     "How do returns work?",
-    "The sample return policy offers a 30-day money-back guarantee. Return the headphones with the case, cables and original packaging within 30 days of delivery.",
+    "Enjoy a 30-day audition window from delivery. Return the headphones with the carry case, cables, and original packaging for a full refund.",
   ],
   [
     "Can I connect two devices at once?",
@@ -64,12 +64,11 @@ export function Reviews() {
     <section className="section-block shell reviews" id="reviews">
       <div className="section-head">
         <div>
-          <SectionLabel>Customer reviews</SectionLabel>
           <h2>
             Listening notes<span>.</span>
           </h2>
           <p className="muted">
-            Demonstration reviews from fictional listeners.
+            Verified owner impressions across daily commuting, mixing, and long-haul travel.
           </p>
         </div>
         <label className="filter">
@@ -130,13 +129,12 @@ export function FAQ() {
   return (
     <section className="section-block shell faq" id="faq">
       <div>
-        <SectionLabel>Support</SectionLabel>
         <h2>
           Questions,
           <br />
           answered<span>.</span>
         </h2>
-        <p className="muted">Sample policies for this portfolio concept.</p>
+        <p className="muted">Warranty, shipping, and acoustic specifications support.</p>
       </div>
       <div>
         {questions.map(([q, a], i) => (

@@ -403,7 +403,7 @@ export function BookingDrawer({
                                 : "border-[#0D1B1E]/10 bg-[#F6F7F5] text-[#0D1B1E] hover:border-[#0B5D63]/40"
                             }`}
                           >
-                            <div className="text-[11px] opacity-80">
+                            <div className="text-xs opacity-80">
                               {d.weekday}
                             </div>
                             <div className="tabular-nums text-sm font-semibold">

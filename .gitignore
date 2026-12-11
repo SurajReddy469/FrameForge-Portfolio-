@@ -9,6 +9,25 @@ coverage/
 # Production Build outputs
 dist/
 build/
+.next/
+out/
+*.tsbuildinfo
+
+# Local Databases, Archives & Tooling
+*.zip
+*.mp4
+*.mov
+.impeccable/
+.stride-local/
+.greeni/
+.greeni-*/
+.system_generated/
+scratch/
+.vercel/
+portfolio-monitor/data/state.json
+
+# Independent sub-repo (tracked at github.com/SurajReddy469/greeni-microgreens)
+greeni-microgreens/
 
 # Environment and Secrets
 .env
@@ -35,13 +54,3 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
-
-# Media binaries
-*.mp4
-*.mov
-
-# Antigravity Brain / Temp
-.system_generated/
-scratch/
-.vercel/
-portfolio-monitor/data/state.json

@@ -56,16 +56,13 @@ export function HeaderNav({
                 />
               </svg>
             </span>
-            <span className="text-lg font-semibold tracking-tight">
-              Aurelia <span className="font-normal text-[#506467]">Medical</span>
+            <span className="font-serif text-xl font-semibold tracking-tight">
+              Aurelia <span className="font-sans text-base font-normal text-[#506467]">Medical</span>
             </span>
           </Link>
 
           <div className="hidden items-center gap-2 rounded-full border border-[#0B5D63]/20 bg-white px-3 py-1 text-xs font-medium text-[#0B5D63] lg:flex">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#14B8A6] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0B5D63]" />
-            </span>
+            <span className="h-2 w-2 rounded-full bg-[#0B5D63]" aria-hidden="true" />
             <span className="tabular-nums">Atrium Triage Wait: 4 min</span>
           </div>
         </div>

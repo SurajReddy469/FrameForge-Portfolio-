@@ -1,0 +1,4 @@
+.frame { position: relative; overflow: hidden; background: #d9dadb; }
+/* 16% taller than the frame so it can drift without showing edges */
+.inner { position: absolute; left: 0; right: 0; top: -8%; bottom: -8%; will-change: transform; }
+.img { object-fit: cover; }

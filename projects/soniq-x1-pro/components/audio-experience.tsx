@@ -30,13 +30,13 @@ const scenes: { id: Scene; label: string; tag: string; description: string }[] =
     id: "acoustic",
     label: "Studio Master",
     tag: "High-Fidelity Vocal & Strings",
-    description: "Pure acoustic resonance, micro-dynamics, and delicate vocal transients.",
+    description: "Pure acoustic resonance, micro-dynamics, and delicate vocal\u00a0transients.",
   },
   {
     id: "spatial",
     label: "3D Binaural Soundstage",
     tag: "360° Object-based Audio",
-    description: "Dynamic spatial panning across virtual elevation and azimuth channels.",
+    description: "Dynamic spatial panning across virtual elevation and azimuth\u00a0channels.",
   },
 ];
 
@@ -237,12 +237,11 @@ export function AudioExperience() {
     <section className="section-block shell audio-simulator" id="audio-demo">
       <div className="section-head">
         <div>
-          <SectionLabel>Live Acoustic Demonstration</SectionLabel>
           <h2>
             Hear the cancellation<span>.</span>
           </h2>
           <p className="muted" style={{ maxWidth: 540, marginTop: 8 }}>
-            Experience the real-time difference between Adaptive ANC, Natural Transparency, and Passive Studio Isolation through our browser audio synthesis engine.
+            Experience the real-time difference between Adaptive ANC, Natural Transparency, and Passive Studio Isolation through our acoustic synthesis&nbsp;engine.
           </p>
         </div>
         <div className="audio-live-badge">

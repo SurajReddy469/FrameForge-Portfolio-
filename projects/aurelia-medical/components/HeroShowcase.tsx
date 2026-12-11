@@ -52,12 +52,12 @@ export function HeroShowcase({
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
-          <h1 className="text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.035em] text-[#0D1B1E] sm:text-[3.5rem] lg:text-[4rem]">
+          <h1 className="font-serif text-[2.7rem] font-medium leading-[1.04] tracking-[-0.025em] text-[#0D1B1E] [text-wrap:balance] sm:text-[3.6rem] lg:text-[4.15rem]">
             Hospital specialists without the{" "}
-            <span className="font-normal text-[#0B5D63]">waiting room.</span>
+            <span className="text-[#0B5D63]">waiting room.</span>
           </h1>
 
-          <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[#506467] sm:text-lg">
+          <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[#506467] [text-wrap:pretty] sm:text-lg">
             Match your symptoms to board-certified physicians across eight
             specialty pavilions. Confirm Telehealth HD or in-person suites in
             under a minute with a digital QR boarding pass.
@@ -160,41 +160,38 @@ export function HeroShowcase({
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="relative lg:col-span-6"
         >
-          <div className="relative aspect-[16/11] overflow-hidden rounded-[28px] border border-[#0D1B1E]/10 bg-[#E9F0EE] shadow-[0_24px_60px_-24px_rgba(13,27,30,0.22)]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#0D1B1E]/10 bg-[#E9F0EE]">
             <img
               src="/images/hero-atrium.jpg"
               alt="Sunlit limestone and oak architectural main atrium at Aurelia Medical Center"
               className="h-full w-full object-cover"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1B1E]/45 via-transparent to-transparent" />
+          </div>
 
-            <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/40 bg-white/95 p-4 backdrop-blur-md sm:bottom-5 sm:left-5 sm:right-5">
-              <div className="grid grid-cols-3 gap-3 divide-x divide-[#0D1B1E]/10">
-                <div className="pr-2">
-                  <div className="flex items-center gap-1.5 text-xs text-[#506467]">
-                    <Video className="h-3.5 w-3.5 text-[#0B5D63]" aria-hidden="true" />
-                    <span>Next Video MD</span>
-                  </div>
-                  <p className="mt-1 tabular-nums text-base font-semibold text-[#0D1B1E] sm:text-lg">
-                    14 min
-                  </p>
-                </div>
-                <div className="pl-3 pr-2">
-                  <div className="flex items-center gap-1.5 text-xs text-[#506467]">
-                    <Clock className="h-3.5 w-3.5 text-[#0B5D63]" aria-hidden="true" />
-                    <span>3T MRI Bays</span>
-                  </div>
-                  <p className="mt-1 tabular-nums text-base font-semibold text-[#0D1B1E] sm:text-lg">
-                    3 open today
-                  </p>
-                </div>
-                <div className="pl-3">
-                  <div className="text-xs text-[#506467]">Same-Day Access</div>
-                  <p className="mt-1 tabular-nums text-base font-semibold text-[#0B5D63] sm:text-lg">
-                    8 Pavilions
-                  </p>
-                </div>
+          <div className="mt-4 grid grid-cols-3 gap-4 border-y border-[#0D1B1E]/12 py-3.5">
+            <div className="pr-2">
+              <div className="flex items-center gap-1.5 text-xs text-[#506467]">
+                <Video className="h-3.5 w-3.5 text-[#0B5D63]" aria-hidden="true" />
+                <span>Next Video MD</span>
               </div>
+              <p className="mt-1 font-mono tabular-nums text-sm font-semibold text-[#0D1B1E] sm:text-base">
+                14 min
+              </p>
+            </div>
+            <div className="border-l border-[#0D1B1E]/10 pl-4 pr-2">
+              <div className="flex items-center gap-1.5 text-xs text-[#506467]">
+                <Clock className="h-3.5 w-3.5 text-[#0B5D63]" aria-hidden="true" />
+                <span>3T MRI Bays</span>
+              </div>
+              <p className="mt-1 font-mono tabular-nums text-sm font-semibold text-[#0D1B1E] sm:text-base">
+                3 open today
+              </p>
+            </div>
+            <div className="border-l border-[#0D1B1E]/10 pl-4">
+              <div className="text-xs text-[#506467]">Same-Day Access</div>
+              <p className="mt-1 font-mono tabular-nums text-sm font-semibold text-[#0B5D63] sm:text-base">
+                8 Pavilions
+              </p>
             </div>
           </div>
         </motion.div>

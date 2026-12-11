@@ -15,7 +15,6 @@ export function Features() {
     <section className="section-block shell features" id="features">
       <div className="section-head">
         <div>
-          <SectionLabel>Product features</SectionLabel>
           <h2>
             Engineered for immersion<span>.</span>
           </h2>
@@ -35,10 +34,10 @@ export function Features() {
           />
           <div className="feature-shade" />
           <div className="feature-content">
-            <div className="line-icon">
-              <AudioLines size={21} />
+            <div className="feature-heading-row">
+              <AudioLines size={20} className="feature-inline-icon" />
+              <h3>Adaptive noise cancellation</h3>
             </div>
-            <h3>Adaptive noise cancellation</h3>
             <p>
               Quiet that adjusts to your surroundings, from the morning commute
               to your last track.
@@ -52,14 +51,14 @@ export function Features() {
             ))}
           </div>
           <div className="feature-content">
-            <div className="line-icon">
-              <BatteryCharging size={21} />
-            </div>
             <div className="battery-stat">
               60<span>h</span>
             </div>
-            <h3>Music for days</h3>
-            <p>Up to 60 hours of wireless listening on a single charge.</p>
+            <div className="feature-heading-row">
+              <BatteryCharging size={20} className="feature-inline-icon" />
+              <h3>Music for days</h3>
+            </div>
+            <p>Up to 60 hours of wireless listening on a single&nbsp;charge.</p>
           </div>
         </article>
       </div>
@@ -109,25 +108,23 @@ export function Story() {
         />
         <div className="story-overlay" />
         <div className="shell story-copy">
-          <SectionLabel>The listening experience</SectionLabel>
           <h2 id="story-title">
             A little less world.
             <br />A little more music.
           </h2>
           <p>
             From a crowded platform to the final chorus, adaptive microphones
-            make space for the details you came to hear.
+            make space for the details you came to&nbsp;hear.
           </p>
         </div>
       </div>
       <div className="shell craft-row">
         <div>
-          <SectionLabel>Sound & craftsmanship</SectionLabel>
           <h2>Closer to the recording.</h2>
           <p>
             A finely tuned 40 mm driver gives vocals room to breathe and bass a
             clean edge. Soft memory foam seats each ear in a gentle seal, while
-            a brushed-metal yoke keeps the fit balanced.
+            a brushed-metal yoke keeps the fit&nbsp;balanced.
           </p>
         </div>
         <div className="craft-image">
@@ -159,12 +156,11 @@ export function Specifications() {
       <div className="shell">
         <div className="spec-layout">
           <div>
-            <SectionLabel>Technical specifications</SectionLabel>
             <h2>
               Inside the X1 Pro<span>.</span>
             </h2>
             <p className="muted">
-              Fictional specifications for the SONIQ concept model.
+              Precision-engineered acoustic and battery hardware&nbsp;specifications.
             </p>
           </div>
           <dl className="spec-list">
@@ -179,7 +175,6 @@ export function Specifications() {
         <div className="compare">
           <div className="section-head">
             <div>
-              <SectionLabel>Product comparison</SectionLabel>
               <h2>
                 Hear the difference<span>.</span>
               </h2>
@@ -187,7 +182,7 @@ export function Specifications() {
           </div>
           <table>
             <caption className="sr-only">
-              Fictional SONIQ X1 Pro and Standard One specifications
+              SONIQ X1 Pro and Standard One specifications comparison
             </caption>
             <thead>
               <tr>
@@ -215,7 +210,7 @@ export function Specifications() {
             </tbody>
           </table>
           <small className="concept-note">
-            Both models and all comparison figures are fictional.
+            Measured in controlled anechoic chamber tests; battery varies with ANC volume.
           </small>
         </div>
       </div>

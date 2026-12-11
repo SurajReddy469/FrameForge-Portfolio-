@@ -47,26 +47,26 @@ const MortgageCalculator = ({ propertyPrice = 38500000 }) => {
   }, [price, downPaymentPercent, tenureYears, interestRate]);
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-8">
+    <div className="space-y-8">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-5">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
             <Calculator className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-xl font-black text-slate-900 tracking-tight">
               Mortgage & EMI Estimator
-            </h3>
-            <p className="text-xs text-slate-500">
-              Calculate realistic monthly repayments with customized down payment & bank tenure.
+            </h2>
+            <p className="text-xs text-slate-600 text-pretty">
+              Calculate realistic monthly repayments with customized down payment and bank&nbsp;tenure.
             </p>
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
           Bank Standard Formula (RBI Regulated)
         </div>
       </div>
@@ -108,7 +108,7 @@ const MortgageCalculator = ({ propertyPrice = 38500000 }) => {
               onChange={(e) => setDownPaymentPercent(Number(e.target.value))}
               className="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-100 rounded-lg"
             />
-            <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+            <div className="flex justify-between text-xs text-slate-600 mt-1">
               <span>10% (Min)</span>
               <span>20% (Recommended)</span>
               <span>60% (Conservative)</span>
@@ -154,7 +154,7 @@ const MortgageCalculator = ({ propertyPrice = 38500000 }) => {
               onChange={(e) => setInterestRate(Number(e.target.value))}
               className="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-100 rounded-lg"
             />
-            <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+            <div className="flex justify-between text-xs text-slate-600 mt-1">
               <span>6.5% (Prime)</span>
               <span>8.5% (Current Average)</span>
               <span>13% (Max)</span>
@@ -167,26 +167,26 @@ const MortgageCalculator = ({ propertyPrice = 38500000 }) => {
         <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl p-6 text-white space-y-6 shadow-xl border border-slate-800">
           
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
               Estimated Monthly Repayment
             </span>
             <div className="mt-1 flex items-baseline gap-1.5">
               <span className="text-3xl sm:text-4xl font-black text-white tracking-tight">
                 ₹{calculations.monthlyEMI.toLocaleString('en-IN')}
               </span>
-              <span className="text-xs text-slate-400 font-semibold">/ month</span>
+              <span className="text-xs text-slate-300 font-semibold">/ month</span>
             </div>
           </div>
 
           {/* Breakdown progress bar */}
           <div className="space-y-2">
-            <div className="flex justify-between text-[11px] font-bold text-slate-300">
+            <div className="flex justify-between text-xs font-bold text-slate-200">
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                 Principal ({calculations.principalPercent}%)
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-teal-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-teal-300" />
                 Interest ({calculations.interestPercent}%)
               </span>
             </div>
@@ -205,22 +205,22 @@ const MortgageCalculator = ({ propertyPrice = 38500000 }) => {
 
           {/* Detail List */}
           <div className="space-y-3 pt-4 border-t border-slate-800 text-xs">
-            <div className="flex justify-between text-slate-400">
+            <div className="flex justify-between text-slate-300">
               <span>Principal Loan Amount:</span>
               <strong className="text-white font-bold">{formatPrice(calculations.loanAmount, 'For Sale')}</strong>
             </div>
-            <div className="flex justify-between text-slate-400">
+            <div className="flex justify-between text-slate-300">
               <span>Total Interest Payable:</span>
               <strong className="text-teal-300 font-bold">{formatPrice(calculations.totalInterest, 'For Sale')}</strong>
             </div>
-            <div className="flex justify-between text-slate-400">
+            <div className="flex justify-between text-slate-300">
               <span>Total Payment (Principal + Interest):</span>
               <strong className="text-white font-bold">{formatPrice(calculations.totalPayment, 'For Sale')}</strong>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[10px] text-slate-400 leading-relaxed">
-            💡 <em>Note:</em> Actual loan sanctions, processing charges, and stamp duty are subject to individual bank eligibility.
+          <div className="pt-3 border-t border-slate-800 text-xs text-slate-300 leading-relaxed">
+            <em>Note:</em> Actual loan sanctions, processing charges, and stamp duty are subject to individual bank eligibility.
           </div>
 
         </div>

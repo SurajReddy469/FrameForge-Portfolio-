@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import { Benefits, Hero, ProductShop } from "@/components/product";
 import { Features, Specifications, Story } from "@/components/features";
 import { FAQ, Reviews } from "@/components/community";
-import { SectionLabel } from "@/components/ui";
 import { AudioExperience } from "@/components/audio-experience";
 import { FrequencyResponse } from "@/components/frequency-response";
 
@@ -22,7 +21,6 @@ export default function Home() {
       <section className="final-cta">
         <div className="shell">
           <div>
-            <SectionLabel>SONIQ X1 Pro</SectionLabel>
             <h2>
               Your World.
               <br />

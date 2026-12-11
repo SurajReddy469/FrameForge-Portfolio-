@@ -74,12 +74,11 @@ export function FrequencyResponse() {
     <section className="section-block shell frequency-section" id="acoustic-curve">
       <div className="section-head">
         <div>
-          <SectionLabel>Acoustic Engineering</SectionLabel>
           <h2>
             Measured to perfection<span>.</span>
           </h2>
           <p className="muted" style={{ maxWidth: 540, marginTop: 8 }}>
-            Explore the laboratory-measured sound signature of the SONIQ X1 Pro benchmarked against the gold-standard 2024 Harman Target Curve.
+            Explore the laboratory-measured sound signature of the SONIQ X1 Pro benchmarked against the 2024 Harman Target&nbsp;Curve.
           </p>
         </div>
 

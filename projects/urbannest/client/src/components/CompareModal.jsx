@@ -46,7 +46,7 @@ const CompareModal = () => {
                 />
                 <button
                   onClick={() => removeCompare(prop._id)}
-                  className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white flex items-center justify-center text-[10px] cursor-pointer"
+                  className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-700 text-white flex items-center justify-center text-xs cursor-pointer"
                   title="Remove"
                 >
                   ✕
@@ -57,7 +57,7 @@ const CompareModal = () => {
             {Array.from({ length: 3 - compareList.length }).map((_, i) => (
               <div
                 key={i}
-                className="w-10 h-10 rounded-lg border border-dashed border-slate-700 flex items-center justify-center text-slate-500 text-[10px] hidden sm:flex"
+                className="w-10 h-10 rounded-lg border border-dashed border-slate-700 flex items-center justify-center text-slate-300 text-xs hidden sm:flex"
               >
                 +{i + 1}
               </div>
@@ -71,8 +71,8 @@ const CompareModal = () => {
               disabled={compareList.length < 2}
               className={`px-4 py-2 text-xs font-black rounded-xl transition cursor-pointer shadow-md ${
                 compareList.length >= 2
-                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/30'
-                  : 'bg-slate-800 text-slate-400 cursor-not-allowed'
+                  ? 'bg-emerald-700 hover:bg-emerald-600 text-white shadow-emerald-700/25'
+                  : 'bg-slate-800 text-slate-300 cursor-not-allowed'
               }`}
             >
               Compare ({compareList.length})

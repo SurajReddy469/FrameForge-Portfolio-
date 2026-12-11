@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter/wght.css";
-import "@fontsource-variable/space-grotesk/wght.css";
 import "./globals.css";
 import { StoreProvider } from "@/components/store";
 import { Header, CartDrawer, Footer } from "@/components/chrome";
 const origin =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://soniq-x1-listening-studio.moistaster32.chatgpt.site";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://soniq-audio.local";
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: {
@@ -14,12 +11,12 @@ export const metadata: Metadata = {
     template: "%s | SONIQ",
   },
   description:
-    "Explore the SONIQ X1 Pro headphone concept. Experience adaptive noise cancellation, sculpted aluminum and three considered finishes in an interactive audio storefront.",
+    "Discover the SONIQ X1 Pro flagship wireless headphones. Adaptive ANC, sculpted aluminum acoustics, and 60-hour listening across three signature finishes.",
   openGraph: {
     type: "website",
     title: "SONIQ X1 Pro — Hear Everything. Feel Nothing Else.",
     description:
-      "Premium wireless headphones. Discover the SONIQ portfolio concept.",
+      "Flagship wireless noise-cancelling headphones engineered for studio-grade sound.",
     images: [
       {
         url: "/images/hero.webp",
@@ -41,9 +38,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Syne:wght@600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('soniq.theme.v1');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('soniq.theme.v1');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`,
           }}
         />
       </head>

@@ -1,0 +1,33 @@
+.about {
+  position: relative;
+  padding: clamp(6rem, 14vw, 12rem) var(--gutter) clamp(5rem, 10vw, 9rem);
+  background: var(--light);
+  color: var(--dark);
+}
+.kicker {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: 0.95rem;
+  opacity: 0.78;
+}
+.text {
+  max-width: 21em;
+  font-size: clamp(1.9rem, 4.6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.cta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-right: clamp(0rem, 6vw, 6rem);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

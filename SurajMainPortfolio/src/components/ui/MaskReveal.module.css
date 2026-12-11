@@ -1,0 +1,9 @@
+.wrap { display: block; }
+.mask {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding: 0 0.04em 0.14em 0;
+  margin-bottom: -0.14em;
+}
+.inner { display: inline-block; will-change: transform; }

@@ -1,0 +1,73 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { gsap } from "gsap";
+import styles from "./ProjectPreview.module.css";
+
+type Item = { src: string; alt: string };
+
+/** Floating image that follows the mouse. Desktop with a fine pointer only. */
+export default function ProjectPreview({ items, activeIndex }: { items: Item[]; activeIndex: number | null }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Follow the mouse
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ok = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)");
+    if (!ok.matches) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let seen = false;
+    const ctx = gsap.context(() => {
+      gsap.set(el, { xPercent: -50, yPercent: -50, scale: 0.6, autoAlpha: 0 });
+      const xTo = gsap.quickTo(el, "x", { duration: reduce ? 0 : 0.7, ease: "power3" });
+      const yTo = gsap.quickTo(el, "y", { duration: reduce ? 0 : 0.7, ease: "power3" });
+
+      const onMove = (e: MouseEvent) => {
+        if (!seen) {
+          gsap.set(el, { x: e.clientX, y: e.clientY }); // avoid flying in from the corner
+          seen = true;
+        }
+        xTo(e.clientX);
+        yTo(e.clientY);
+      };
+      window.addEventListener("mousemove", onMove);
+      return () => window.removeEventListener("mousemove", onMove);
+    });
+
+    return () => ctx.revert();
+  }, []);
+
+  // Show / hide
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const on = activeIndex !== null;
+    gsap.to(el, {
+      autoAlpha: on ? 1 : 0,
+      scale: on ? 1 : 0.6,
+      duration: 0.5,
+      ease: "power3.out",
+      overwrite: "auto",
+    });
+  }, [activeIndex]);
+
+  return (
+    <div ref={ref} className={styles.preview} aria-hidden="true">
+      {items.map((item, i) => (
+        <div key={item.src + i} className={styles.slide} data-active={i === activeIndex}>
+          <Image
+            src={item.src}
+            alt=""
+            fill
+            sizes="360px"
+            unoptimized={item.src.endsWith(".svg")}
+            className={styles.img}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}

@@ -423,35 +423,35 @@ function renderInventoryTable() {
           <img src="${p.image}" alt="${p.title}" class="w-10 h-10 object-contain rounded-lg bg-slate-100 p-1 border border-slate-200 flex-shrink-0" />
           <div class="min-w-0">
             <span class="font-bold text-slate-900 block truncate max-w-xs">${p.title}</span>
-            <span class="text-[10px] text-slate-400 font-mono">SKU: ${p.id}</span>
+            <span class="text-xs text-slate-600 font-mono">SKU: ${p.id}</span>
           </div>
         </td>
-        <td class="p-3.5 uppercase text-[10px] font-bold text-slate-500">${p.category}</td>
+        <td class="p-3.5 uppercase text-xs font-bold text-slate-600">${p.category}</td>
         <td class="p-3.5 font-mono font-bold text-teal-700">${formatINR(p.flashPrice)}</td>
-        <td class="p-3.5 font-mono text-slate-400 line-through">${formatINR(p.mrp)}</td>
+        <td class="p-3.5 font-mono text-slate-600 line-through">${formatINR(p.mrp)}</td>
         <td class="p-3.5">
-          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+          <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
             ${p.discountPercent}% OFF
           </span>
         </td>
         <td class="p-3.5">
-          <div class="flex items-center gap-2 mb-1 text-[11px]">
+          <div class="flex items-center gap-2 mb-1 text-xs">
             <span class="font-bold text-slate-800">${p.stockClaimed}/${p.stockTotal}</span>
-            <span class="text-slate-400">(${remaining} left)</span>
+            <span class="text-slate-600">(${remaining} left)</span>
           </div>
           <div class="w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-teal-600 rounded-full" style="width: ${pct}%"></div>
+            <div class="h-full bg-teal-700 rounded-full" style="width: ${pct}%"></div>
           </div>
         </td>
         <td class="p-3.5">
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${p.active !== false ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-500'}">
-            <span class="w-1.5 h-1.5 rounded-full ${p.active !== false ? 'bg-emerald-500' : 'bg-slate-400'}"></span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${p.active !== false ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
+            <span class="w-1.5 h-1.5 rounded-full ${p.active !== false ? 'bg-emerald-700' : 'bg-slate-400'}"></span>
             ${p.active !== false ? 'Live Deal' : 'Paused'}
           </span>
         </td>
         <td class="p-3.5 text-right space-x-1">
-          <button onclick="adjustStock('${p.id}', 5)" title="Add 5 units" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold text-[10px] text-slate-700 transition">+5 Stock</button>
-          <button onclick="toggleProductStatus('${p.id}')" class="px-2 py-1 rounded border border-slate-200 hover:border-slate-800 font-bold text-[10px] text-slate-700 transition">
+          <button onclick="adjustStock('${p.id}', 5)" title="Add 5 units" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold text-xs text-slate-700 transition">+5 Stock</button>
+          <button onclick="toggleProductStatus('${p.id}')" class="px-2 py-1 rounded border border-slate-200 hover:border-slate-800 font-bold text-xs text-slate-700 transition">
             ${p.active !== false ? 'Pause' : 'Activate'}
           </button>
         </td>
@@ -488,7 +488,7 @@ function renderOrdersTable() {
   if (!tbody) return;
 
   if (orders.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-slate-400">No orders registered yet.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-slate-600">No orders registered yet.</td></tr>`;
     return;
   }
 
@@ -497,19 +497,19 @@ function renderOrdersTable() {
       <td class="p-3.5 font-mono font-bold text-slate-900">${o.ref}</td>
       <td class="p-3.5">
         <span class="font-bold text-slate-900 block">${o.customerName}</span>
-        <span class="text-[11px] text-slate-500 font-mono">${o.phone || '+91 98765 43210'}</span>
+        <span class="text-xs text-slate-600 font-mono">${o.phone || '+91 98765 43210'}</span>
       </td>
       <td class="p-3.5">
         <span class="font-bold text-slate-800 block">${o.pincode}</span>
-        <span class="text-[10px] text-slate-400 truncate max-w-xs block">${o.storeHub || 'Estore Express Hub'}</span>
+        <span class="text-xs text-slate-600 truncate max-w-xs block">${o.storeHub || 'Estore Express Hub'}</span>
       </td>
       <td class="p-3.5">
         ${o.items ? o.items.map(i => `<span class="block truncate max-w-xs font-medium text-slate-700">${i.title} (x${i.quantity})</span>`).join("") : 'Electronics Item (x1)'}
       </td>
       <td class="p-3.5 font-mono font-bold text-slate-900">${o.total}</td>
-      <td class="p-3.5 text-[11px] font-bold text-teal-800 uppercase">${o.paymentMethod || 'UPI'}</td>
+      <td class="p-3.5 text-xs font-bold text-teal-800 uppercase">${o.paymentMethod || 'UPI'}</td>
       <td class="p-3.5">
-        <select onchange="updateOrderStatus('${o.ref}', this.value)" class="text-xs p-1.5 rounded-lg border border-slate-200 bg-white font-bold text-slate-800 focus:outline-none focus:border-teal-600">
+        <select onchange="updateOrderStatus('${o.ref}', this.value)" class="text-xs p-1.5 rounded-lg border border-slate-200 bg-white font-bold text-slate-800 focus:outline-none focus:border-teal-700">
           <option value="Placed" ${o.status === 'Placed' ? 'selected' : ''}>Placed</option>
           <option value="Packing" ${o.status === 'Packing' ? 'selected' : ''}>Packing</option>
           <option value="Dispatched" ${o.status === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
@@ -518,7 +518,7 @@ function renderOrdersTable() {
         </select>
       </td>
       <td class="p-3.5 text-right">
-        <button onclick="printOrderInvoice('${o.ref}')" class="px-2.5 py-1 bg-white border border-slate-200 hover:border-slate-800 text-slate-800 rounded font-bold text-[10px] transition">
+        <button onclick="printOrderInvoice('${o.ref}')" class="px-2.5 py-1 bg-white border border-slate-200 hover:border-slate-800 text-slate-800 rounded font-bold text-xs transition">
           View Invoice
         </button>
       </td>
@@ -579,15 +579,15 @@ function renderCoupons() {
           <span class="font-mono text-sm font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-lg">
             ${c.code}
           </span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
             ACTIVE
           </span>
         </div>
         <div class="text-base font-extrabold text-slate-900">${c.discount}</div>
-        <p class="text-xs text-slate-500 mt-1">Minimum Cart Value: <strong>${c.minOrder}</strong></p>
+        <p class="text-xs text-slate-600 mt-1">Minimum Cart Value: <strong>${c.minOrder}</strong></p>
       </div>
 
-      <div class="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between text-xs text-slate-500">
+      <div class="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between text-xs text-slate-600">
         <span>Redemptions: <strong>${c.usage}</strong></span>
         <button class="text-xs font-bold text-teal-700 hover:underline">Edit Code</button>
       </div>
@@ -670,14 +670,14 @@ function showToast(title, message = "", type = "success") {
   toast.className = "toast";
 
   let iconSvg = type === "success" 
-    ? `<svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
-    : `<svg class="w-5 h-5 text-rose-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+    ? `<svg class="w-5 h-5 text-emerald-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
+    : `<svg class="w-5 h-5 text-rose-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
 
   toast.innerHTML = `
     ${iconSvg}
     <div class="flex flex-col">
       <span class="text-xs font-bold text-slate-900">${title}</span>
-      ${message ? `<span class="text-[11px] text-slate-500 font-normal mt-0.5">${message}</span>` : ""}
+      ${message ? `<span class="text-xs text-slate-600 font-normal mt-0.5">${message}</span>` : ""}
     </div>
   `;
 

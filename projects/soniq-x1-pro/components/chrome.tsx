@@ -495,7 +495,7 @@ export function Footer() {
             <p>Hear Everything. Feel Nothing Else.</p>
             <div className="social-links">
               <a
-                href="https://twitter.com/intent/tweet?text=Discover%20the%20SONIQ%20X1%20Pro%20headphone%20concept"
+                href="https://twitter.com/intent/tweet?text=Discover%20the%20SONIQ%20X1%20Pro%20wireless%20headphones"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -505,8 +505,7 @@ export function Footer() {
                 href={
                   "https://www.reddit.com/submit?url=" +
                   encodeURIComponent(
-                    process.env.NEXT_PUBLIC_SITE_URL ||
-                      "https://soniq-x1-listening-studio.moistaster32.chatgpt.site",
+                    process.env.NEXT_PUBLIC_SITE_URL || "https://soniq-audio.local",
                   )
                 }
                 target="_blank"
@@ -525,10 +524,10 @@ export function Footer() {
           </div>
           <div className="newsletter">
             <h3>SONIQ newsletter</h3>
-            <p>Preview the product-news signup.</p>
+            <p>Early access to firmware updates and limited acoustic editions.</p>
             {subscribed ? (
               <p className="subscribed">
-                <Check size={16} /> Demo subscription saved on this device.
+                <Check size={16} /> Subscribed for SONIQ release updates.
               </p>
             ) : (
               <form
@@ -566,8 +565,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>
-            © SONIQ · Portfolio concept. Products, reviews and policies are
-            fictional.
+            © 2026 SONIQ Audio Labs. All rights reserved.
           </span>
           <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
             <button
@@ -579,9 +577,7 @@ export function Footer() {
               {theme === "dark" ? <Sun size={13} /> : <Moon size={13} />}
               <span>{theme === "dark" ? "Day Mode" : "Night Mode"}</span>
             </button>
-            <a href="http://localhost:3001" target="_blank" rel="noreferrer" style={{ color: "var(--accent-light, #a5b4fc)" }}>
-              Admin Console (:3001) ↗
-            </a>
+            <Link href="/track-order">Order status</Link>
             <Link href="/information/privacy/">Privacy policy</Link>
             <Link href="/information/terms/">Terms & conditions</Link>
           </div>

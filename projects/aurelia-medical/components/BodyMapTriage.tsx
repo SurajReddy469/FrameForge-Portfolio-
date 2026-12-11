@@ -59,7 +59,7 @@ export function BodyMapTriage({
     >
       <div className="flex flex-col justify-between gap-4 border-b border-[#0D1B1E]/10 pb-8 md:flex-row md:items-end">
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-[#0D1B1E] sm:text-4xl">
+          <h2 className="font-serif text-3xl font-medium tracking-tight text-[#0D1B1E] [text-wrap:balance] sm:text-4xl">
             Clinical Symptom &amp; Pavilion Triage
           </h2>
           <p className="mt-2.5 max-w-[62ch] text-base text-[#506467]">
@@ -177,7 +177,7 @@ export function BodyMapTriage({
                     </div>
                   </div>
                   <span
-                    className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold capitalize ${
+                    className={`mt-0.5 shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
                       emergency
                         ? "bg-[#B91C1C] text-white"
                         : path.urgency === "priority"

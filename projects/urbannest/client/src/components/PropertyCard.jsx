@@ -60,7 +60,7 @@ const PropertyCard = ({ property }) => {
         {/* Top Badges */}
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
           <span className={`px-2.5 py-1 text-xs font-extrabold rounded-lg uppercase tracking-wider shadow-sm text-white ${
-            property.purpose === 'For Sale' ? 'bg-emerald-600' : 'bg-blue-600'
+            property.purpose === 'For Sale' ? 'bg-emerald-700' : 'bg-blue-700'
           }`}>
             {property.purpose}
           </span>
@@ -76,8 +76,8 @@ const PropertyCard = ({ property }) => {
             onClick={handleCompareClick}
             className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
               inCompare
-                ? 'bg-emerald-600 text-white shadow-md scale-105 ring-2 ring-white'
-                : 'bg-white/85 text-slate-700 hover:text-emerald-600 hover:bg-white'
+                ? 'bg-emerald-700 text-white shadow-md scale-105 ring-2 ring-white'
+                : 'bg-white/90 text-slate-700 hover:text-emerald-700 hover:bg-white'
             }`}
             title={inCompare ? 'Remove from comparison' : 'Compare property'}
             aria-label={inCompare ? 'Remove from comparison' : 'Compare property'}
@@ -111,16 +111,16 @@ const PropertyCard = ({ property }) => {
       {/* Body Content */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
-            <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-1.5 text-xs text-slate-600 mb-2">
+            <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
             <span className="truncate">{property.address?.street}, {property.address?.city}</span>
           </div>
 
-          <h3 className="font-bold text-slate-900 text-base leading-snug group-hover:text-emerald-600 transition-colors line-clamp-1 mb-2">
+          <h3 className="font-bold text-slate-900 text-base leading-snug group-hover:text-emerald-700 transition-colors line-clamp-1 mb-2">
             {property.title}
           </h3>
 
-          <p className="text-xs text-slate-500 line-clamp-2 mb-4 leading-relaxed">
+          <p className="text-xs text-slate-600 line-clamp-2 mb-4 leading-relaxed">
             {property.description}
           </p>
         </div>
@@ -147,7 +147,7 @@ const PropertyCard = ({ property }) => {
         <div className="mt-4 flex items-center gap-2">
           <Link
             to={`/properties/${property._id}`}
-            className="w-full text-center py-2.5 px-3 text-xs font-bold rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800 transition-all duration-200 shadow-sm hover:shadow"
+            className="w-full text-center py-2.5 px-3 text-xs font-bold rounded-xl bg-slate-100 hover:bg-emerald-700 hover:text-white text-slate-800 transition-all duration-200 shadow-sm hover:shadow"
           >
             Explore Property & Schedule Tour
           </Link>

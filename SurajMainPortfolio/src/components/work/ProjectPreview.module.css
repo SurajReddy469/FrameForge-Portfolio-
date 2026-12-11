@@ -1,0 +1,25 @@
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: none;
+  width: clamp(240px, 22vw, 360px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--secondary);
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .preview { display: block; }
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 0.45s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.slide[data-active="true"] { opacity: 1; transform: scale(1); }
+.img { object-fit: cover; }

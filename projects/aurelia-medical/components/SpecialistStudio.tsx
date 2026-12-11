@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Award,
   Building2,
   Calendar,
   Clock,
+  FileText,
   Star,
   Video,
 } from "lucide-react";
@@ -17,6 +18,7 @@ import {
   Specialist,
   VisitMode,
 } from "@/lib/clinical-data";
+import { PhysicianDossierModal } from "./PhysicianDossierModal";
 
 interface SpecialistStudioProps {
   doctors: Specialist[];
@@ -41,6 +43,7 @@ export function SpecialistStudio({
   onClearFilters,
   onOpenBooking,
 }: SpecialistStudioProps) {
+  const [dossierDoctor, setDossierDoctor] = useState<Specialist | null>(null);
   const todayIso = getUpcomingDates(1)[0].iso;
 
   const filtered = doctors.filter((doc) => {
@@ -65,6 +68,11 @@ export function SpecialistStudio({
       .map((a) => `${a.doctorId}|${a.time}`)
   );
 
+  const slotsForDoctor = (doc: Specialist) =>
+    (doc.slotsByDay[todayIso] ?? []).filter(
+      (s) => !bookedTodaySet.has(`${doc.id}|${s}`)
+    );
+
   return (
     <section
       id="specialists"
@@ -72,12 +80,12 @@ export function SpecialistStudio({
     >
       <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-[#0D1B1E] sm:text-4xl">
+          <h2 className="font-serif text-3xl font-medium tracking-tight text-[#0D1B1E] [text-wrap:balance] sm:text-4xl">
             Board-Certified Medical Faculty
           </h2>
-          <p className="mt-2.5 max-w-[60ch] text-base text-[#506467]">
-            Choose a live time slot directly on any physician dossier or inspect
-            outcomes, languages, and surgical credentials before booking.
+          <p className="mt-2.5 max-w-[60ch] text-base text-[#506467] [text-wrap:pretty]">
+            Select an open slot directly or inspect any physician’s full clinical
+            dossier, languages, and verified outcomes before booking.
           </p>
         </div>
 
@@ -167,7 +175,7 @@ export function SpecialistStudio({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-[24px] border border-[#0D1B1E]/10 bg-white p-10 text-center">
+        <div className="mt-10 rounded-2xl border border-[#0D1B1E]/10 bg-white p-10 text-center">
           <p className="text-lg font-medium text-[#0D1B1E]">
             No specialists match your current filter.
           </p>
@@ -188,18 +196,16 @@ export function SpecialistStudio({
           {filtered.map((doc) => {
             const unavailable =
               doc.status === "In Surgery" || doc.status === "Off Duty";
-            const todaySlots = (doc.slotsByDay[todayIso] ?? []).filter(
-              (s) => !bookedTodaySet.has(`${doc.id}|${s}`)
-            );
+            const todaySlots = slotsForDoctor(doc);
 
             return (
               <article
                 key={doc.id}
-                className="group flex flex-col justify-between rounded-[24px] border border-[#0D1B1E]/10 bg-white p-5 transition-all hover:border-[#0B5D63]/40 hover:shadow-[0_18px_40px_-24px_rgba(13,27,30,0.18)] sm:p-6"
+                className="flex flex-col justify-between rounded-2xl border border-[#0D1B1E]/10 bg-white p-6 transition-colors hover:border-[#0B5D63]/45"
               >
                 <div>
-                  <div className="flex flex-col gap-5 sm:flex-row">
-                    <div className="relative h-36 w-28 shrink-0 overflow-hidden rounded-2xl bg-[#E9F0EE]">
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                    <div className="h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-[#E9F0EE]">
                       <img
                         src={doc.portrait}
                         alt={`${doc.name}, ${doc.role}`}
@@ -207,14 +213,12 @@ export function SpecialistStudio({
                       />
                     </div>
 
-                    <div className="flex-1 min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             unavailable
                               ? "bg-[#FEF2F2] text-[#B91C1C]"
-                              : doc.status === "Telehealth Only"
-                              ? "bg-[#E9F0EE] text-[#0B5D63]"
                               : "bg-[#E6F2F2] text-[#0B5D63]"
                           }`}
                         >
@@ -227,60 +231,39 @@ export function SpecialistStudio({
                           {doc.status}
                         </span>
 
-                        <span className="tabular-nums inline-flex items-center gap-1 text-xs font-medium text-[#0D1B1E]">
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#0D1B1E]">
                           <Star
                             className="h-3.5 w-3.5 fill-[#0B5D63] text-[#0B5D63]"
                             aria-hidden="true"
                           />
-                          {doc.rating.toFixed(2)}
-                          <span className="text-[#506467]">
-                            ({doc.reviewCount})
-                          </span>
+                          {doc.rating.toFixed(2)} ({doc.reviewCount})
                         </span>
                       </div>
 
-                      <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#0D1B1E]">
-                        {doc.name}{" "}
-                        <span className="text-sm font-normal text-[#506467]">
-                          {doc.credentials}
-                        </span>
+                      <h3 className="mt-2 font-serif text-2xl font-medium tracking-tight text-[#0D1B1E]">
+                        {doc.name}
                       </h3>
-                      <p className="text-sm font-medium text-[#0B5D63]">
-                        {doc.role}
-                      </p>
+                      <p className="text-sm font-medium text-[#0B5D63]">{doc.role}</p>
                       <p className="mt-1 text-xs text-[#506467]">
-                        {doc.education} · {doc.yearsExperience} yrs experience
+                        {doc.departmentName} · {doc.yearsExperience} yrs ·{" "}
+                        <span className="font-mono font-semibold text-[#0D1B1E]">
+                          ${doc.fee}
+                        </span>
                       </p>
-
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {doc.focusAreas.map((focus) => (
-                          <span
-                            key={focus}
-                            className="rounded-md bg-[#F6F7F5] px-2 py-1 text-[11px] font-medium text-[#0D1B1E]/80"
-                          >
-                            {focus}
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#506467]">
+                  <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-[#506467] [text-wrap:pretty]">
                     {doc.bio}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#0D1B1E]/8 pt-3 text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-[#0D1B1E]">
-                      <Award className="h-3.5 w-3.5 text-[#0B5D63]" aria-hidden="true" />
-                      {doc.outcomeMetric}
-                    </span>
-                    <span className="tabular-nums font-semibold text-[#0D1B1E]">
-                      ${doc.fee} consult
-                    </span>
+                  <div className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#0D1B1E]">
+                    <Award className="h-3.5 w-3.5 text-[#0B5D63]" aria-hidden="true" />
+                    <span>{doc.outcomeMetric}</span>
                   </div>
                 </div>
 
-                {/* Live Same-Day Slot Picker Row */}
+                {/* Open Slots + Actions */}
                 <div className="mt-5 border-t border-[#0D1B1E]/10 pt-4">
                   <div className="flex items-center justify-between gap-2 text-xs text-[#506467]">
                     <span className="inline-flex items-center gap-1.5 font-medium text-[#0D1B1E]">
@@ -293,19 +276,19 @@ export function SpecialistStudio({
                     <div className="flex flex-wrap gap-1.5">
                       {unavailable ? (
                         <span className="text-xs font-medium text-[#B91C1C]">
-                          Currently {doc.status.toLowerCase()} — check upcoming days
+                          Currently {doc.status.toLowerCase()}
                         </span>
                       ) : todaySlots.length === 0 ? (
                         <span className="text-xs text-[#506467]">
-                          Today booked — tomorrow slots open
+                          Today booked — next days open
                         </span>
                       ) : (
-                        todaySlots.slice(0, 4).map((slot) => (
+                        todaySlots.slice(0, 3).map((slot) => (
                           <button
                             key={slot}
                             type="button"
                             onClick={() => onOpenBooking(doc, slot)}
-                            className="tabular-nums rounded-lg border border-[#0B5D63]/25 bg-[#E9F0EE]/60 px-3 py-1.5 text-xs font-semibold text-[#0B5D63] transition-colors hover:bg-[#0B5D63] hover:text-white"
+                            className="font-mono tabular-nums rounded-lg border border-[#0B5D63]/25 bg-[#E9F0EE]/70 px-3 py-1.5 text-xs font-semibold text-[#0B5D63] transition-colors hover:bg-[#0B5D63] hover:text-white"
                           >
                             {slot}
                           </button>
@@ -313,14 +296,25 @@ export function SpecialistStudio({
                       )}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onOpenBooking(doc)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0D1B1E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0B5D63]"
-                    >
-                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Book / Dossier</span>
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setDossierDoctor(doc)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#0D1B1E]/15 bg-white px-3.5 py-2 text-xs font-medium text-[#0D1B1E] transition-colors hover:border-[#0B5D63] hover:text-[#0B5D63]"
+                      >
+                        <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Dossier</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onOpenBooking(doc)}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0D1B1E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0B5D63]"
+                      >
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Book</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -328,6 +322,13 @@ export function SpecialistStudio({
           })}
         </div>
       )}
+
+      <PhysicianDossierModal
+        doctor={dossierDoctor}
+        availableTodaySlots={dossierDoctor ? slotsForDoctor(dossierDoctor) : []}
+        onClose={() => setDossierDoctor(null)}
+        onBookSlot={(doc, slot) => onOpenBooking(doc, slot)}
+      />
     </section>
   );
 }

@@ -129,17 +129,14 @@ export default function AdminDashboard() {
 
   return (
     <main id="main" className="content admin-page">
-      <div className="eyebrow">
-        <LayoutDashboard size={14} />
-        TouchTree Studio · Admin
-      </div>
       <div className="saved-head">
         <div>
           <h1>
             Atlas <em>console.</em>
           </h1>
           <p className="admin-sub">
-            Manage catalog listings, nightly rates, maintenance windows, and regional balance.
+            TouchTree Studio operations — manage catalog listings, nightly rates, maintenance
+            windows, and regional balance.
           </p>
         </div>
         <div className="saved-actions">
@@ -188,10 +185,6 @@ export default function AdminDashboard() {
       <section className="admin-breakdown" aria-label="Regional coverage">
         <div className="section-head">
           <div>
-            <div className="eyebrow">
-              <span className="rule" />
-              Coverage
-            </div>
             <h2>Stays by region</h2>
           </div>
         </div>

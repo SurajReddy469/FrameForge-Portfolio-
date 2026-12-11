@@ -39,10 +39,10 @@ const Navbar = () => {
               <Building2 className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-xl font-black tracking-tight text-slate-900 group-hover:text-emerald-600 transition-colors">
-                Urban<span className="text-emerald-600">Nest</span>
+              <span className="text-xl font-black tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors">
+                Urban<span className="text-emerald-700">Nest</span>
               </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                 Luxury Estates
               </span>
             </div>
@@ -53,7 +53,7 @@ const Navbar = () => {
             <Link
               to="/"
               className={`text-sm font-semibold transition-colors ${
-                location.pathname === '/' ? 'text-emerald-600 font-bold' : 'text-slate-600 hover:text-slate-900'
+                location.pathname === '/' ? 'text-emerald-700 font-bold' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Marketplace Home
@@ -64,7 +64,7 @@ const Navbar = () => {
                 key={link.path}
                 to={link.path}
                 className={`text-sm font-semibold transition-colors ${
-                  location.pathname + location.search === link.path ? 'text-emerald-600 font-bold' : 'text-slate-600 hover:text-slate-900'
+                  location.pathname + location.search === link.path ? 'text-emerald-700 font-bold' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {link.label}
@@ -100,7 +100,7 @@ const Navbar = () => {
                   </div>
                   <div className="text-left hidden lg:block">
                     <p className="text-xs font-semibold text-slate-900 truncate max-w-[100px]">{user.name}</p>
-                    <p className="text-[10px] text-slate-400 capitalize">{user.role}</p>
+                    <p className="text-xs text-slate-600 capitalize">{user.role}</p>
                   </div>
                   <button
                     onClick={handleLogout}
@@ -121,7 +121,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/login?tab=register"
-                  className="px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm shadow-emerald-600/30 transition hover:shadow cursor-pointer"
+                  className="px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm shadow-emerald-700/25 transition hover:shadow cursor-pointer"
                 >
                   Register
                 </Link>
@@ -207,7 +207,7 @@ const Navbar = () => {
                 <Link
                   to="/login?tab=register"
                   onClick={() => setMobileOpen(false)}
-                  className="text-center py-2.5 text-sm font-semibold bg-emerald-600 text-white rounded-lg shadow-sm"
+                  className="text-center py-2.5 text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg shadow-sm"
                 >
                   Register
                 </Link>

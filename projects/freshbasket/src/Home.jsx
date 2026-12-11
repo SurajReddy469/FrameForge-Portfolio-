@@ -22,7 +22,7 @@ const slides = [
     "THE FRESH EDIT",
     "Farm fresh,",
     "right to your door.",
-    "Handpicked fruits, crisp vegetables, and everyday essentials.",
+    "Handpicked orchard fruit, crisp vegetables, and everyday\u00a0essentials.",
     "/shop",
   ],
   [
@@ -99,10 +99,6 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
         >
-          <div className="eyebrow">
-            <Leaf size={13} fill="currentColor" />
-            {kicker}
-          </div>
           <h1>
             {local?.[0] || lead}
             <br />
@@ -285,10 +281,6 @@ export default function Home() {
         />
       </section>
       <div className="weekly-band">
-        <div className="eyebrow">
-          <CalendarDays size={14} />
-          WEEKLY BASKETS
-        </div>
         <h2>Your weekly shop, sorted.</h2>
         <p>
           Seasonal fruit, vegetables and pantry staples on a weekly schedule.
@@ -333,7 +325,7 @@ export default function Home() {
             [
               ShieldCheck,
               "Clear, upfront prices",
-              "See pack sizes, savings and delivery fees before you order.",
+              "See pack sizes, savings and delivery fees before you\u00a0order.",
             ],
           ].map(([Icon, title, desc]) => (
             <div key={title}>

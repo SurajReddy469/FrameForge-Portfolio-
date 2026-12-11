@@ -89,12 +89,6 @@ export default function Discovery() {
     <main id="main" ref={root}>
       <section className="hero">
         <div className="hero-copy">
-          <div className="eyebrow hero-in">
-            <span className="atlas-chip">
-              <Compass size={13} />
-              Discovery atlas
-            </span>
-          </div>
           <h1>
             <span className="hero-in">The unfamiliar</span>
             <span className="hero-in">
@@ -102,8 +96,8 @@ export default function Discovery() {
             </span>
           </h1>
           <p className="hero-in">
-            Discover extraordinary places, unexpected adventures, and stays that make you feel
-            connected to the world.
+            An interactive discovery atlas of extraordinary places, unexpected adventures, and stays
+            that keep you close to the landscape.
           </p>
           <div className="hero-in">
             <a
@@ -137,10 +131,6 @@ export default function Discovery() {
       <section id="stays" className="content collection">
         <div className="section-head">
           <div>
-            <div className="eyebrow">
-              <span className="rule" />
-              The stay collection
-            </div>
             <h2>
               {filtered
                 ? filters.region || filters.mood || 'Your search results'
@@ -245,10 +235,6 @@ export default function Discovery() {
         <div className="content">
           <div className="section-head">
             <div>
-              <div className="eyebrow">
-                <Leaf size={14} />
-                Curated experiences
-              </div>
               <h2>
                 Follow a feeling<span className="title-dot">.</span>
               </h2>

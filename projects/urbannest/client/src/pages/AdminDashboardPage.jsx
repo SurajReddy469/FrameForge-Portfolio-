@@ -217,11 +217,11 @@ const AdminDashboardPage = () => {
   if (!isAdmin) {
     return (
       <div className="max-w-md mx-auto my-20 p-8 bg-white rounded-3xl border border-slate-200 shadow-xl text-center space-y-4">
-        <div className="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
-          <ShieldAlert className="w-7 h-7" />
+        <div className="flex items-center justify-center gap-2.5 text-amber-700">
+          <ShieldAlert className="w-6 h-6 shrink-0" />
+          <h1 className="text-xl font-bold text-slate-900">Admin Authentication Required</h1>
         </div>
-        <h2 className="text-xl font-bold text-slate-900">Admin Authentication Required</h2>
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <p className="text-xs text-slate-600 leading-relaxed">
           The Admin Control Center is restricted to authorized real estate administrators. Sign in with an administrator account to continue.
         </p>
         <Link
@@ -244,14 +244,14 @@ const AdminDashboardPage = () => {
       {/* Top Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Demo Administrator · {user?.name}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-700" />
+            Portfolio Director · {user?.name}
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
             Broker Operations Dashboard
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Manage your property inventory, pricing, featured status, and customer lead inquiries.
           </p>
         </div>
@@ -262,13 +262,13 @@ const AdminDashboardPage = () => {
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-sm transition cursor-pointer"
             title="Download Excel/CSV report"
           >
-            <Download className="w-4 h-4 text-emerald-600" />
+            <Download className="w-4 h-4 text-emerald-700" />
             Export Leads (CSV)
           </button>
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/30 transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md shadow-emerald-700/25 transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add New Listing
@@ -280,39 +280,39 @@ const AdminDashboardPage = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         
         <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-slate-600 mb-2">
             <span className="text-xs font-semibold">Total Listings</span>
-            <Building2 className="w-4 h-4 text-emerald-600" />
+            <Building2 className="w-4 h-4 text-emerald-700" />
           </div>
           <p className="text-2xl font-black text-slate-900">{properties.length}</p>
-          <p className="text-[10px] text-slate-400 mt-1">Active inventory on platform</p>
+          <p className="text-xs text-slate-600 mt-1">Active inventory on platform</p>
         </div>
 
         <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-slate-600 mb-2">
             <span className="text-xs font-semibold">Properties For Sale</span>
-            <TrendingUp className="w-4 h-4 text-emerald-600" />
+            <TrendingUp className="w-4 h-4 text-emerald-700" />
           </div>
           <p className="text-2xl font-black text-slate-900">{forSaleCount}</p>
-          <p className="text-[10px] text-slate-400 mt-1">Capital investment units</p>
+          <p className="text-xs text-slate-600 mt-1">Capital investment units</p>
         </div>
 
         <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-slate-600 mb-2">
             <span className="text-xs font-semibold">Rental Units</span>
-            <KeyRound className="w-4 h-4 text-blue-600" />
+            <KeyRound className="w-4 h-4 text-blue-700" />
           </div>
           <p className="text-2xl font-black text-slate-900">{forRentCount}</p>
-          <p className="text-[10px] text-slate-400 mt-1">Monthly recurring assets</p>
+          <p className="text-xs text-slate-600 mt-1">Monthly recurring assets</p>
         </div>
 
         <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-slate-600 mb-2">
             <span className="text-xs font-semibold">Customer Leads</span>
-            <Mail className="w-4 h-4 text-purple-600" />
+            <Mail className="w-4 h-4 text-purple-700" />
           </div>
           <p className="text-2xl font-black text-slate-900">{inquiries.length}</p>
-          <p className="text-[10px] text-emerald-600 font-bold mt-1">{newLeadsCount} awaiting response</p>
+          <p className="text-xs text-emerald-700 font-bold mt-1">{newLeadsCount} awaiting response</p>
         </div>
 
       </div>
@@ -368,7 +368,7 @@ const AdminDashboardPage = () => {
                         />
                         <div>
                           <p className="font-bold text-slate-900 truncate max-w-xs">{prop.title}</p>
-                          <p className="text-[10px] text-slate-400">{prop.specs?.bedrooms} Beds • {prop.specs?.areaSqFt} sqft</p>
+                          <p className="text-xs text-slate-600">{prop.specs?.bedrooms} Beds • {prop.specs?.areaSqFt} sqft</p>
                         </div>
                       </div>
                     </td>
@@ -376,7 +376,7 @@ const AdminDashboardPage = () => {
                     <td className="py-3 px-4 text-slate-600">{prop.address?.city}</td>
                     <td className="py-3 px-4 font-extrabold text-slate-900">{formatPrice(prop.price, prop.purpose)}</td>
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                         prop.purpose === 'For Sale' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'
                       }`}>
                         {prop.purpose}
@@ -474,7 +474,7 @@ const AdminDashboardPage = () => {
                         <tr key={inq._id} className="hover:bg-slate-50 transition">
                           <td className="py-3 px-4">
                             <p className="font-bold text-slate-900">{inq.name}</p>
-                            <p className="text-[10px] text-slate-400">Prefers {inq.preferredContact || 'Phone'}</p>
+                            <p className="text-xs text-slate-600">Prefers {inq.preferredContact || 'Phone'}</p>
                           </td>
                           <td className="py-3 px-4 space-y-0.5">
                             <a href={`mailto:${inq.email}`} className="text-slate-700 hover:text-emerald-600 flex items-center gap-1.5 transition">
@@ -488,14 +488,14 @@ const AdminDashboardPage = () => {
                             {inq.property?.title || 'Skyline Penthouse'}
                           </td>
                           <td className="py-3 px-4 space-y-1">
-                            <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
+                            <span className={`inline-block px-2 py-0.5 rounded text-xs font-bold ${
                               inq.tourType === 'Virtual Video Call'
                                 ? 'bg-blue-100 text-blue-800'
                                 : 'bg-emerald-100 text-emerald-800'
                             }`}>
                               {inq.tourType || 'In-Person Tour'}
                             </span>
-                            <p className="text-[11px] font-semibold text-slate-700">
+                            <p className="text-xs font-semibold text-slate-700">
                               {inq.preferredDate || 'Tomorrow'} at {inq.preferredTime || '11:00 AM'}
                             </p>
                           </td>

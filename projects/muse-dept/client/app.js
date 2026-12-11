@@ -260,9 +260,8 @@ function home() {
   main.innerHTML = `
     <section class="hero" aria-labelledby="campaign-title">
       <div class="hero-copy">
-        <div class="eyebrow">The weekend edit</div>
         <h1 id="campaign-title">Out of <i>Office.</i></h1>
-        <p>Sun-washed stripes and easy silhouettes for days with no plans.</p>
+        <p>The weekend edit: sun-washed stripes and easy silhouettes for days with no&nbsp;plans.</p>
         <a class="btn" href="#shop/weekend">Shop the edit</a>
       </div>
       <div class="hero-visual">
@@ -302,9 +301,8 @@ function home() {
     <section class="look-builder" aria-labelledby="look-title">
       <div class="look-head">
         <div>
-          <div class="eyebrow">Featured Capsule Styling</div>
           <h2 id="look-title">Shop the Editorial Look</h2>
-          <p class="subtle">Add all three pieces from the weekend campaign together and save 15% automatically with code <strong>WEEKEND15</strong>.</p>
+          <p class="subtle">Featured capsule styling: add all three weekend campaign pieces together and save 15% automatically with code <strong>WEEKEND15</strong>.</p>
         </div>
         <div class="look-pricing">
           <span class="look-compare">${money(bundleOriginal)}</span>
@@ -362,7 +360,6 @@ function home() {
 
     <section class="atelier-story" aria-labelledby="atelier-title">
       <div>
-        <div class="eyebrow" style="margin-bottom:12px;">Our Workshop &amp; Philosophy</div>
         <h2 id="atelier-title">Slow Tailoring for <i>Sunlit Afternoons.</i></h2>
         <div class="atelier-badges">
           <span class="atelier-badge">Normandy Certified Flax</span>
@@ -371,8 +368,8 @@ function home() {
         </div>
       </div>
       <div class="atelier-copy">
-        <p>We believe in dressing without excess. Every Muse Dept. garment is cut in limited, unhurried batches from natural certified textiles: French flax linen, organic Portuguese micro-rib, and soft Italian glove leather.</p>
-        <p>Designed to be mixed, knotted, and washed over years of unhurried weekends.</p>
+        <p>Our workshop &amp; philosophy: we believe in dressing without excess. Every Muse Dept. garment is cut in limited, unhurried batches from natural certified textiles — French flax linen, organic Portuguese micro-rib, and soft Italian glove leather.</p>
+        <p>Designed to be mixed, knotted, and washed over years of unhurried&nbsp;weekends.</p>
         <button class="underline" data-open="about" style="margin-top:16px;">Read our studio story &rarr;</button>
       </div>
     </section>
@@ -572,8 +569,8 @@ function openProduct(id, skipHashUpdate = false) {
         ${thumbsMarkup}
       </div>
       <div class="detail">
-        <div class="eyebrow">${p.type}${p.sku ? ' · ' + p.sku : ''}</div>
         <h2 id="panel-title">${p.name}</h2>
+        <p class="subtle" style="margin-top:6px;font-size:.82rem;">${p.type}${p.sku ? ' · ' + p.sku : ''}</p>
         <div class="detail-price">${money(p.price)}</div>
         <p class="description">${p.description}</p>
         ${p.occasions && p.occasions.length ? `<div class="occasion-row">${p.occasions.map(o => `<span class="occasion-pill">${o}</span>`).join('')}</div>` : ''}

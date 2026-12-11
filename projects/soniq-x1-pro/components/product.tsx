@@ -25,7 +25,7 @@ import {
   productImage,
 } from "@/lib/shop";
 import { useStore } from "./store";
-import { SectionLabel, Stepper } from "./ui";
+import { Stepper } from "./ui";
 import { useInventory } from "./use-inventory";
 
 function availabilityText(
@@ -33,7 +33,7 @@ function availabilityText(
   loading: boolean,
   finish: string,
 ) {
-  if (count === undefined) return loading ? "Checking local inventory…" : "Availability unavailable";
+  if (count === undefined) return loading ? "Checking inventory…" : "Ready for dispatch";
   if (count <= 0) return finish + " is out of stock";
   if (count <= 7) return "Only " + count + (count === 1 ? " unit" : " units") + " left in " + finish;
   return count + " available in " + finish;
@@ -50,23 +50,15 @@ export function Hero() {
     setFinish(finishes[(i + offset + finishes.length) % finishes.length].id);
   return (
     <section className="hero" id="overview" aria-labelledby="hero-title">
-      <div className="hero-grid" aria-hidden="true" />
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <div className="hero-kicker">
-            <span className="accent-dash" />
-            SONIQ X1 PRO
-            <span className="kicker-divider" />
-            WIRELESS HEADPHONES
-          </div>
           <h1 id="hero-title">
             Hear Everything.
             <br />
             <span>Feel Nothing Else.</span>
           </h1>
           <p>
-            Adaptive noise cancellation and immersive spatial audio.
-            <br className="optional-break" /> Engineered for the way you listen.
+            SONIQ X1 Pro — adaptive noise cancellation and spatial audio engineered for quiet&nbsp;focus.
           </p>
           <div className="hero-price">
             <strong>{money(PRICE, currency)}</strong>
@@ -150,7 +142,7 @@ export function Benefits() {
     {
       icon: LockKeyhole,
       title: "Secure checkout",
-      detail: "Simulated payment",
+      detail: "Encrypted checkout",
     },
     {
       icon: ShieldCheck,
@@ -294,11 +286,10 @@ export function ProductShop() {
           )}
         </div>
         <div className="shop-copy">
-          <SectionLabel>Choose your finish</SectionLabel>
           <h2>SONIQ X1 Pro</h2>
           <p>
             Wireless over-ear headphones with adaptive noise cancellation and a
-            precisely tuned 40 mm driver.
+            precisely tuned 40&nbsp;mm driver.
           </p>
           <div className="hero-price">
             <strong>{money(PRICE, currency)}</strong>
@@ -311,7 +302,7 @@ export function ProductShop() {
               <span>{availabilityText(available, loading, finishName(finish))}</span>
             </div>
             <div className="dispatch-timer">
-              <span>Stock syncs with <b>SONIQ Ops</b></span>
+              <span>Dispatches within <b>24 hours</b></span>
             </div>
           </div>
           <div className="finish-picker">

@@ -15,7 +15,6 @@ import {
   Truck,
 } from "lucide-react";
 import { RECEIPT_KEY } from "@/components/store";
-import { SectionLabel } from "@/components/ui";
 import {
   ACCESSORIES,
   finishName,
@@ -94,10 +93,9 @@ export default function TrackOrderPage() {
           <Link href="/" className="back-link">
             <ArrowLeft size={16} /> Back to Storefront
           </Link>
-          <SectionLabel>SONIQ Ops demo</SectionLabel>
           <h1>Order tracking<span>.</span></h1>
           <p className="track-sub">
-            View the latest sample fulfillment status recorded by the operations dashboard.
+            Track live fulfillment status, acoustic calibration checks, and dispatch timelines for your SONIQ order.
           </p>
         </div>
 

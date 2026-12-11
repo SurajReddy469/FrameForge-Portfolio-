@@ -69,7 +69,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [message, setMessage] = useState("");
   const [currency, setCurrencyState] = useState<Currency>("USD");
   const [accessories, setAccessories] = useState<string[]>([]);
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const live = useRef<Cart>(emptyCart);
   useEffect(() => {
@@ -90,8 +90,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           setThemeState(storedTheme);
           document.documentElement.setAttribute("data-theme", storedTheme);
         } else {
-          setThemeState("light");
-          document.documentElement.setAttribute("data-theme", "light");
+          setThemeState("dark");
+          document.documentElement.setAttribute("data-theme", "dark");
         }
       } catch {}
     };

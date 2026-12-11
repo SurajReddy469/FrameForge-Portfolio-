@@ -75,14 +75,15 @@ function productCard(product) {
 function renderHome() {
   const heroProduct = byId.get('velocity-r1');
   const campaignButton = document.querySelector('.hero-button');
+  const labelEl = document.querySelector('.campaign-label');
   if (heroProduct) {
     campaignButton.firstChild.textContent = 'Shop ' + heroProduct.name + ' ';
-    document.querySelector('.campaign-label').lastChild.textContent = heroProduct.name.toUpperCase() + ' COLLECTION';
+    if (labelEl) labelEl.lastChild.textContent = heroProduct.name.toUpperCase() + ' COLLECTION';
   } else {
     delete campaignButton.dataset.product;
     campaignButton.dataset.shopAll = '';
     campaignButton.firstChild.textContent = 'Shop footwear ';
-    document.querySelector('.campaign-label').lastChild.textContent = 'STRIDE FOOTWEAR';
+    if (labelEl) labelEl.lastChild.textContent = 'STRIDE FOOTWEAR';
   }
   $('#featured-grid').innerHTML = products.length ? products.slice(0, 4).map(productCard).join('') : '<p class="note">The collection is being updated. Please check back soon.</p>';
   $('#collection-grid').innerHTML = categories.map(category => `<a class="collection-card" href="#shop/${category.toLowerCase()}"><img loading="lazy" width="724" height="724" src="assets/category-${category.toLowerCase()}.webp" alt=""><span class="collection-caption">${category}<span class="round">${icon('arrow')}</span></span></a>`).join('');

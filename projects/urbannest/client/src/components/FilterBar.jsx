@@ -18,10 +18,10 @@ const FilterBar = ({ filters, setFilters, onReset, cities, propertyTypes }) => {
       {/* Header with Title, Reset, and Mobile Expand Toggle */}
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
-          <SlidersHorizontal className="w-4 h-4 text-emerald-600" />
+          <SlidersHorizontal className="w-4 h-4 text-emerald-700" />
           <span>Filter Listings</span>
           {activeCount > 0 && (
-            <span className="ml-1 px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800">
+            <span className="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">
               {activeCount} active
             </span>
           )}
@@ -30,7 +30,7 @@ const FilterBar = ({ filters, setFilters, onReset, cities, propertyTypes }) => {
         <div className="flex items-center gap-3">
           <button
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-600 font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-emerald-700 font-medium transition cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Reset All</span>
@@ -56,14 +56,14 @@ const FilterBar = ({ filters, setFilters, onReset, cities, propertyTypes }) => {
             Keyword Search
           </label>
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               name="search"
               value={filters.search || ''}
               onChange={handleChange}
               placeholder="Search by title, street, area..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition"
+              className="w-full pl-9 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-600 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700 transition"
             />
           </div>
         </div>

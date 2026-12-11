@@ -6,7 +6,7 @@ import './globals.css';
 import { Header, Footer } from '@/components/Shell';
 export const metadata: Metadata = {
   title: { default: 'TouchTree — Go somewhere. Feel something.', template: '%s · TouchTree' },
-  description: 'Explore an illustrated world atlas of extraordinary fictional stays.',
+  description: 'Explore an illustrated world atlas of extraordinary curated architectural stays.',
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

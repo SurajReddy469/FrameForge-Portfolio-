@@ -1,0 +1,54 @@
+.form { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.field { display: grid; gap: 0.5rem; }
+.field label { font-size: 0.95rem; opacity: 0.88; }
+.field label span { margin-right: 0.6rem; opacity: 0.78; }
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.9rem 0 1rem;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  letter-spacing: -0.01em;
+  transition: border-color 0.4s var(--ease-out);
+}
+.field textarea { resize: vertical; min-height: 7rem; }
+.field input::placeholder,
+.field textarea::placeholder { color: rgba(255, 255, 255, 0.65); }
+.field input:focus,
+.field textarea:focus { border-bottom-color: #fff; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.status,
+.status p { flex: 1 1 14rem; font-size: 0.95rem; line-height: 1.5; opacity: 0.84; text-wrap: pretty; }
+.status a { text-decoration: underline; text-underline-offset: 3px; }
+.error { color: #ff9a9a; }
+.btnGroup { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.copyBtn {
+  min-height: 44px;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+.copyBtn:hover,
+.copyBtn:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}

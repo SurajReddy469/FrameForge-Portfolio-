@@ -149,7 +149,7 @@ export function PatientVisitsDrawer({
                             {apt.passCode}
                           </span>
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                               apt.status === "Cancelled"
                                 ? "bg-[#FEF2F2] text-[#B91C1C]"
                                 : apt.status === "Completed"

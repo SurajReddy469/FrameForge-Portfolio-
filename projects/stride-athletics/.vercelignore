@@ -1,0 +1,3 @@
+.stride-local/
+node_modules/
+dist/.openai/

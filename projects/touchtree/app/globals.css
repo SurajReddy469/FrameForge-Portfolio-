@@ -8,10 +8,10 @@
   --sand: #f5efdf;
   --beige: #d8c7a6;
   --ink: #26251f;
-  --paper: #faf8f1;
-  --light: #fffcf5;
-  --line: #dcd8c9;
-  --body: #5c6157;
+  --paper: #f3f5f0;
+  --light: #ffffff;
+  --line: #d4dad0;
+  --body: #4b5248;
   --serif: 'Fraunces Variable', Georgia, serif;
   --sans: 'Manrope Variable', Arial, sans-serif;
   --gutter: clamp(24px, 4.9vw, 86px);
@@ -83,14 +83,15 @@ h3 {
   font-family: var(--serif);
   font-weight: 475;
   line-height: 1.1;
-  letter-spacing: -0.047em;
+  letter-spacing: -0.025em;
   font-variation-settings:
     'SOFT' 32,
     'WONK' 1;
 }
 h1 em,
 h2 em {
-  font-weight: 420;
+  font-style: normal;
+  font-weight: 480;
 }
 button,
 a,
@@ -120,14 +121,14 @@ input {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #faf8f2;
-  border-bottom: 1px solid #dedbcf;
+  background: #f3f5f0;
+  border-bottom: 1px solid #d4dad0;
   transition:
     background 0.25s,
     box-shadow 0.25s;
 }
 .site-header.scrolled {
-  background: #faf8f1f7;
+  background: #f3f5f0f7;
   box-shadow: 0 3px 12px #283a2510;
 }
 .nav-inner {
@@ -248,30 +249,30 @@ input {
 }
 .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 10px;
-  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 700;
   gap: 10px;
-  color: #946044;
+  color: #6d3d23;
 }
 .atlas-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  letter-spacing: 0.19em;
-  color: #85482c;
-  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #6d3d23;
+  font-size: 12px;
 }
 .atlas-chip svg {
   width: 17px;
   height: 17px;
 }
 .hero h1 {
-  margin: 19px 0 15px;
-  font-size: clamp(63px, 5.37vw, 91px);
+  margin: 0 0 15px;
+  font-size: clamp(60px, 5.2vw, 88px);
   line-height: 0.98;
   font-weight: 480;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
 }
 .hero h1 span {
   display: block;
@@ -425,9 +426,9 @@ input {
   gap: 6px;
   bottom: 15px;
   left: 18%;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 20px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 .map-tools {
@@ -469,8 +470,8 @@ input {
   display: block;
 }
 .map-preview small {
-  font-size: 9px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .map-preview b {
@@ -702,10 +703,10 @@ input {
   left: 14px;
   border-radius: 4px;
   padding: 4px 9px;
-  font-weight: 800;
-  font-size: 9px;
+  font-weight: 700;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.06em;
 }
 .favorite {
   display: grid;
@@ -727,9 +728,9 @@ input {
 .price-tag {
   bottom: 13px;
   right: 13px;
-  font-size: 10px;
+  font-size: 12px;
   border-radius: 5px;
-  padding: 4px 9px;
+  padding: 4px 10px;
 }
 .price-tag b {
   font-size: 14px;
@@ -739,10 +740,10 @@ input {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: #686d61;
+  color: #4f554b;
   margin: 12px 0 5px;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
 }
 .card-meta span {
   gap: 5px;
@@ -936,8 +937,8 @@ footer .brand svg {
   padding: 8px;
 }
 .footer-lead small {
-  color: #bdc6b3;
-  font-size: 10px;
+  color: #cfd6c7;
+  font-size: 12px;
 }
 .footer-bottom {
   border-top: 1px solid #687560;
@@ -948,7 +949,7 @@ footer .brand svg {
 }
 .footer-bottom span,
 .footer-bottom nav {
-  font-size: 11px;
+  font-size: 12px;
 }
 .footer-bottom nav {
   display: flex;
@@ -1709,7 +1710,7 @@ cite {
   .map-hint {
     left: 15px;
     bottom: 10px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .map-tools {
     bottom: 9px;
@@ -1800,18 +1801,18 @@ cite {
     margin-top: 6px;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 12px;
     gap: 7px;
   }
   .atlas-chip {
-    font-size: 9px;
+    font-size: 12px;
   }
   .rule {
     width: 18px;
   }
   .all-link {
-    font-size: 10px;
-    gap: 3px;
+    font-size: 12px;
+    gap: 4px;
     white-space: nowrap;
   }
   .all-link svg {
@@ -1828,8 +1829,8 @@ cite {
   .category-tag {
     top: 9px;
     left: 8px;
-    font-size: 8px;
-    padding: 3px 6px;
+    font-size: 12px;
+    padding: 4px 8px;
   }
   .favorite {
     top: 7px;
@@ -1843,14 +1844,14 @@ cite {
   .price-tag {
     bottom: 7px;
     right: 7px;
-    font-size: 9px;
-    padding: 2px 6px;
+    font-size: 12px;
+    padding: 3px 8px;
   }
   .price-tag b {
     font-size: 12px;
   }
   .card-meta {
-    font-size: 10px;
+    font-size: 12px;
     align-items: flex-start;
     gap: 3px;
     margin: 8px 0 5px;
@@ -1973,7 +1974,7 @@ cite {
     font-size: 26px;
   }
   .applied {
-    font-size: 10px;
+    font-size: 12px;
   }
   .applied span {
     flex-wrap: wrap;
@@ -1986,7 +1987,7 @@ cite {
     font-size: 14px;
   }
   .back-link {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 @media (max-width: 430px) {
@@ -2012,7 +2013,7 @@ cite {
     right: 10px;
   }
   .category-tag {
-    font-size: 9px;
+    font-size: 12px;
     left: 11px;
     top: 12px;
   }
@@ -2128,8 +2129,8 @@ cite {
   background: #fff9eaef;
   line-height: 1.2;
   white-space: nowrap;
-  padding: 3px 7px;
-  font: 700 10px var(--sans);
+  padding: 4px 8px;
+  font: 700 12px var(--sans);
   letter-spacing: 0.015em;
 }
 .pin:after {
@@ -2171,7 +2172,7 @@ cite {
     height: 20px;
   }
   .pin-label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .map-trail {
     opacity: 0.75;
@@ -2433,7 +2434,12 @@ cite {
   border: 0;
   background: transparent;
   font-size: 13px;
+  color: var(--forest);
   outline: none;
+}
+.admin-search input::placeholder {
+  color: #4b5248;
+  opacity: 1;
 }
 .admin-toolbar select {
   border: 1px solid var(--line);
@@ -2456,7 +2462,7 @@ cite {
 .status-pill {
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 .status-pill.live {

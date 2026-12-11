@@ -1,0 +1,4 @@
+1440×900: passed navigation, video preference, carousel, keyboard, list mode, filters, tasting request, gallery, required fields, past dates, invalid phone, confirmation and reset.
+768×1024: passed navigation, video preference, carousel, keyboard, list mode, filters, tasting request, gallery, required fields, past dates, invalid phone, confirmation and reset.
+390×844: passed navigation, video preference, carousel, keyboard, list mode, filters, tasting request, gallery, required fields, past dates, invalid phone, confirmation and reset.
+320×740: passed navigation, video preference, carousel, keyboard, list mode, filters, tasting request, gallery, required fields, past dates, invalid phone, confirmation and reset.

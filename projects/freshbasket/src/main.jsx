@@ -17,14 +17,10 @@ import { Auth, Profile } from "./Account";
 import { Smart, Subscriptions, Recipes } from "./Tools";
 import Info from "./Info";
 import "./style.css";
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-500.css";
-import "@fontsource/inter/latin-600.css";
-import "@fontsource/inter/latin-700.css";
+import "@fontsource/poppins/latin-400.css";
+import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
 import "@fontsource/poppins/latin-700.css";
-import "@fontsource/dm-serif-display/latin-400.css";
-import "@fontsource/dm-serif-display/latin-400-italic.css";
 const Router = import.meta.env.VITE_API_BASE ? BrowserRouter : HashRouter;
 const Admin = lazy(() => import("./Admin"));
 function Loading() {

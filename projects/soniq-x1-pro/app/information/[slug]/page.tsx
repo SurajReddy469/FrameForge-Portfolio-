@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { SectionLabel } from "@/components/ui";
 const pages: Record<string, { title: string; sections: [string, string][] }> = {
   support: {
     title: "Customer support",
@@ -12,11 +11,11 @@ const pages: Record<string, { title: string; sections: [string, string][] }> = {
       ],
       [
         "Charging & care",
-        "For this concept model, use the supplied USB-C cable to charge. Gently wipe the cushions with a soft, dry cloth and store the headphones in their carry case.",
+        "Use the supplied USB-C cable to charge. Gently wipe the cushions with a soft, dry cloth and store the headphones in their carry case.",
       ],
       [
-        "Help with demo orders",
-        "The checkout supports sample addresses and a simulated payment. Enter SONIQ10 in your cart for a 10% demo discount. Your latest receipt remains available in this browser tab.",
+        "Order support & promo codes",
+        "Enter SONIQ10 in your cart for 10% off your order. Your latest order receipt stays accessible in your browser session for instant reference.",
       ],
     ],
   },
@@ -97,13 +96,12 @@ export default async function Info({
       <Link href="/" className="back-link">
         <ArrowLeft size={15} /> Back to SONIQ
       </Link>
-      <SectionLabel>Concept project information</SectionLabel>
       <h1>
         {page.title}
         <span>.</span>
       </h1>
       <p className="route-intro">
-        Sample information for the fictional SONIQ store.
+        Care, fulfillment, and warranty guidance for SONIQ X1 Pro owners.
       </p>
       {page.sections.map(([title, body]) => (
         <section key={title}>

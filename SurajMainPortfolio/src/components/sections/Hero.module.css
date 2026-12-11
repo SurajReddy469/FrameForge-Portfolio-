@@ -1,0 +1,122 @@
+.hero {
+  --fs: clamp(2.5rem, min(14vw, 24svh), 13rem);
+  --pad-b: clamp(24px, 5vh, 56px);
+
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--hero);
+  color: #fff;
+}
+
+/* Portrait: wrapper = parallax, frame = clip reveal, img = scale */
+.portrait {
+  position: absolute;
+  top: clamp(84px, 13vh, 150px);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: clamp(200px, min(30vw, 46svh), 440px);
+  z-index: 1;
+  will-change: transform;
+}
+.frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #474b4f;
+}
+.img { object-fit: cover; }
+
+/* Oversized name */
+.name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--pad-b);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  font-size: var(--fs);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-shadow: 0 2px 24px rgba(28, 29, 32, 0.14);
+  pointer-events: none;
+}
+.row { display: block; will-change: transform; }
+.rowInline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.24em;
+  white-space: nowrap;
+}
+
+/* Overflow mask for text reveal (padding-bottom keeps descenders visible) */
+.mask {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding: 0 0.05em 0.12em 0;
+  margin-bottom: -0.12em;
+}
+.inner { display: block; }
+
+/* Side details */
+.aside {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--fs) * 0.9 + var(--pad-b) + clamp(2.5rem, 8vh, 6rem));
+}
+.left { left: var(--gutter); }
+.right {
+  right: var(--gutter);
+  text-align: right;
+  font-size: clamp(1.1rem, 1.9vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.roleMask { display: block; overflow: hidden; padding-bottom: 0.1em; }
+.roleInner { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge { animation: float 5s ease-in-out infinite; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (max-width: 700px) {
+  .portrait { width: min(58vw, 42svh); }
+}
+
+@media (max-width: 640px) {
+  .left {
+    bottom: calc(var(--fs) * 0.9 + var(--pad-b) + 4.75rem);
+  }
+  .right {
+    bottom: calc(var(--fs) * 0.9 + var(--pad-b) + 1.5rem);
+    font-size: 1rem;
+  }
+  .badge {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.82rem;
+  }
+}

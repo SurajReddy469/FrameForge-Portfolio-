@@ -1,0 +1,23 @@
+.hero {
+  padding: clamp(8rem, 16vw, 13rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--light);
+  color: var(--dark);
+}
+.dark { background: var(--dark); color: #fff; }
+.kicker {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: 0.95rem;
+  opacity: 0.78;
+}
+.title {
+  font-size: clamp(3.25rem, 11vw, 11rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.lg {
+  max-width: 13em;
+  font-size: clamp(2.5rem, 7.6vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}

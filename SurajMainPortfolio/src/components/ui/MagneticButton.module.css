@@ -1,0 +1,41 @@
+.magnet { display: inline-block; will-change: transform; }
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 0.5s var(--ease-out), border-color 0.5s;
+}
+.btn:disabled { opacity: 0.5; pointer-events: none; }
+
+.circle { width: var(--size); height: var(--size); border-radius: 50%; }
+.pill { padding: 1.1rem 2rem; border-radius: 999px; }
+
+.label { position: relative; display: block; will-change: transform; }
+
+/* Colour fill that rises from below on hover */
+.fill {
+  position: absolute;
+  left: -25%;
+  top: 100%;
+  width: 150%;
+  height: 150%;
+  border-radius: 50%;
+  background: var(--fill);
+  z-index: -1;
+  transition: top 0.6s var(--ease-in-out);
+}
+.btn:hover .fill,
+.btn:focus-visible .fill { top: -25%; }
+
+.dark { background: var(--dark); color: #fff; --fill: var(--accent); }
+.accent { background: var(--accent); color: #fff; --fill: #fff; }
+.accent:hover, .accent:focus-visible { color: var(--dark); }
+.outline { background: transparent; color: inherit; border: 1px solid currentColor; --fill: var(--dark); }
+.outline:hover, .outline:focus-visible { color: #fff; border-color: var(--dark); }

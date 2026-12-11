@@ -5,11 +5,11 @@
   --ink: #1c2b20;
   --green: #285e36;
   --leaf: #397e37;
-  --muted: #657066;
+  --muted: #556157;
   --line: #e1e6de;
   --paper: #fff;
   --soft: #f4f7ef;
-  font-family: Inter, Arial, sans-serif;
+  font-family: "DM Sans", Poppins, Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
@@ -102,10 +102,10 @@ h4 {
 }
 h1,
 h2 {
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
 }
 h2 {
-  font-family: Poppins, Inter, sans-serif;
+  font-family: Poppins, "DM Sans", sans-serif;
   font-weight: 600;
   font-size: 27px;
 }
@@ -158,7 +158,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -248,9 +248,9 @@ header {
   gap: 25px;
 }
 .logo {
-  font-family: Poppins, Inter, sans-serif;
+  font-family: Poppins, "DM Sans", sans-serif;
   font-weight: 700;
-  letter-spacing: -1.8px;
+  letter-spacing: -1.6px;
   font-size: 29px;
   gap: 7px;
   color: #244e2c;
@@ -285,7 +285,7 @@ header {
 }
 .location-btn small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 .location-btn b {
@@ -314,9 +314,13 @@ header {
   width: 100%;
   min-width: 0;
   outline: none;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink);
   padding: 0;
+}
+.search input::placeholder {
+  color: #525951;
+  opacity: 1;
 }
 .head-actions {
   gap: 22px;
@@ -332,13 +336,14 @@ header {
 }
 .heart-link em {
   position: absolute;
-  right: -9px;
-  top: -7px;
-  background: #387841;
+  right: -10px;
+  top: -8px;
+  background: #2b6233;
   border-radius: 10px;
   color: #fff;
-  padding: 0 3px;
-  font-size: 9px;
+  padding: 0 5px;
+  font-size: 12px;
+  font-style: normal;
 }
 .cart-btn,
 .btn {
@@ -360,12 +365,12 @@ header {
   padding: 0 13px;
 }
 .cart-btn b {
-  font-size: 10px;
+  font-size: 12px;
   background: #ffffff24;
   border-radius: 4px;
-  min-width: 18px;
+  min-width: 20px;
   text-align: center;
-  padding: 2px;
+  padding: 2px 4px;
 }
 .btn {
   min-height: 41px;
@@ -472,14 +477,14 @@ header {
 .suggest > small {
   display: block;
   padding: 7px 10px;
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
 }
 .suggest a {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 12px;
+  font-size: 13px;
   padding: 6px 8px;
   border-radius: 6px;
 }
@@ -490,7 +495,7 @@ header {
 }
 .suggest a small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
 }
 .suggest b {
   margin-left: auto;
@@ -555,36 +560,38 @@ header {
   align-items: flex-start;
 }
 .eyebrow {
-  color: #3c653d;
-  font-size: 10px;
+  color: #315933;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   gap: 7px;
   text-transform: uppercase;
 }
 .hero .eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
 }
 .hero h1 {
-  font-family: "DM Serif Display", Georgia, serif;
-  line-height: 0.98;
-  font-size: clamp(52px, 4.55vw, 77px);
-  font-weight: 400;
-  letter-spacing: -0.051em;
-  color: #203b28;
-  margin: 12px 0 13px;
+  font-family: Fraunces, Poppins, sans-serif;
+  line-height: 1.02;
+  font-size: clamp(46px, 4.4vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #1c3523;
+  margin: 0 0 13px;
 }
 .hero h1 em {
-  color: #447744;
-  font-weight: 400;
+  color: #2f6633;
+  font-weight: 700;
+  font-style: normal;
   font-family: inherit;
 }
 .hero p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
-  max-width: 370px;
-  color: #4d604d;
+  max-width: 390px;
+  color: #3f5140;
+  text-wrap: pretty;
 }
 .hero-actions {
   display: flex;
@@ -652,10 +659,10 @@ header {
 }
 .stamp text {
   fill: currentColor;
-  font-size: 9.8px;
-  font-family: Inter;
+  font-size: 11px;
+  font-family: "DM Sans", Poppins, sans-serif;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1px;
 }
 .home-section {
   margin-top: 33px;
@@ -707,6 +714,8 @@ header {
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - 7 * 13px) / 8);
   gap: 13px;
+  padding: 4px 10px 6px;
+  scroll-padding-inline: 10px;
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
@@ -795,15 +804,15 @@ header {
   gap: 6px;
   background: #fff2e6;
   border: 1px solid #f5dfcd;
-  color: #ad5c26;
+  color: #8f4412;
   border-radius: 6px;
-  padding: 4px 8px;
-  font-size: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .countdown strong {
-  font-size: 11px;
-  letter-spacing: 0.05em;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
 }
 .product-grid {
@@ -853,12 +862,12 @@ header {
   top: 7px;
   left: 7px;
   background: #e0edd4;
-  border-radius: 4px;
-  padding: 4px 7px;
-  color: #386331;
-  font-size: 9px;
+  border-radius: 5px;
+  padding: 4px 8px;
+  color: #295226;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.035em;
+  letter-spacing: 0.02em;
 }
 .save-product {
   width: 27px;
@@ -881,15 +890,15 @@ header {
   padding: 12px 15px 15px;
 }
 .product-meta {
-  font-size: 10px;
+  font-size: 12px;
   gap: 5px;
   color: var(--muted);
   margin-bottom: 5px;
 }
 .rating {
   gap: 4px;
-  color: #4f7838;
-  font-size: 11px;
+  color: #376128;
+  font-size: 12px;
   font-weight: 650;
 }
 .rating svg {
@@ -916,7 +925,7 @@ header {
 .pfoot del,
 .detail-price del {
   font-size: 12px;
-  color: #8b9289;
+  color: #596158;
   margin-left: 3px;
   font-weight: 400;
 }
@@ -969,11 +978,15 @@ header {
   margin-top: 38px;
 }
 .weekly-band h2 {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-weight: 400;
-  font-size: 39px;
-  letter-spacing: -0.035em;
-  margin: 10px 0;
+  font-family: Fraunces, Poppins, sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+}
+.weekly-band p {
+  max-width: 520px;
+  text-wrap: pretty;
 }
 .weekly-band img {
   position: absolute;
@@ -1007,6 +1020,7 @@ header {
 }
 .benefits p {
   font-size: 13px;
+  text-wrap: pretty;
 }
 .stars {
   color: #c08628;
@@ -1014,8 +1028,8 @@ header {
   font-size: 13px;
 }
 .benefits blockquote {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: 20px;
+  font-family: Fraunces, Poppins, sans-serif;
+  font-size: 19px;
   margin: 10px 0 14px;
 }
 .benefits b {
@@ -1070,8 +1084,13 @@ footer {
   min-width: 0;
   border: 0;
   background: none;
-  font-size: 12px;
+  font-size: 13px;
   padding: 10px;
+  color: var(--ink);
+}
+.newsletter input::placeholder {
+  color: #525951;
+  opacity: 1;
 }
 .newsletter button {
   background: var(--green);
@@ -1083,7 +1102,7 @@ footer {
   border-top: 1px solid #dbe3d5;
   padding-top: 15px;
   margin-top: 28px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .footnote > div {
@@ -1188,8 +1207,8 @@ footer {
 .crumbs {
   display: flex;
   align-items: center;
-  color: #6d776b;
-  font-size: 11px;
+  color: #556157;
+  font-size: 12px;
   gap: 6px;
   margin-bottom: 19px;
 }
@@ -1269,7 +1288,7 @@ footer {
 }
 .filter label span {
   display: inline;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--green);
 }
 .filter input[type="range"] {
@@ -1503,7 +1522,7 @@ textarea {
 .order-lines small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 4px;
 }
 .icon-btn {
@@ -1568,7 +1587,7 @@ textarea {
   border-radius: 7px;
 }
 .pay-option small {
-  font-size: 10px;
+  font-size: 12px;
   margin-left: auto;
 }
 .order-box {
@@ -1584,8 +1603,8 @@ textarea {
   gap: 5px;
 }
 .timeline > div {
-  font-size: 11px;
-  color: #85917e;
+  font-size: 12px;
+  color: #596158;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -1628,11 +1647,11 @@ textarea {
 }
 .pill {
   display: inline-block;
-  font-size: 10px;
+  font-size: 12px;
   border-radius: 20px;
   background: #eef4e7;
   color: var(--green);
-  padding: 4px 8px;
+  padding: 4px 10px;
 }
 .history-card h3 {
   margin: 8px 0;
@@ -1855,7 +1874,7 @@ details p {
 }
 .chart small,
 .chart b {
-  font-size: 9px;
+  font-size: 12px;
 }
 .admin-row,
 .admin-record {
@@ -1948,7 +1967,7 @@ details p {
     padding-inline: 3px;
   }
   .cat-card b {
-    font-size: 11px;
+    font-size: 12px;
   }
   .hero {
     height: 306px;
@@ -2009,7 +2028,7 @@ details p {
   }
   .navrow {
     gap: 16px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .navrow > a,
   .navrow button {
@@ -2040,7 +2059,7 @@ details p {
   }
   .hero-actions .btn {
     padding: 8px 11px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .stamp {
     width: 60px;
@@ -2059,14 +2078,14 @@ details p {
     height: 123px;
   }
   .discount {
-    font-size: 8px;
-    padding: 3px 4px;
+    font-size: 12px;
+    padding: 3px 6px;
   }
   .pfoot b {
     font-size: 14px;
   }
   .pfoot del {
-    font-size: 10px;
+    font-size: 12px;
   }
   .add {
     padding: 0 7px;
@@ -2099,9 +2118,10 @@ details p {
     width: 92%;
   }
   .announcement {
-    font-size: 9px;
-    height: 26px;
-    min-height: 26px;
+    font-size: 12px;
+    height: auto;
+    min-height: 28px;
+    padding: 4px 8px;
     gap: 5px;
   }
   .announcement svg {
@@ -2144,10 +2164,10 @@ details p {
     gap: 4px;
   }
   .location-btn small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .location-btn b {
-    font-size: 10px;
+    font-size: 12px;
   }
   .search {
     grid-column: 1/-1;
@@ -2157,7 +2177,7 @@ details p {
     border-radius: 7px;
   }
   .search input {
-    font-size: 11px;
+    font-size: 12px;
   }
   .search > svg {
     width: 16px;
@@ -2175,21 +2195,21 @@ details p {
     height: 31px;
     padding: 0 8px;
     gap: 4px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .cart-btn svg {
     width: 14px;
   }
   .cart-btn b {
-    min-width: 15px;
-    font-size: 9px;
+    min-width: 17px;
+    font-size: 12px;
   }
   .navrow {
     overflow: visible;
     position: relative;
     height: 34px;
     gap: 14px;
-    font-size: 10px;
+    font-size: 12px;
     justify-content: space-between;
   }
   .navrow .category-trigger svg:last-child,
@@ -2223,18 +2243,18 @@ details p {
     justify-content: flex-start;
   }
   .hero .eyebrow {
-    font-size: 8px;
+    font-size: 12px;
     gap: 5px;
   }
   .hero h1 {
     font-size: clamp(42px, 9.7vw, 59px);
-    margin: 8px 0 8px;
-    line-height: 0.98;
+    margin: 0 0 8px;
+    line-height: 1.02;
   }
   .hero p {
-    font-size: 11px;
-    max-width: 215px;
-    line-height: 1.4;
+    font-size: 12px;
+    max-width: 245px;
+    line-height: 1.45;
   }
   .hero-photo {
     height: 62%;
@@ -2264,7 +2284,7 @@ details p {
     margin-top: 12px;
   }
   .hero-actions .btn {
-    font-size: 10px;
+    font-size: 12px;
     min-height: 31px;
     padding: 6px 9px;
     border-radius: 6px;
@@ -2308,7 +2328,7 @@ details p {
   }
   .view-all,
   .text-button {
-    font-size: 11px;
+    font-size: 12px;
     gap: 4px;
   }
   .view-all svg {
@@ -2330,13 +2350,13 @@ details p {
     height: 52px;
   }
   .cat-card b {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
   .countdown {
-    font-size: 8px;
-    padding: 2px 4px;
+    font-size: 12px;
+    padding: 2px 6px;
     gap: 3px;
     border-radius: 4px;
   }
@@ -2344,7 +2364,7 @@ details p {
     display: none;
   }
   .countdown strong {
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: 0;
   }
   .countdown svg {
@@ -2368,7 +2388,7 @@ details p {
     font-size: 12px;
   }
   .unit {
-    font-size: 10px;
+    font-size: 12px;
     margin: 3px 0 9px;
   }
   .save-product {
@@ -2379,10 +2399,10 @@ details p {
     width: 13px;
   }
   .product-meta {
-    font-size: 9px;
+    font-size: 12px;
   }
   .rating {
-    font-size: 10px;
+    font-size: 12px;
   }
   .discount {
     top: 5px;
@@ -2400,7 +2420,7 @@ details p {
     max-width: 64%;
   }
   .weekly-band .btn {
-    font-size: 11px;
+    font-size: 12px;
     min-height: 32px;
   }
   .weekly-band img {
@@ -2450,8 +2470,8 @@ details p {
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    font-size: 9px;
-    color: #697469;
+    font-size: 12px;
+    color: #556157;
     min-width: 42px;
   }
   .mobilebar a.active {
@@ -2534,7 +2554,7 @@ details p {
   }
   .cart-row {
     gap: 5px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .cart-row img {
     width: 40px;
@@ -2567,10 +2587,10 @@ details p {
     font-size: 16px;
   }
   .recipe-card p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .recipe-card .eyebrow {
-    font-size: 8px;
+    font-size: 12px;
   }
   .plan-card > div:first-child {
     height: 113px;
@@ -2581,7 +2601,7 @@ details p {
   .tabs button,
   .admin-tabs button {
     padding: 6px 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .soft-panel {
     padding: 17px;

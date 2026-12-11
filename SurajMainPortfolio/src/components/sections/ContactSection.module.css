@@ -1,0 +1,58 @@
+.contact {
+  padding: clamp(7rem, 14vw, 12rem) var(--gutter) clamp(4rem, 7vw, 6rem);
+  background: var(--dark);
+  color: #fff;
+}
+.heading {
+  font-size: clamp(3.25rem, 12.5vw, 13rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.line { display: block; }
+
+.divider {
+  position: relative;
+  margin: clamp(3rem, 7vw, 6rem) 0 calc(95px + 2.5rem);
+}
+.rule {
+  display: block;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.btn {
+  position: absolute;
+  top: 0;
+  right: clamp(0rem, 6vw, 6rem);
+  transform: translateY(-50%);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+.email { font-size: clamp(1.25rem, 2.4vw, 2rem); letter-spacing: -0.02em; }
+.socials { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; font-size: 1rem; }
+
+/* Underline that draws in on hover */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 0.15em;
+  transition: background-size 0.5s var(--ease-out);
+}
+.link:hover,
+.link:focus-visible { background-size: 100% 1px; }
+
+@media (max-width: 640px) {
+  .divider {
+    margin: 5.75rem 0 4.5rem;
+  }
+  .btn {
+    right: 0;
+    transform: translateY(-50%) scale(0.76);
+    transform-origin: center right;
+  }
+}

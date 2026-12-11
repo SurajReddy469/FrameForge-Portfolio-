@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Exhibition — 14 Curated Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-copy">
+        <h1>Selected Portfolio Exhibition</h1>
+        <p class="lead">
+          14 hand-picked builds staged for visual review prior to wiring into SurajMainPortfolio.
+        </p>
+      </div>
+
+      <div class="masthead-tools">
+        <div class="stat-pill" id="approval-summary">14 / 14 Shortlisted</div>
+        <button type="button" id="inspect-first-btn" class="primary-btn">
+          Start Walkthrough
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="filter-strip" aria-label="Curated project filters">
+      <div id="category-filters" class="filter-group"></div>
+      <label class="search-wrap" for="filter-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="filter-search" type="search" placeholder="Filter 14 projects..." autocomplete="off" />
+      </label>
+    </nav>
+  </header>
+
+  <main class="gallery-shell">
+    <div id="project-grid" class="project-grid"></div>
+    <div id="empty-notice" class="empty-notice" hidden>
+      <p>No selected projects match your search.</p>
+      <button type="button" id="clear-search-btn" class="secondary-btn">Show all 14</button>
+    </div>
+  </main>
+
+  <div id="stage-modal" class="stage-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-bar">
+      <div class="modal-identity">
+        <button type="button" id="prev-project-btn" class="icon-btn" aria-label="Previous project">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+        <span id="modal-position" class="mono-pill">1 of 14</span>
+        <button type="button" id="next-project-btn" class="icon-btn" aria-label="Next project">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+        <div class="modal-titles">
+          <h2 id="modal-title">Project Title</h2>
+          <span id="modal-url-readout" class="mono-url">http://localhost:4008/</span>
+        </div>
+      </div>
+
+      <div class="modal-controls">
+        <div id="modal-route-switch" class="segmented" hidden>
+          <button type="button" class="seg-btn is-active" data-route="main">Live Site</button>
+          <button type="button" class="seg-btn" data-route="admin">Admin View</button>
+        </div>
+
+        <div id="modal-viewport-switch" class="segmented" role="group" aria-label="Device viewport">
+          <button type="button" class="seg-btn is-active" data-width="100%">Desktop</button>
+          <button type="button" class="seg-btn" data-width="768px">Tablet</button>
+          <button type="button" class="seg-btn" data-width="390px">Mobile</button>
+        </div>
+
+        <button type="button" id="modal-approve-btn" class="secondary-btn">Shortlisted</button>
+
+        <a id="modal-open-link" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer">
+          Open Tab
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="Close inspector">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-canvas">
+      <iframe id="modal-iframe" title="Project exhibition preview"></iframe>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

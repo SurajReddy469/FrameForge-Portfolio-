@@ -848,14 +848,14 @@ function showToast(title, message = "", type = "success") {
   toast.className = "toast";
 
   let iconSvg = type === "success" 
-    ? `<svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
-    : `<svg class="w-5 h-5 text-rose-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+    ? `<svg class="w-5 h-5 text-emerald-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
+    : `<svg class="w-5 h-5 text-rose-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
 
   toast.innerHTML = `
     ${iconSvg}
     <div class="flex flex-col">
       <span class="text-xs font-bold text-slate-900">${title}</span>
-      ${message ? `<span class="text-[11px] text-slate-500 font-normal mt-0.5">${message}</span>` : ""}
+      ${message ? `<span class="text-xs text-slate-600 font-normal mt-0.5">${message}</span>` : ""}
     </div>
   `;
 
@@ -885,10 +885,10 @@ function startSocialProof() {
         </div>
         <div class="flex-1 min-w-0 text-left">
           <p class="text-xs font-bold text-slate-900 truncate">${item.name} (${item.city})</p>
-          <p class="text-[11px] text-slate-500 truncate">Bought ${item.product}</p>
-          <span class="text-[10px] font-semibold text-emerald-600">${item.time} • Verified Order</span>
+          <p class="text-xs text-slate-600 truncate">Bought ${item.product}</p>
+          <span class="text-xs font-semibold text-emerald-700">${item.time} • Verified Order</span>
         </div>
-        <button onclick="document.getElementById('social-proof-toast').classList.remove('show')" class="text-slate-400 hover:text-slate-600 text-xs p-1">✕</button>
+        <button onclick="document.getElementById('social-proof-toast').classList.remove('show')" class="text-slate-600 hover:text-slate-600 text-xs p-1">✕</button>
       </div>
     `;
 
@@ -916,10 +916,10 @@ function renderProducts() {
   if (filtered.length === 0) {
     container.innerHTML = `
       <div class="col-span-full py-16 text-center bg-white rounded-2xl border border-slate-200">
-        <svg class="w-16 h-16 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <svg class="w-16 h-16 text-slate-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <h3 class="text-lg font-bold text-slate-800">No Matching Electronics Found</h3>
-        <p class="text-sm text-slate-500 mt-1">Try another search keyword or select an active category tab.</p>
-        <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-teal-600 text-white rounded-lg text-xs font-bold hover:bg-teal-700 transition">Show All Flash Deals</button>
+        <p class="text-sm text-slate-600 mt-1">Try another search keyword or select an active category tab.</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-teal-700 text-white rounded-lg text-xs font-bold hover:bg-teal-700 transition">Show All Flash Deals</button>
       </div>
     `;
     return;
@@ -935,19 +935,19 @@ function renderProducts() {
       <div class="estore-card p-4 sm:p-5 flex flex-col justify-between group relative overflow-hidden" data-id="${p.id}">
         <!-- Top Ribbon -->
         <div class="flex items-center justify-between mb-3">
-          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-rose-50 text-rose-600 border border-rose-200">
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wide bg-rose-50 text-rose-700 border border-rose-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-700 "></span>
             ${p.badge}
           </span>
           
           <!-- Compare & Wishlist -->
           <div class="flex items-center gap-2">
-            <label class="flex items-center gap-1 cursor-pointer text-[11px] font-semibold text-slate-500 hover:text-slate-800 select-none">
-              <input type="checkbox" ${isCompared ? 'checked' : ''} onchange="toggleCompare('${p.id}')" class="rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+            <label class="flex items-center gap-1 cursor-pointer text-xs font-semibold text-slate-600 hover:text-slate-800 select-none">
+              <input type="checkbox" ${isCompared ? 'checked' : ''} onchange="toggleCompare('${p.id}')" class="rounded border-slate-300 text-teal-700 focus:ring-teal-500">
               <span>Compare</span>
             </label>
-            <button onclick="toggleWishlist('${p.id}')" class="p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-500 transition" aria-label="Save ${p.title}">
-              <svg class="w-4 h-4 ${getWishlist().includes(p.id) ? 'fill-rose-500 text-rose-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <button onclick="toggleWishlist('${p.id}')" class="p-1 rounded-lg hover:bg-rose-50 text-slate-600 hover:text-rose-700 transition" aria-label="Save ${p.title}">
+              <svg class="w-4 h-4 ${getWishlist().includes(p.id) ? 'fill-rose-700 text-rose-700' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
             </button>
           </div>
         </div>
@@ -963,7 +963,7 @@ function renderProducts() {
           />
           <button 
             onclick="openQuickView('${p.id}')"
-            class="absolute bottom-3 inset-x-4 bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 text-xs font-bold py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-md hover:bg-teal-600 hover:text-white hover:border-teal-600 flex items-center justify-center gap-1.5"
+            class="absolute bottom-3 inset-x-4 bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 text-xs font-bold py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-md hover:bg-teal-700 hover:text-white hover:border-teal-700 flex items-center justify-center gap-1.5"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             Quick Specs & Variants
@@ -973,10 +973,10 @@ function renderProducts() {
         <!-- Title & Rating -->
         <div>
           <div class="flex items-center gap-1.5 mb-1.5">
-            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
               ${p.rating} ★
             </span>
-            <span class="text-[11px] text-slate-400">(${p.reviewCount.toLocaleString()} ratings)</span>
+            <span class="text-xs text-slate-600">(${p.reviewCount.toLocaleString()} ratings)</span>
           </div>
           <h3 class="text-sm font-bold text-slate-900 line-clamp-2 hover:text-teal-700 transition cursor-pointer mb-2" onclick="openQuickView('${p.id}')">
             ${p.title}
@@ -987,28 +987,28 @@ function renderProducts() {
         <div class="pt-2 border-t border-slate-100">
           <div class="flex items-baseline gap-2">
             <span class="text-xl font-extrabold text-slate-900 font-mono tracking-tight">${formatINR(p.flashPrice)}</span>
-            <span class="text-xs text-slate-400 line-through font-mono">${formatINR(p.mrp)}</span>
+            <span class="text-xs text-slate-600 line-through font-mono">${formatINR(p.mrp)}</span>
           </div>
-          <div class="text-[11px] font-semibold text-emerald-600 mt-0.5">
+          <div class="text-xs font-semibold text-emerald-700 mt-0.5">
             Save ${formatINR(savings)} (${p.discountPercent}% Off)
           </div>
 
           <!-- Bank Offer Tag -->
           <div class="mt-2.5 p-2 rounded-lg bg-teal-50/70 border border-teal-100 flex items-start gap-1.5">
             <svg class="w-3.5 h-3.5 text-teal-700 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-            <div class="text-[11px] text-teal-900 font-medium leading-tight line-clamp-1">
+            <div class="text-xs text-teal-900 font-medium leading-relaxed line-clamp-1">
               ${p.bankOffer}
             </div>
           </div>
 
           <!-- Stock Progress -->
           <div class="mt-3">
-            <div class="flex items-center justify-between text-[11px] mb-1">
-              <span class="font-bold text-rose-600">${claimedPct}% Claimed</span>
-              <span class="text-slate-400 font-medium">Only ${remainingUnits} units left</span>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-bold text-rose-700">${claimedPct}% Claimed</span>
+              <span class="text-slate-600 font-medium">Only ${remainingUnits} units left</span>
             </div>
             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full stock-shimmer" style="width: ${claimedPct}%"></div>
+              <div class="h-full bg-gradient-to-r from-rose-700 to-amber-500 rounded-full stock-shimmer" style="width: ${claimedPct}%"></div>
             </div>
           </div>
 
@@ -1023,7 +1023,7 @@ function renderProducts() {
             </button>
             <button 
               onclick="buyNow('${p.id}')" 
-              class="w-full py-2.5 px-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-extrabold transition shadow-sm hover:shadow-teal-600/20 active:scale-95 flex items-center justify-center gap-1"
+              class="w-full py-2.5 px-2 bg-teal-700 hover:bg-teal-700 text-white rounded-lg text-xs font-extrabold transition shadow-sm hover:shadow-teal-700/20 active:scale-95 flex items-center justify-center gap-1"
             >
               ⚡ Buy Now
             </button>
@@ -1085,9 +1085,9 @@ function openCompareModal() {
       <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
         <div>
           <h3 class="text-lg font-black text-slate-900">Side-by-Side Product Comparison</h3>
-          <p class="text-xs text-slate-500">Benchmark specs, pricing, and warranty across your shortlisted devices</p>
+          <p class="text-xs text-slate-600">Benchmark specs, pricing, and warranty across your shortlisted devices</p>
         </div>
-        <button onclick="clearCompare(); closeCompareModal();" class="text-xs font-bold text-rose-600 hover:underline">
+        <button onclick="clearCompare(); closeCompareModal();" class="text-xs font-bold text-rose-700 hover:underline">
           Clear Comparison
         </button>
       </div>
@@ -1099,16 +1099,16 @@ function openCompareModal() {
             <h4 class="text-xs font-bold text-slate-900 line-clamp-2 mb-2">${item.title}</h4>
             <div class="text-base font-extrabold text-slate-900 font-mono mb-3">${formatINR(item.flashPrice)}</div>
             
-            <div class="space-y-2 text-[11px] border-t border-slate-200 pt-3">
+            <div class="space-y-2 text-xs border-t border-slate-200 pt-3">
               ${Object.entries(item.specs).map(([k, v]) => `
                 <div>
-                  <span class="text-slate-400 block">${k}</span>
+                  <span class="text-slate-600 block">${k}</span>
                   <span class="font-bold text-slate-800">${v}</span>
                 </div>
               `).join("")}
             </div>
 
-            <button onclick="addToCart('${item.id}'); closeCompareModal();" class="w-full mt-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg text-xs transition">
+            <button onclick="addToCart('${item.id}'); closeCompareModal();" class="w-full mt-4 py-2 bg-teal-700 hover:bg-teal-700 text-white font-bold rounded-lg text-xs transition">
               Add to Bag
             </button>
           </div>
@@ -1283,10 +1283,10 @@ function updateCartUI() {
 
   if (cart.length === 0) {
     itemsContainer.innerHTML = `
-      <div class="py-16 text-center text-slate-400">
+      <div class="py-16 text-center text-slate-600">
         <svg class="w-16 h-16 mx-auto mb-3 stroke-[1.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
         <p class="text-sm font-semibold text-slate-600">Your bag is currently empty</p>
-        <p class="text-xs text-slate-400 mt-1">Claim lightning deals before the timer strikes zero!</p>
+        <p class="text-xs text-slate-600 mt-1">Claim lightning deals before the timer strikes zero!</p>
       </div>
     `;
     if (subtotalEl) subtotalEl.textContent = formatINR(0);
@@ -1315,7 +1315,7 @@ function updateCartUI() {
           <h4 class="text-xs font-bold text-slate-900 truncate">${item.title}</h4>
           <div class="flex items-center gap-2 mt-1">
             <span class="text-sm font-mono font-bold text-slate-900">${formatINR(item.flashPrice)}</span>
-            <span class="text-[11px] text-slate-400 line-through">${formatINR(item.mrp)}</span>
+            <span class="text-xs text-slate-600 line-through">${formatINR(item.mrp)}</span>
           </div>
           <div class="flex items-center gap-2 mt-2">
             <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
@@ -1323,7 +1323,7 @@ function updateCartUI() {
               <span class="px-2.5 py-0.5 text-xs font-mono font-bold text-slate-800">${item.quantity}</span>
               <button onclick="updateQuantity('${item.id}', 1)" class="px-2 py-0.5 text-xs font-bold text-slate-600 hover:bg-slate-200 transition">+</button>
             </div>
-            <button onclick="removeFromCart('${item.id}')" class="text-[11px] text-rose-500 hover:text-rose-700 font-semibold transition ml-auto">
+            <button onclick="removeFromCart('${item.id}')" class="text-xs text-rose-700 hover:text-rose-700 font-semibold transition ml-auto">
               Remove
             </button>
           </div>
@@ -1334,10 +1334,10 @@ function updateCartUI() {
     <!-- Estore Care+ Warranty Addon Card -->
     <div class="mt-4 p-3.5 bg-teal-50/60 border border-teal-200 rounded-xl">
       <div class="flex items-start gap-3">
-        <input type="checkbox" id="estorecare-checkbox" ${addEstoreCare ? 'checked' : ''} onchange="toggleEstoreCare()" class="mt-1 rounded border-teal-400 text-teal-600 focus:ring-teal-500 w-4 h-4 cursor-pointer">
+        <input type="checkbox" id="estorecare-checkbox" ${addEstoreCare ? 'checked' : ''} onchange="toggleEstoreCare()" class="mt-1 rounded border-teal-400 text-teal-700 focus:ring-teal-500 w-4 h-4 cursor-pointer">
         <label for="estorecare-checkbox" class="text-xs cursor-pointer select-none">
           <span class="font-bold text-teal-950 block">Add 1-Year Estore Care+ Extended Warranty</span>
-          <span class="text-[11px] text-teal-700 block mt-0.5">100% cashless repairs, genuine brand parts & free pickup (+₹2,499)</span>
+          <span class="text-xs text-teal-700 block mt-0.5">100% cashless repairs, genuine brand parts & free pickup (+₹2,499)</span>
         </label>
       </div>
     </div>
@@ -1431,7 +1431,7 @@ function renderQuickViewModalContent(product) {
         ${product.gallery && product.gallery.length > 1 ? `
           <div class="flex gap-2 mt-4">
             ${product.gallery.map((img, i) => `
-              <button onclick="document.getElementById('qv-main-image').src='${img}'" class="w-12 h-12 rounded-lg border border-slate-200 overflow-hidden hover:border-teal-600 transition">
+              <button onclick="document.getElementById('qv-main-image').src='${img}'" class="w-12 h-12 rounded-lg border border-slate-200 overflow-hidden hover:border-teal-700 transition">
                 <img src="${img}" class="w-full h-full object-cover" />
               </button>
             `).join("")}
@@ -1460,18 +1460,18 @@ function renderQuickViewModalContent(product) {
             </span>
           </div>
 
-          <h2 class="text-lg font-bold text-slate-900 leading-snug mb-2">${product.title}</h2>
+          <h2 class="text-lg font-bold text-slate-900 leading-relaxed mb-2">${product.title}</h2>
           <p class="text-xs text-slate-600 mb-4 leading-relaxed">${product.overview}</p>
 
           <!-- Storage / Configuration Selector -->
           ${product.variants && product.variants.length > 1 ? `
             <div class="mb-4">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">Select Configuration</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Select Configuration</label>
               <div class="flex flex-wrap gap-2">
                 ${product.variants.map((v, i) => `
                   <button 
                     onclick="selectVariant(${i})"
-                    class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${selectedVariantIndex === i ? 'border-teal-600 bg-teal-50 text-teal-900' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${selectedVariantIndex === i ? 'border-teal-700 bg-teal-50 text-teal-900' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}"
                   >
                     ${v.name || v.label}
                   </button>
@@ -1483,10 +1483,10 @@ function renderQuickViewModalContent(product) {
           <!-- Color Swatches -->
           ${product.colors ? `
             <div class="mb-4">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Color Options</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Color Options</label>
               <div class="flex items-center gap-2">
                 ${product.colors.map(c => `
-                  <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-700 rounded-md border border-slate-200">${c}</span>
+                  <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md border border-slate-200">${c}</span>
                 `).join("")}
               </div>
             </div>
@@ -1496,14 +1496,14 @@ function renderQuickViewModalContent(product) {
           <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 mb-4">
             <div class="flex items-baseline gap-3">
               <span class="text-2xl font-extrabold text-slate-900 font-mono">${formatINR(activePrice)}</span>
-              <span class="text-sm text-slate-400 line-through font-mono">${formatINR(activeMrp)}</span>
-              <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">SAVE ${product.discountPercent}%</span>
+              <span class="text-sm text-slate-600 line-through font-mono">${formatINR(activeMrp)}</span>
+              <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">SAVE ${product.discountPercent}%</span>
             </div>
-            <div class="text-xs text-emerald-600 font-semibold mt-1">
+            <div class="text-xs text-emerald-700 font-semibold mt-1">
               You Save ${formatINR(savings)} + ${product.bankOffer}
             </div>
-            <div class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1">
-              <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="text-xs text-slate-600 mt-1.5 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               ${product.emiText}
             </div>
           </div>
@@ -1513,7 +1513,7 @@ function renderQuickViewModalContent(product) {
             <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider mb-2">Technical Specifications</h4>
             ${Object.entries(product.specs).map(([key, val]) => `
               <div class="flex justify-between py-1 border-b border-slate-100">
-                <span class="text-slate-500 font-medium">${key}</span>
+                <span class="text-slate-600 font-medium">${key}</span>
                 <span class="text-slate-900 font-bold text-right">${val}</span>
               </div>
             `).join("")}
@@ -1522,7 +1522,7 @@ function renderQuickViewModalContent(product) {
           <!-- Customer Review Highlight -->
           ${product.reviews && product.reviews.length > 0 ? `
             <div class="p-3 bg-white border border-slate-200 rounded-xl mb-4">
-              <div class="flex items-center justify-between text-[11px] mb-1">
+              <div class="flex items-center justify-between text-xs mb-1">
                 <span class="font-bold text-slate-900">${product.reviews[0].author} (${product.reviews[0].city})</span>
                 <span class="text-amber-500 font-bold">${product.reviews[0].rating} ★ Verified Buyer</span>
               </div>
@@ -1541,7 +1541,7 @@ function renderQuickViewModalContent(product) {
           </button>
           <button 
             onclick="closeQuickView(); buyNow('${product.id}');"
-            class="w-full py-3 bg-teal-600 hover:bg-teal-700 text-white font-extrabold rounded-xl text-xs transition shadow-md shadow-teal-600/20"
+            class="w-full py-3 bg-teal-700 hover:bg-teal-700 text-white font-extrabold rounded-xl text-xs transition shadow-md shadow-teal-700/20"
           >
             ⚡ Express Buy Now
           </button>
@@ -1666,7 +1666,7 @@ function openReceipt(order) {
 
   content.innerHTML = `
     <div class="text-center p-6 sm:p-8">
-      <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 mx-auto flex items-center justify-center mb-4">
+      <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mx-auto flex items-center justify-center mb-4">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
       </div>
 
@@ -1674,30 +1674,30 @@ function openReceipt(order) {
         Flash Order Confirmed
       </span>
       <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Thank You, ${order.customerName}!</h2>
-      <p class="text-xs text-slate-500 mb-6">Your electronics order is being packed at Estore Express Fulfillment Center.</p>
+      <p class="text-xs text-slate-600 mb-6">Your electronics order is being packed at Estore Express Fulfillment Center.</p>
 
       <!-- Live Order Stepper Timeline -->
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-left">
-        <div class="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-3">Live Order Tracking</div>
+        <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Live Order Tracking</div>
         <div class="flex items-center justify-between text-xs relative">
           <div class="flex flex-col items-center">
-            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">✓</span>
-            <span class="text-[10px] font-bold text-slate-800 mt-1">Placed</span>
+            <span class="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold">✓</span>
+            <span class="text-xs font-bold text-slate-800 mt-1">Placed</span>
           </div>
-          <div class="flex-1 h-0.5 bg-emerald-500 mx-2"></div>
+          <div class="flex-1 h-0.5 bg-emerald-700 mx-2"></div>
           <div class="flex flex-col items-center">
-            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold animate-pulse">✓</span>
-            <span class="text-[10px] font-bold text-emerald-700 mt-1">Packing</span>
+            <span class="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold ">✓</span>
+            <span class="text-xs font-bold text-emerald-700 mt-1">Packing</span>
           </div>
           <div class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
           <div class="flex flex-col items-center opacity-40">
-            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px] font-bold">3</span>
-            <span class="text-[10px] font-medium text-slate-600 mt-1">Dispatched</span>
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold">3</span>
+            <span class="text-xs font-medium text-slate-600 mt-1">Dispatched</span>
           </div>
           <div class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
           <div class="flex flex-col items-center opacity-40">
-            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px] font-bold">4</span>
-            <span class="text-[10px] font-medium text-slate-600 mt-1">Delivery</span>
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold">4</span>
+            <span class="text-xs font-medium text-slate-600 mt-1">Delivery</span>
           </div>
         </div>
       </div>
@@ -1705,24 +1705,24 @@ function openReceipt(order) {
       <!-- Receipt Box -->
       <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-left text-xs mb-6 font-mono space-y-1.5">
         <div class="flex justify-between py-1 border-b border-slate-200">
-          <span class="text-slate-500">Order ID:</span>
+          <span class="text-slate-600">Order ID:</span>
           <span class="font-bold text-slate-900">${order.ref}</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-200">
-          <span class="text-slate-500">Courier Tracking:</span>
+          <span class="text-slate-600">Courier Tracking:</span>
           <span class="font-bold text-teal-700">BLUEDART-ES-${Math.floor(100000 + Math.random() * 900000)}</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-200">
-          <span class="text-slate-500">Express Delivery:</span>
+          <span class="text-slate-600">Express Delivery:</span>
           <span class="font-bold text-slate-800">Tomorrow by 2:00 PM (PIN ${order.pincode})</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-200">
-          <span class="text-slate-500">Dispatched From:</span>
+          <span class="text-slate-600">Dispatched From:</span>
           <span class="font-bold text-slate-800">${order.storeHub}</span>
         </div>
         <div class="flex justify-between py-1">
-          <span class="text-slate-500">Paid Amount:</span>
-          <span class="font-bold text-emerald-600">${order.total} (${order.paymentMethod})</span>
+          <span class="text-slate-600">Paid Amount:</span>
+          <span class="font-bold text-emerald-700">${order.total} (${order.paymentMethod})</span>
         </div>
       </div>
 
@@ -1769,18 +1769,18 @@ function setupSearch() {
       ).slice(0, 4);
 
       dropdown.innerHTML = `
-        <div class="p-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">Matching Flash Deals</div>
+        <div class="p-2 text-xs font-bold uppercase tracking-wider text-slate-600 border-b border-slate-100">Matching Flash Deals</div>
         ${matches.length > 0 ? matches.map(m => `
           <div onclick="openQuickView('${m.id}'); dropdown.classList.add('hidden');" class="p-2.5 hover:bg-slate-50 rounded-lg flex items-center gap-3 cursor-pointer transition">
             <img src="${m.image}" class="w-8 h-8 object-cover rounded bg-slate-100" />
             <div class="flex-1 min-w-0">
               <p class="text-xs font-bold text-slate-900 truncate">${m.title}</p>
-              <span class="text-[11px] font-mono font-bold text-teal-700">${formatINR(m.flashPrice)}</span>
-              <span class="text-[10px] text-slate-400 line-through ml-1">${formatINR(m.mrp)}</span>
+              <span class="text-xs font-mono font-bold text-teal-700">${formatINR(m.flashPrice)}</span>
+              <span class="text-xs text-slate-600 line-through ml-1">${formatINR(m.mrp)}</span>
             </div>
-            <span class="text-[10px] font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded">SAVE ${m.discountPercent}%</span>
+            <span class="text-xs font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">SAVE ${m.discountPercent}%</span>
           </div>
-        `).join("") : `<div class="p-4 text-xs text-slate-500 text-center">No instant matches found.</div>`}
+        `).join("") : `<div class="p-4 text-xs text-slate-600 text-center">No instant matches found.</div>`}
       `;
       dropdown.classList.remove("hidden");
     } else {
@@ -1856,13 +1856,13 @@ function openWishlistModal() {
         <img src="${p.image}" alt="${p.title}" class="w-14 h-14 object-cover rounded-lg border border-slate-200">
         <div class="flex-1 min-w-0">
           <div class="text-xs font-bold text-slate-900 truncate">${p.title}</div>
-          <div class="text-xs font-mono font-extrabold text-teal-600 mt-0.5">${formatINR(p.flashPrice)} <span class="text-slate-400 line-through font-normal">${formatINR(p.mrp)}</span></div>
+          <div class="text-xs font-mono font-extrabold text-teal-700 mt-0.5">${formatINR(p.flashPrice)} <span class="text-slate-600 line-through font-normal">${formatINR(p.mrp)}</span></div>
         </div>
-        <button onclick="addToCart('${p.id}', event); closeWishlistModal();" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">Add</button>
-        <button onclick="toggleWishlist('${p.id}'); openWishlistModal();" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg text-xs font-bold">✕</button>
+        <button onclick="addToCart('${p.id}', event); closeWishlistModal();" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-700 text-white text-xs font-bold">Add</button>
+        <button onclick="toggleWishlist('${p.id}'); openWishlistModal();" class="p-1.5 text-rose-700 hover:bg-rose-50 rounded-lg text-xs font-bold">✕</button>
       </div>
     `).join("")
-    : `<div class="text-center py-8 text-xs text-slate-500">No saved deals yet. Tap the heart on any product to bookmark it.</div>`;
+    : `<div class="text-center py-8 text-xs text-slate-600">No saved deals yet. Tap the heart on any product to bookmark it.</div>`;
   modal.classList.add("open");
 }
 
@@ -1886,16 +1886,16 @@ function openOrdersModal() {
       <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="font-mono text-xs font-extrabold text-slate-900">${o.ref}</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800">${o.status || 'Confirmed'}</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800">${o.status || 'Confirmed'}</span>
         </div>
         <div class="text-xs text-slate-600">${itemSummary}</div>
-        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+        <div class="flex items-center justify-between text-xs text-slate-600 pt-1">
           <span>${o.date || 'Today'} · ${payLabel}</span>
           <span class="font-mono font-bold text-slate-900">${typeof o.total === 'number' ? formatINR(o.total) : o.total}</span>
         </div>
       </div>`;
     }).join("")
-    : `<div class="text-center py-8 text-xs text-slate-500">No orders placed yet. Complete a flash checkout to track it here.</div>`;
+    : `<div class="text-center py-8 text-xs text-slate-600">No orders placed yet. Complete a flash checkout to track it here.</div>`;
   modal.classList.add("open");
 }
 

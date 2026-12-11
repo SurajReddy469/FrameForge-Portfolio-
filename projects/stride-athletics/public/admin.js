@@ -3,7 +3,7 @@ const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:cents%100 ? 2 : 0}).format(cents/100);
 const date = iso => new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
-const views = {overview:['Overview','Store overview'],products:['Products','Products'],orders:['Demo orders','Demo orders']};
+const views = {overview:['Overview','Store overview'],products:['Products','Products'],orders:['Orders','Orders']};
 const originals = [['velocity-r1','Velocity R1'],['court-01','Court 01'],['drift-02','Drift 02'],['axis-trainer','Axis Trainer']];
 let data, active='overview', productQuery='', visibility='all', ordersPage, productBeingEdited, selectedImage, photoBlob, photoURL, timer, fetching=false, saving=false;
 const modal=$('#dialog');
@@ -49,7 +49,7 @@ function empty(title,copy,symbol) {return '<div class="empty"><span>'+icon(symbo
 function link(label,view) {return '<a class="link-button" href="#'+view+'">'+label+icon('arrow')+'</a>';}
 function metrics() {
   const live=data.products.filter(p=>p.active).length;
-  const cards=[['Active products',live,(data.products.length-live)+' in draft','box'],['Demo orders',data.summary.orders,data.summary.pending+' awaiting review','bag'],['Demo order value',usd(data.summary.total),'All time · includes shipping','receipt']];
+  const cards=[['Active products',live,(data.products.length-live)+' in draft','box'],['Orders',data.summary.orders,data.summary.pending+' awaiting review','bag'],['Order volume',usd(data.summary.total),'All time · includes shipping','receipt']];
   return '<section class="metrics" aria-label="Store metrics">'+cards.map(([name,value,detail,symbol])=>'<div class="metric"><div class="metric-head">'+name+'<span class="ico">'+icon(symbol)+'</span></div><strong>'+value+'</strong><small>'+detail+'</small></div>').join('')+'</section>';
 }
 function productTable(rows) {
@@ -64,13 +64,13 @@ function productPanel(overview) {
   return '<section class="panel"><div class="panel-head"><h2>Product catalog</h2>'+(overview?link('View products','products'):'<span class="muted">'+data.products.length+' products</span>')+'</div>'+tools+'<div id="product-list">'+productTable(overview?data.products.slice(0,4):filteredProducts())+'</div></section>';
 }
 function orderTable(rows) {
-  if(!rows.length) return empty('No demo orders yet','Orders will appear here when a shopper completes demo checkout.','bag');
+  if(!rows.length) return empty('No orders yet','Orders will appear here when a shopper completes checkout.','bag');
   return `<div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th aria-label="Actions"></th></tr></thead><tbody>${rows.map(o=>`<tr><td><strong>#${esc(o.id.slice(0,8).toUpperCase())}</strong></td><td>${date(o.created_at)}</td><td>${o.items.reduce((a,x)=>a+x.qty,0)}</td><td>${usd(o.subtotal_cents+o.shipping_cents)}</td><td>${orderBadge(o.status)}</td><td><button class="link-button" aria-label="View order ${esc(o.id.slice(0,8))}" data-order="${esc(o.id)}">View ${icon('arrow')}</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 function orderPanel(overview) {
   const current=overview?data:ordersPage;
   const nav=!overview&&(current.hasMore||current.page>0)?`<div class="pager"><button class="button secondary" data-page="${current.page-1}" ${current.page===0?'disabled':''}>Previous</button><span>Page ${current.page+1}</span><button class="button secondary" data-page="${current.page+1}" ${!current.hasMore?'disabled':''}>Next</button></div>`:'';
-  return '<section class="panel"><div class="panel-head"><h2>'+(overview?'Recent demo orders':'Order history')+'</h2>'+(overview?link('View orders','orders'):'<span class="muted">'+data.summary.orders+' orders</span>')+'</div>'+orderTable(overview?data.orders.slice(0,5):current.orders)+nav+'</section>';
+  return '<section class="panel"><div class="panel-head"><h2>'+(overview?'Recent orders':'Order history')+'</h2>'+(overview?link('View orders','orders'):'<span class="muted">'+data.summary.orders+' orders</span>')+'</div>'+orderTable(overview?data.orders.slice(0,5):current.orders)+nav+'</section>';
 }
 function render() {
   if(!data) return;
@@ -137,7 +137,7 @@ function showOrder(id) {
   const o=[...ordersPage.orders,...data.orders].find(row=>row.id===id);
   if(!o) return;
   const status=o.status==='New'?'Reviewed':'New';
-  $('#dialog-body').innerHTML=modalHeading('Order #'+id.slice(0,8).toUpperCase())+`<div class="order-body"><div class="info-line">${orderBadge(o.status)}<span class="muted">${date(o.created_at)} · Demo order</span></div>
+  $('#dialog-body').innerHTML=modalHeading('Order #'+id.slice(0,8).toUpperCase())+`<div class="order-body"><div class="info-line">${orderBadge(o.status)}<span class="muted">${date(o.created_at)} · Store order</span></div>
   ${o.items.map(x=>`<div class="order-line"><div class="item"><img src="${esc(x.image)}" alt=""><div><strong>${esc(x.name)}</strong><small>${esc(x.color)} · US Men ${esc(x.size)} · Qty ${x.qty}</small></div></div><span>${usd(x.unitCents*x.qty)}</span></div>`).join('')}
   <div class="order-summary"><div><span>Subtotal</span><span>${usd(o.subtotal_cents)}</span></div><div><span>Standard shipping</span><span>${usd(o.shipping_cents)}</span></div><div><strong>Total</strong><strong>${usd(o.shipping_cents+o.subtotal_cents)}</strong></div></div><p class="error" id="form-error" hidden role="alert"></p></div>
   <div class="modal-actions"><button class="button secondary" data-close>Close</button><button class="button primary" data-status="${status}" data-id="${id}">Mark as ${status.toLowerCase()}</button></div>`;
