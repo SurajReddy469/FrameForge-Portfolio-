@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 import { contactPage } from "@/data/pages";
 import styles from "./contact.module.css";
 
-export const metadata = pageMetadata("/contact", "Start a project", "Share your project goals, budget and timeline with freelance web developer Suraj Reddy Chalamalla.");
+export const metadata = pageMetadata("/contact", "Start a project", "Share your project goals, budget and timeline with freelance web developer Suraj Reddy.");
 
 export const dynamic = "force-dynamic";
 

@@ -78,6 +78,3 @@
   letter-spacing: -0.03em;
 }
 .idx { font-size: 0.85rem; font-weight: 400; letter-spacing: 0; opacity: 0.78; }
-
-.proof { max-width: 36rem; padding-top: 1.2rem; border-top: 1px solid #c9cbcd; line-height: 1.55; }
-.proof a { text-decoration: underline; text-underline-offset: .2em; }

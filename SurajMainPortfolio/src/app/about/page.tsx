@@ -1,6 +1,4 @@
 import { pageMetadata } from "@/lib/metadata";
-import Link from "next/link";
-import measurements from "@/data/lighthouse.json";
 import PageHero from "@/components/sections/PageHero";
 import ParallaxImage from "@/components/ui/ParallaxImage";
 import MaskReveal from "@/components/ui/MaskReveal";
@@ -9,10 +7,9 @@ import { site } from "@/data/site";
 import { aboutPage } from "@/data/pages";
 import styles from "./about.module.css";
 
-export const metadata = pageMetadata("/about", "About Suraj", "Meet Suraj Reddy Chalamalla, an independent web developer in India. Learn how he works with founders and small teams from the first sketch to launch.");
+export const metadata = pageMetadata("/about", "About Suraj", "Meet Suraj Reddy, an independent web developer in India. Learn how he works with founders and small teams from the first sketch to launch.");
 
 export default function AboutPage() {
-  const soniq = measurements["https://soniq-x1-pro-audio.vercel.app/"];
   return (
     <main id="main">
       <PageHero kicker={aboutPage.kicker} title={aboutPage.heading} size="lg" />
@@ -31,7 +28,6 @@ export default function AboutPage() {
           {aboutPage.bio.map((para, i) => (
             <MaskReveal key={i} as="p" className={i === 0 ? styles.lead : styles.para} text={para} stagger={0.015} />
           ))}
-          <p className={styles.proof}>One example of that work is SONIQ X1 Pro. Its live homepage scored {soniq.score}/100 in a mobile Lighthouse test on {soniq.testedAt.slice(0, 10)}. <Link href="/work/soniq-x1-pro">See the build and test details</Link>.</p>
           {site.resumeUrl && (
             <div className={styles.resume}>
               <MagneticButton href={site.resumeUrl} download variant="dark" shape="pill">
@@ -61,19 +57,6 @@ export default function AboutPage() {
             Browse {site.projects.length} builds
           </MagneticButton>
         </div>
-      </section>
-
-      <section className={styles.education} aria-labelledby="edu-heading" style={{ borderTop: "1px solid rgba(28, 29, 32, 0.14)" }}>
-        <h2 id="edu-heading" className={styles.sectionTitle}>Education</h2>
-        <ol className={styles.timeline}>
-          {site.education.map((item, i) => (
-            <li key={i} className={styles.entry}>
-              <span className={styles.period}>{item.period}</span>
-              <span className={styles.entryTitle}>{item.title}</span>
-              <span className={styles.place}>{item.place}</span>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className={styles.skills}>

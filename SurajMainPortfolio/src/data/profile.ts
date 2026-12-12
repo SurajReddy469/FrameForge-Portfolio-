@@ -1,11 +1,11 @@
 export const profile = {
-  name: "Suraj Reddy Chalamalla",
+  name: "Suraj Reddy",
   displayName: "Suraj Reddy",
   brand: "Code by Suraj",
   location: "India",
   badge: "Available for freelance · India",
   description:
-    "Portfolio of Suraj Reddy Chalamalla (Code by Suraj) — freelance web developer building fast, interactive websites and full-stack web applications.",
+    "Portfolio of Suraj Reddy (Code by Suraj) — freelance web developer building fast, interactive websites and full-stack web applications.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

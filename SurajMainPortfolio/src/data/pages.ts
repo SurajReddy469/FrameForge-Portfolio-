@@ -2,7 +2,7 @@ export const aboutPage = {
   kicker: "(About Suraj)",
   heading: "The person building your site.",
   bio: [
-    "I’m Suraj Reddy Chalamalla, a freelance developer and computer science student in India. I build sites for people with a clear idea of what their business needs, even when they’re still figuring out the technical part.",
+    "I’m Suraj Reddy, a freelance web developer in India. I build sites for people with a clear idea of what their business needs, even when they’re still figuring out the technical part.",
     "I start with a task your customer needs to finish. We sketch it together, try it in a working preview and talk through the trade-offs in plain language. You can send feedback directly to me at each milestone.",
     "I use React and Next.js for the interface and add a database when your team needs to manage orders, bookings or content. I’m available for freelance projects and agree on a communication schedule with you at kickoff.",
   ],

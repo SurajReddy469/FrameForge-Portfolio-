@@ -1,6 +1,6 @@
 # Code by Suraj — Portfolio
 
-Personal & freelance developer portfolio for **Suraj Reddy Chalamalla** (`Code by Suraj`), built with Next.js App Router, TypeScript, GSAP, Framer Motion, and Lenis.
+Personal & freelance developer portfolio for **Suraj Reddy** (`Code by Suraj`), built with Next.js App Router, TypeScript, GSAP, Framer Motion, and Lenis.
 
 ## Project Structure
 
@@ -42,4 +42,4 @@ Copy `.env.local.example` to `.env.local` and set:
 - `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`, `FORMSPREE_ENDPOINT`, or `CONTACT_WEBHOOK_URL` — configure one direct delivery provider for `/api/contact`. The existing `NEXT_PUBLIC_FORM_ENDPOINT` setting is also supported. Without a provider the form offers an email draft and a copyable brief.
 - `NEXT_PUBLIC_SITE_URL` — canonical production origin
 
-Optional photo, mailbox, LinkedIn, Search Console and analytics settings are in `.env.local.example`. Build again after changing public settings. See the [improvement tracker](IMPROVEMENT-CHECKLIST.md) for verified work and outstanding production setup.
+Optional photo, mailbox, LinkedIn, Search Console and analytics settings are in `.env.local.example`. Build again after changing public settings.
