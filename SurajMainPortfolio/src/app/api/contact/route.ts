@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { contactProvider } from "@/lib/contact-provider";
 import { budgets, inquiryText, projectTypes, readInquiry } from "@/data/inquiry";
 
 const maxBytes = 32_768;
@@ -67,6 +68,30 @@ export async function POST(req: Request) {
   if ((projectType && !projectTypes.includes(projectType)) || (budget && !budgets.includes(budget)) ||
       timeline.length > 120 || (whatsapp && !/^[+\d().\s-]{6,30}$/.test(whatsapp))) {
     return error("Check the project details and include a valid phone number if requesting a WhatsApp reply.", 400);
+  }
+
+  const provider = contactProvider();
+  if (provider === "formsubmit") {
+    const contactUrl = new URL("/contact", site.url);
+    try {
+      const result = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.contact.email)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Origin: contactUrl.origin,
+          Referer: contactUrl.href,
+        },
+        body: JSON.stringify({ ...inquiry, _subject: `FStack project inquiry from ${name}`, _url: contactUrl.href }),
+        signal: AbortSignal.timeout(10000),
+        redirect: "error",
+      });
+      const reply = await result.json();
+      if (result.ok && (reply?.success === true || reply?.success === "true")) {
+        return Response.json({ ok: true });
+      }
+    } catch { /* A timeout or non-JSON reply cannot confirm delivery. */ }
+    return error("Delivery could not be confirmed. Your brief is still here. Try again or send it by email.", 502);
   }
 
   const resend = process.env.RESEND_API_KEY;

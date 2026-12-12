@@ -39,6 +39,7 @@ npm run start
 ## Configuration
 
 Copy `.env.local.example` to `.env.local` and set:
+- `FORMSUBMIT_ENABLED=true` enables direct delivery via FormSubmit to the published contact address. Activate that mailbox using FormSubmit’s confirmation email. An existing Resend, Formspree or webhook configuration takes precedence.
 - `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`, `FORMSPREE_ENDPOINT`, or `CONTACT_WEBHOOK_URL` — configure one direct delivery provider for `/api/contact`. The existing `NEXT_PUBLIC_FORM_ENDPOINT` setting is also supported. Without a provider the form offers an email draft and a copyable brief.
 - `NEXT_PUBLIC_SITE_URL` — canonical production origin
 

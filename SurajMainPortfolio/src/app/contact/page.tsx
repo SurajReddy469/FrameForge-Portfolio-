@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/sections/PageHero";
 import ContactForm from "@/components/contact/ContactForm";
+import { contactProvider } from "@/lib/contact-provider";
 import { site } from "@/data/site";
 import { contactPage } from "@/data/pages";
 import styles from "./contact.module.css";
@@ -11,9 +12,7 @@ export const dynamic = "force-dynamic";
 
 export default function ContactPage() {
   const { email, phone, whatsapp, responseTime, socials } = site.contact;
-  const hasServerMail = Boolean(
-    process.env.RESEND_API_KEY || process.env.FORMSPREE_ENDPOINT || process.env.CONTACT_WEBHOOK_URL || process.env.NEXT_PUBLIC_FORM_ENDPOINT
-  );
+  const hasServerMail = Boolean(contactProvider());
 
   return (
     <main id="main" className={styles.page}>
