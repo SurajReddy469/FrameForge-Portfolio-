@@ -50,9 +50,10 @@
   will-change: transform;
 }
 
-.steps { margin: 0; padding-left: 1.7rem; }
-.stepItem { position: relative; padding: 1.25rem 0 1.25rem .5rem; }
-.steps li::marker { color: #55585e; font-variant-numeric: tabular-nums; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.stepItem { position: relative; padding: 1.35rem 0; }
+.stepBody { display: flex; align-items: baseline; gap: clamp(1rem, 2.5vw, 2rem); }
+.stepNum { flex: none; font-size: .9rem; color: #55585e; font-variant-numeric: tabular-nums; }
 
 .faqItem { position: relative; padding-bottom: .35rem; }
 .faqBtn {

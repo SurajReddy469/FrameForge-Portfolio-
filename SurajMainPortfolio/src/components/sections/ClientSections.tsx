@@ -28,7 +28,7 @@ function useRevealRows(rootRef: RefObject<HTMLElement | null>, selector: string)
           scrollTrigger: { trigger: item, start: "top 93%", toggleActions: "play none none none" },
         });
         if (rule) {
-          tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.85, ease: "power4.out" }, 0);
+          tl.fromTo(rule, { scaleX: 0.12 }, { scaleX: 1, duration: 0.85, ease: "power4.out" }, 0);
         }
         if (body) {
           tl.fromTo(
@@ -143,12 +143,15 @@ export function Process() {
         </h2>
       </div>
       <ol className={styles.steps}>
-        {processSteps.map(([title, detail]) => (
+        {processSteps.map(([title, detail], i) => (
           <li key={title} data-process-step className={styles.stepItem}>
             <span className={styles.rowRule} data-row-rule aria-hidden="true" />
-            <div data-row-body>
-              <h3>{title}</h3>
-              <p>{detail}</p>
+            <div className={styles.stepBody} data-row-body>
+              <span className={styles.stepNum} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </div>
             </div>
           </li>
         ))}
