@@ -3,7 +3,7 @@
   display: inline-block;
   vertical-align: top;
   overflow: hidden;
-  padding: 0 0.04em 0.14em 0;
-  margin-bottom: -0.14em;
+  padding: 0.04em 0.06em 0.26em 0;
+  margin: -0.04em 0 -0.26em 0;
 }
 .inner { display: inline-block; will-change: transform; }

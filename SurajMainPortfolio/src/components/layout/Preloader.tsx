@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
-import { site } from "@/data/site";
+import { profile as site } from "@/data/profile";
 import { markIntroDone } from "@/lib/intro";
 import styles from "./Preloader.module.css";
 
@@ -38,10 +38,10 @@ export default function Preloader() {
     const counter = { value: 0 };
 
     const ctx = gsap.context(() => {
-      const slot = 0.65;
-      const enterDur = 0.24;
-      const holdDur = 0.24;
-      const exitDur = 0.14;
+      const slot = 0.26;
+      const enterDur = 0.12;
+      const holdDur = 0.06;
+      const exitDur = 0.08;
       const countDuration = words.length * slot + 0.08;
       const exitAt = words.length * slot + 0.18;
 
@@ -102,7 +102,7 @@ export default function Preloader() {
   if (done) return null;
 
   return (
-    <div ref={rootRef} className={styles.preloader} role="status" aria-label="Loading">
+    <div ref={rootRef} className={styles.preloader} data-intro-overlay role="status" aria-label="Loading">
       <div className={styles.content} data-content aria-hidden="true">
         <div className={styles.words}>
           {site.greetings.map((word) => {

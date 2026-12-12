@@ -3,8 +3,9 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
-import { site } from "@/data/site";
+import { profile as site } from "@/data/profile";
 import { useLenis } from "./SmoothScroll";
 import styles from "./Footer.module.css";
 
@@ -44,7 +45,14 @@ export default function Footer() {
     <footer ref={rootRef} className={styles.footer}>
       <div ref={innerRef} className={styles.inner}>
         <span>© {new Date().getFullYear()} {site.brand}</span>
-        <span className={styles.mid}>{site.badge}</span>
+        <nav className={styles.nav} aria-label="Footer">
+          {site.nav.map(item => <Link prefetch={false} href={item.href} key={item.href}>{item.href === "/contact" ? "Start a project" : item.label}</Link>)}
+          <Link prefetch={false} href="/privacy">Privacy</Link>
+        </nav>
+        <div className={styles.nav}>
+          <a href={`mailto:${site.contact.email}`}>Email Suraj</a>
+          {site.contact.socials.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}
+        </div>
         <button type="button" className={styles.top} onClick={toTop}>
           Back to top <ArrowUp size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>

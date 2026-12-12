@@ -33,7 +33,7 @@ export default function LiveSiteStage({
   embeddable = true,
 }: Props) {
   const canEmbedConfig = Boolean(url) && embeddable;
-  const [viewMode, setViewMode] = useState<ViewMode>(canEmbedConfig ? "live" : "cover");
+  const [viewMode, setViewMode] = useState<ViewMode>("cover");
   const [routeMode, setRouteMode] = useState<RouteMode>("main");
   const [viewport, setViewport] = useState<Viewport>("100%");
   const [reloadKey, setReloadKey] = useState(0);
@@ -60,16 +60,11 @@ export default function LiveSiteStage({
     setLoaded(false);
   }, [activeUrl, reloadKey, viewMode]);
 
-  useEffect(() => {
-    if (loaded || viewMode !== "live") return;
-    const timer = window.setTimeout(() => setLoaded(true), 1200);
-    return () => window.clearTimeout(timer);
-  }, [loaded, viewMode, activeUrl, reloadKey]);
 
   if (!canEmbedConfig || !activeUrl || remoteLocalBlocked) {
     return (
       <section className={styles.wrap} aria-label={`${title} preview`}>
-        <ParallaxImage src={coverImage} alt={coverAlt} ratio="16 / 9" sizes="100vw" priority />
+        <ParallaxImage src={coverImage} alt={coverAlt} ratio="16 / 9" sizes="100vw" />
         {remoteLocalBlocked && (
           <p className={styles.note}>
             This project runs with a local server backend; static preview shown for remote visitors.
@@ -219,7 +214,7 @@ export default function LiveSiteStage({
       </div>
 
       {viewMode === "cover" ? (
-        <ParallaxImage src={coverImage} alt={coverAlt} ratio="16 / 9" sizes="100vw" priority />
+        <ParallaxImage src={coverImage} alt={coverAlt} ratio="16 / 9" sizes="100vw" />
       ) : (
         <div className={styles.stage} data-lenis-prevent>
           <div className={`${styles.backdrop} ${loaded ? styles.backdropDone : ""}`} aria-hidden="true">
@@ -228,7 +223,6 @@ export default function LiveSiteStage({
               alt=""
               fill
               sizes="100vw"
-              priority
               className={styles.backdropImg}
             />
             <div className={styles.loadingPill}>Loading interactive preview…</div>
@@ -239,7 +233,8 @@ export default function LiveSiteStage({
               src={activeUrl}
               title={`${title} live interactive preview`}
               className={styles.iframe}
-              loading="eager"
+              loading="lazy"
+              referrerPolicy="no-referrer"
               onLoad={() => setLoaded(true)}
             />
           </div>

@@ -1,103 +1,89 @@
-import { NextResponse } from "next/server";
 import { site } from "@/data/site";
+import { budgets, inquiryText, projectTypes, readInquiry } from "@/data/inquiry";
 
-type Payload = {
-  name: string;
-  email: string;
-  message: string;
-  gotcha: string;
-};
+const maxBytes = 32_768;
+const error = (message: string, status: number) => Response.json({ errors: [{ message }] }, { status });
 
-async function readPayload(req: Request): Promise<Payload> {
-  const ct = req.headers.get("content-type") ?? "";
-  if (ct.includes("application/json")) {
-    const body = (await req.json()) as Record<string, unknown>;
-    return {
-      name: String(body.name ?? "").trim(),
-      email: String(body.email ?? "").trim(),
-      message: String(body.message ?? "").trim(),
-      gotcha: String(body._gotcha ?? "").trim(),
-    };
+async function boundedBody(req: Request) {
+  const reader = req.body?.getReader();
+  if (!reader) return new Uint8Array();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
   }
-  const form = await req.formData();
-  return {
-    name: String(form.get("name") ?? "").trim(),
-    email: String(form.get("email") ?? "").trim(),
-    message: String(form.get("message") ?? "").trim(),
-    gotcha: String(form.get("_gotcha") ?? "").trim(),
-  };
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return bytes;
 }
 
 export async function POST(req: Request) {
-  try {
-    const { name, email, message, gotcha } = await readPayload(req);
-    if (gotcha) {
-      return NextResponse.json({ ok: true });
-    }
-
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 3) {
-      return NextResponse.json(
-        { errors: [{ message: "Please provide a valid name, email address, and project note." }] },
-        { status: 400 }
-      );
-    }
-
-    const resendKey = process.env.RESEND_API_KEY;
-    const formspreeUrl = process.env.FORMSPREE_ENDPOINT;
-    const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
-
-    if (resendKey) {
-      const from = process.env.CONTACT_FROM_EMAIL ?? "Portfolio <onboarding@resend.dev>";
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from,
-          to: [site.contact.email],
-          reply_to: email,
-          subject: `Portfolio inquiry from ${name}`,
-          text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-        }),
-      });
-      if (!res.ok) {
-        return NextResponse.json(
-          { errors: [{ message: "Email service rejected the request. Please email directly." }] },
-          { status: 502 }
-        );
+  const origin = req.headers.get("origin");
+  if (origin) {
+    try {
+      const source = new URL(origin);
+      const host = req.headers.get("host") || new URL(req.url).host;
+      if (!["https:", "http:"].includes(source.protocol) || source.host !== host) {
+        return error("Please send the form from the contact page.", 403);
       }
-      return NextResponse.json({ ok: true });
+    } catch {
+      return error("Invalid request origin.", 403);
     }
-
-    const forwardTarget = formspreeUrl ?? webhookUrl;
-    if (forwardTarget) {
-      const res = await fetch(forwardTarget, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, message, source: site.url }),
-      });
-      if (!res.ok) {
-        return NextResponse.json(
-          { errors: [{ message: "Delivery gateway returned an error. Please email directly." }] },
-          { status: 502 }
-        );
-      }
-      return NextResponse.json({ ok: true });
-    }
-
-    return NextResponse.json(
-      {
-        configured: false,
-        errors: [{ message: `Form delivery isn’t configured yet. Please email ${site.contact.email}.` }],
-      },
-      { status: 503 }
-    );
-  } catch {
-    return NextResponse.json(
-      { errors: [{ message: "Invalid submission payload." }] },
-      { status: 400 }
-    );
   }
+  if (Number(req.headers.get("content-length")) > maxBytes) return error("Please shorten your brief.", 413);
+  const type = req.headers.get("content-type") || "";
+  if (!/^(application\/json|multipart\/form-data|application\/x-www-form-urlencoded)(;|$)/i.test(type)) {
+    return error("Unsupported submission format.", 415);
+  }
+
+  let fields: Record<string, unknown>;
+  try {
+    const bytes = await boundedBody(req);
+    if (!bytes) return error("Please shorten your brief.", 413);
+    const body = new Response(bytes, { headers: { "Content-Type": type } });
+    fields = type.startsWith("application/json") ? await body.json() : Object.fromEntries(await body.formData());
+    if (!fields || typeof fields !== "object" || Array.isArray(fields)) return error("Invalid submission.", 400);
+  } catch {
+    return error("Could not read the form. Please try again.", 400);
+  }
+  if (fields._gotcha) return Response.json({ ok: true });
+
+  const inquiry = readInquiry(fields);
+  const { name, email, message, projectType, budget, timeline, whatsapp } = inquiry;
+  if (!name || name.length > 100 || /[\r\n]/.test(name) || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 3 || message.length > 4000) {
+    return error("Check your name, email and project brief (3–4,000 characters).", 400);
+  }
+  if ((projectType && !projectTypes.includes(projectType)) || (budget && !budgets.includes(budget)) ||
+      timeline.length > 120 || (whatsapp && !/^[+\d().\s-]{6,30}$/.test(whatsapp))) {
+    return error("Check the project details and include a valid phone number if requesting a WhatsApp reply.", 400);
+  }
+
+  const resend = process.env.RESEND_API_KEY;
+  const target = resend ? "https://api.resend.com/emails" :
+    process.env.FORMSPREE_ENDPOINT || process.env.CONTACT_WEBHOOK_URL || process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+  if (!target) return error("Direct delivery is unavailable. Please email your brief.", 503);
+  const content = resend ? {
+    from: process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>",
+    to: [site.contact.email], reply_to: email, subject: `Project inquiry from ${name}`, text: inquiryText(inquiry),
+  } : { ...inquiry, source: site.url };
+
+  try {
+    const result = await fetch(target, {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", ...(resend ? { Authorization: `Bearer ${resend}` } : {}) },
+      body: JSON.stringify(content), signal: AbortSignal.timeout(10000), redirect: "error",
+    });
+    if (result.ok) return Response.json({ ok: true });
+  } catch { /* Keep provider details and inquiry contents out of the response and logs. */ }
+  return error("Delivery could not be confirmed. Your brief is still here. Try again or send it by email.", 502);
 }

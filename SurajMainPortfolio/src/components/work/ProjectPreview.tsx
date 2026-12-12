@@ -61,10 +61,11 @@ export default function ProjectPreview({ items, activeIndex }: { items: Item[]; 
     const el = ref.current;
     if (!el) return;
     const on = activeIndex !== null;
+    if (!on && !el.style.visibility) return;
     gsap.to(el, {
       autoAlpha: on ? 1 : 0,
       scale: on ? 1 : 0.6,
-      duration: 0.5,
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.5,
       ease: "power3.out",
       overwrite: "auto",
     });
@@ -72,7 +73,7 @@ export default function ProjectPreview({ items, activeIndex }: { items: Item[]; 
 
   return (
     <div ref={ref} className={styles.preview} aria-hidden="true">
-      {items.map((item, i) => (
+      {items.map((item, i) => i === activeIndex && (
         <div key={item.src + i} className={styles.slide} data-active={i === activeIndex}>
           <Image
             src={item.src}

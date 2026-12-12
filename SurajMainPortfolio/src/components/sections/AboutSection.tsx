@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { site } from "@/data/site";
+import { profile as site } from "@/data/profile";
 import MagneticButton from "@/components/ui/MagneticButton";
 import styles from "./AboutSection.module.css";
 

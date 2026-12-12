@@ -3,6 +3,7 @@
 .field label { font-size: 0.95rem; opacity: 0.88; }
 .field label span { margin-right: 0.6rem; opacity: 0.78; }
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   padding: 0.9rem 0 1rem;
@@ -52,3 +53,9 @@
   background: rgba(255, 255, 255, 0.12);
   border-color: #fff;
 }
+
+.field select { color-scheme: dark; }
+.field select option { background: var(--dark); color: white; }
+.field :is(input, textarea, select):focus-visible { outline-color: #b6c2ff; }
+.privacy { font-size: .95rem; color: #d4d5d7; }
+.privacy a { text-decoration: underline; text-underline-offset: .2em; }

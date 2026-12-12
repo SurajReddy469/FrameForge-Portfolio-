@@ -4,29 +4,30 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { site } from "@/data/site";
+import { profile } from "@/data/profile";
 import { isIntroDone } from "@/lib/intro";
 import styles from "./RouteTransition.module.css";
 
-function formatRouteLabel(pathname: string): string {
+function formatRouteLabel(pathname: string, titles: Record<string, string>): string {
   if (pathname === "/") return "Home";
   if (pathname === "/work") return "Work";
+  if (pathname === "/services") return "Services";
+  if (pathname === "/privacy") return "Privacy";
   if (pathname === "/about") return "About";
   if (pathname === "/contact") return "Contact";
   if (pathname.startsWith("/work/")) {
     const slug = pathname.slice("/work/".length).replace(/\/$/, "");
-    const found = site.projects.find((p) => p.slug === slug);
-    return found ? found.title : "Case Study";
+    return titles[slug] || "Case study";
   }
-  return site.displayName;
+  return profile.displayName;
 }
 
-export default function RouteTransition() {
+export default function RouteTransition({ titles }: { titles: Record<string, string> }) {
   const pathname = usePathname();
   const prevPathRef = useRef<string | null>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
-  const label = formatRouteLabel(pathname);
+  const label = formatRouteLabel(pathname, titles);
 
   useEffect(() => {
     const prev = prevPathRef.current;
