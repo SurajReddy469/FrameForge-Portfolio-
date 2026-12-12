@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Navbar from "@/components/layout/Navbar";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Preloader from "@/components/layout/Preloader";
+import RouteTransition from "@/components/layout/RouteTransition";
 import CustomCursor from "@/components/layout/CustomCursor";
 import Footer from "@/components/layout/Footer";
 import { site } from "@/data/site";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SmoothScroll>
           <Preloader />
+          <RouteTransition />
           <CustomCursor />
           <Navbar />
           {children}

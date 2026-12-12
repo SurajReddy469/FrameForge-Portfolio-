@@ -94,17 +94,36 @@
 
 .roleMask { display: block; overflow: hidden; padding-bottom: 0.1em; }
 .roleInner { display: block; }
+.roleCopy { margin: 0; }
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+.scrollArrow { display: inline-block; }
 
 @media (prefers-reduced-motion: no-preference) {
   .badge { animation: float 5s ease-in-out infinite; }
+  .scrollArrow { animation: nudgeDown 2.2s ease-in-out infinite; }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
+@keyframes nudgeDown {
+  0%, 100% { transform: translateY(-2px); opacity: 0.65; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
 
 @media (max-width: 700px) {
   .portrait { width: min(58vw, 42svh); }
+  .scrollCue { display: none; }
 }
 
 @media (max-width: 640px) {

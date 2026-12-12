@@ -10,16 +10,25 @@
   gap: 1.5rem;
   margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
 }
+.kickerWrap {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
 .kicker {
+  display: block;
   font-size: 0.95rem;
   opacity: 0.78;
   white-space: nowrap;
+  will-change: transform;
 }
 .rule {
   flex: 1;
   height: 1px;
-  background: rgba(28, 29, 32, 0.16);
+  background: rgba(28, 29, 32, 0.22);
   transform-origin: left center;
+  will-change: transform;
 }
 .text {
   max-width: 21em;
@@ -30,7 +39,11 @@
   text-wrap: pretty;
 }
 .wordWrap {
-  display: inline;
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 .word {
   display: inline-block;

@@ -18,8 +18,20 @@
 }
 .count { font-size: 1rem; opacity: 0.78; }
 
-.list { border-top: 1px solid rgba(28, 29, 32, 0.18); }
-.item { border-bottom: 1px solid rgba(28, 29, 32, 0.18); }
+.list { position: relative; }
+.topRule {
+  display: block;
+  height: 1px;
+  background: rgba(28, 29, 32, 0.18);
+  transform-origin: left center;
+}
+.item { position: relative; }
+.rowLine {
+  display: block;
+  height: 1px;
+  background: rgba(28, 29, 32, 0.18);
+  transform-origin: left center;
+}
 
 .row {
   display: grid;

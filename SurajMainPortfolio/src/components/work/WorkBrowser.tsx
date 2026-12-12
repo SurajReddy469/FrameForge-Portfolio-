@@ -34,6 +34,7 @@ export default function WorkBrowser({ projects }: { projects: Project[] }) {
   );
 
   const layoutT = { duration: reduce ? 0 : 0.75, ease };
+  const pillT = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 420, damping: 34 };
   const switchTo = (v: View) => {
     setView(v);
     setActive(null);
@@ -70,25 +71,56 @@ export default function WorkBrowser({ projects }: { projects: Project[] }) {
               : `${filtered.length} of ${projects.length} projects`}
           </span>
           <div className={styles.filters} role="group" aria-label="Filter projects by discipline">
-            {FILTERS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={styles.filterBtn}
-                aria-pressed={filter === item.id}
-                onClick={() => selectFilter(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
+            {FILTERS.map((item) => {
+              const activeFilter = filter === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={styles.filterBtn}
+                  aria-pressed={activeFilter}
+                  onClick={() => selectFilter(item.id)}
+                >
+                  {activeFilter && (
+                    <motion.span
+                      layoutId="work-filter-pill"
+                      className={styles.pillActiveBg}
+                      transition={pillT}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className={styles.pillLabel}>{item.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className={styles.toggle} role="group" aria-label="Change view">
           <button type="button" className={styles.toggleBtn} aria-pressed={view === "list"} onClick={() => switchTo("list")}>
-            <List size={16} strokeWidth={1.75} aria-hidden="true" /> List
+            {view === "list" && (
+              <motion.span
+                layoutId="work-view-pill"
+                className={styles.pillActiveBg}
+                transition={pillT}
+                aria-hidden="true"
+              />
+            )}
+            <span className={styles.pillLabel}>
+              <List size={16} strokeWidth={1.75} aria-hidden="true" /> List
+            </span>
           </button>
           <button type="button" className={styles.toggleBtn} aria-pressed={view === "grid"} onClick={() => switchTo("grid")}>
-            <LayoutGrid size={16} strokeWidth={1.75} aria-hidden="true" /> Grid
+            {view === "grid" && (
+              <motion.span
+                layoutId="work-view-pill"
+                className={styles.pillActiveBg}
+                transition={pillT}
+                aria-hidden="true"
+              />
+            )}
+            <span className={styles.pillLabel}>
+              <LayoutGrid size={16} strokeWidth={1.75} aria-hidden="true" /> Grid
+            </span>
           </button>
         </div>
       </div>

@@ -20,18 +20,34 @@ export default function AboutSection() {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
+        defaults: { ease: "power4.out" },
         scrollTrigger: {
           trigger: root,
-          start: "top 82%",
+          start: "top 86%",
           toggleActions: "play none none none",
         },
       });
 
-      tl.fromTo(q("[data-intro-kicker]"), { y: 14 }, { y: 0, duration: 0.7 })
-        .fromTo(q("[data-intro-rule]"), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power4.out" }, 0.08)
-        .fromTo(q("[data-intro-word]"), { y: 18 }, { y: 0, duration: 0.85, stagger: 0.028 }, 0.14)
-        .fromTo(q("[data-intro-cta]"), { y: 24, scale: 0.9 }, { y: 0, scale: 1, duration: 0.9, ease: "power4.out" }, 0.35);
+      tl.fromTo(q("[data-intro-kicker]"), { yPercent: 115 }, { yPercent: 0, duration: 0.75 })
+        .fromTo(q("[data-intro-rule]"), { scaleX: 0 }, { scaleX: 1, duration: 0.95 }, 0.06)
+        .fromTo(q("[data-intro-word]"), { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.024 }, 0.1)
+        .fromTo(q("[data-intro-cta]"), { y: 36, scale: 0.86 }, { y: 0, scale: 1, duration: 0.9 }, 0.28);
+
+      // Subtle vertical parallax drift on the CTA circle as user scrolls past the section
+      gsap.fromTo(
+        q("[data-intro-cta-float]"),
+        { y: 26 },
+        {
+          y: -26,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
     });
 
     return () => mm.revert();
@@ -43,23 +59,29 @@ export default function AboutSection() {
     <section ref={rootRef} className={styles.about} aria-labelledby="intro-heading">
       <h2 id="intro-heading" className={styles.srOnly}>Introduction</h2>
       <div className={styles.headRow}>
-        <p className={styles.kicker} data-intro-kicker aria-hidden="true">(Introduction)</p>
+        <span className={styles.kickerWrap} aria-hidden="true">
+          <p className={styles.kicker} data-intro-kicker>(Introduction)</p>
+        </span>
         <span className={styles.rule} data-intro-rule aria-hidden="true" />
       </div>
 
       <p className={styles.text}>
         {words.map((word, i) => (
-          <span key={`${word}-${i}`} className={styles.wordWrap}>
-            <span className={styles.word} data-intro-word>{word}</span>
+          <span key={`${word}-${i}`}>
+            <span className={styles.wordWrap}>
+              <span className={styles.word} data-intro-word>{word}</span>
+            </span>
             {i < words.length - 1 ? " " : null}
           </span>
         ))}
       </p>
 
-      <div className={styles.cta} data-intro-cta>
-        <MagneticButton href="/about" variant="dark" size={180}>
-          About me
-        </MagneticButton>
+      <div className={styles.cta} data-intro-cta-float>
+        <div data-intro-cta>
+          <MagneticButton href="/about" variant="dark" size={180}>
+            About me
+          </MagneticButton>
+        </div>
       </div>
     </section>
   );

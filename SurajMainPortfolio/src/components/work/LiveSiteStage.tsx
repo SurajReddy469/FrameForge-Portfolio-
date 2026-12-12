@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { ExternalLink, Image as ImageIcon, Monitor, RotateCw, Smartphone, Tablet } from "lucide-react";
 import ParallaxImage from "@/components/ui/ParallaxImage";
 import styles from "./LiveSiteStage.module.css";
@@ -38,6 +39,8 @@ export default function LiveSiteStage({
   const [reloadKey, setReloadKey] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [remoteLocalBlocked, setRemoteLocalBlocked] = useState(false);
+  const reduce = useReducedMotion();
+  const pillT = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 420, damping: 34 };
 
   const activeUrl = routeMode === "admin" && adminUrl ? adminUrl : url;
 
@@ -87,7 +90,10 @@ export default function LiveSiteStage({
               aria-pressed={viewMode === "live"}
               onClick={() => setViewMode("live")}
             >
-              Live site
+              {viewMode === "live" && (
+                <motion.span layoutId="stage-mode-bg" className={styles.segActiveBg} transition={pillT} aria-hidden="true" />
+              )}
+              <span className={styles.segLabel}>Live site</span>
             </button>
             <button
               type="button"
@@ -95,8 +101,13 @@ export default function LiveSiteStage({
               aria-pressed={viewMode === "cover"}
               onClick={() => setViewMode("cover")}
             >
-              <ImageIcon size={14} strokeWidth={1.8} aria-hidden="true" />
-              Cover
+              {viewMode === "cover" && (
+                <motion.span layoutId="stage-mode-bg" className={styles.segActiveBg} transition={pillT} aria-hidden="true" />
+              )}
+              <span className={styles.segLabel}>
+                <ImageIcon size={14} strokeWidth={1.8} aria-hidden="true" />
+                Cover
+              </span>
             </button>
           </div>
 
@@ -108,7 +119,10 @@ export default function LiveSiteStage({
                 aria-pressed={routeMode === "main"}
                 onClick={() => setRouteMode("main")}
               >
-                Storefront
+                {routeMode === "main" && (
+                  <motion.span layoutId="stage-route-bg" className={styles.segActiveBg} transition={pillT} aria-hidden="true" />
+                )}
+                <span className={styles.segLabel}>Storefront</span>
               </button>
               <button
                 type="button"
@@ -116,7 +130,10 @@ export default function LiveSiteStage({
                 aria-pressed={routeMode === "admin"}
                 onClick={() => setRouteMode("admin")}
               >
-                Admin
+                {routeMode === "admin" && (
+                  <motion.span layoutId="stage-route-bg" className={styles.segActiveBg} transition={pillT} aria-hidden="true" />
+                )}
+                <span className={styles.segLabel}>Admin</span>
               </button>
             </div>
           )}
@@ -137,8 +154,13 @@ export default function LiveSiteStage({
                 aria-label="Desktop viewport"
                 onClick={() => setViewport("100%")}
               >
-                <Monitor size={14} strokeWidth={1.8} aria-hidden="true" />
-                <span className={styles.vpLabel}>Desktop</span>
+                {viewport === "100%" && (
+                  <motion.span layoutId="stage-vp-bg" className={styles.segActiveBg} transition={pillT} aria-hidden="true" />
+                )}
+                <span className={styles.segLabel}>
+                  <Monitor size={14} strokeWidth={1.8} aria-hidden="true" />
+                  <span className={styles.vpLabel}>Desktop</span>
+                </span>
               </button>
               <button
                 type="button"
@@ -147,8 +169,13 @@ export default function LiveSiteStage({
                 aria-label="Tablet viewport"
                 onClick={() => setViewport("768px")}
               >
-                <Tablet size={14} strokeWidth={1.8} aria-hidden="true" />
-                <span className={styles.vpLabel}>Tablet</span>
+                {viewport === "768px" && (
+                  <motion.span layoutId="stage-vp-bg" className={styles.segActiveBg} transition={pillT} aria-hidden="true" />
+                )}
+                <span className={styles.segLabel}>
+                  <Tablet size={14} strokeWidth={1.8} aria-hidden="true" />
+                  <span className={styles.vpLabel}>Tablet</span>
+                </span>
               </button>
               <button
                 type="button"
@@ -157,8 +184,13 @@ export default function LiveSiteStage({
                 aria-label="Mobile viewport"
                 onClick={() => setViewport("390px")}
               >
-                <Smartphone size={14} strokeWidth={1.8} aria-hidden="true" />
-                <span className={styles.vpLabel}>Mobile</span>
+                {viewport === "390px" && (
+                  <motion.span layoutId="stage-vp-bg" className={styles.segActiveBg} transition={pillT} aria-hidden="true" />
+                )}
+                <span className={styles.segLabel}>
+                  <Smartphone size={14} strokeWidth={1.8} aria-hidden="true" />
+                  <span className={styles.vpLabel}>Mobile</span>
+                </span>
               </button>
             </div>
           )}
@@ -201,7 +233,7 @@ export default function LiveSiteStage({
             />
             <div className={styles.loadingPill}>Loading interactive preview…</div>
           </div>
-          <div className={styles.frameShell} style={{ width: viewport }}>
+          <div className={styles.frameShell} data-device={viewport !== "100%"} style={{ width: viewport }}>
             <iframe
               key={`${activeUrl}-${reloadKey}`}
               src={activeUrl}

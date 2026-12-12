@@ -21,7 +21,7 @@ export default function ProjectList({ projects, heading, showMore }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState<number | null>(null);
 
-  // Rows fade up as they enter the viewport
+  // Rows fade up and hairline dividers draw horizontally as they enter the viewport
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root || projects.length === 0) return;
@@ -29,18 +29,34 @@ export default function ProjectList({ projects, heading, showMore }: Props) {
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      root.querySelectorAll<HTMLElement>("[data-project-row]").forEach((row) => {
-        if (row.getBoundingClientRect().top < window.innerHeight * 0.95) return;
+      const topRule = root.querySelector<HTMLElement>("[data-project-top-rule]");
+      if (topRule && topRule.getBoundingClientRect().top >= window.innerHeight * 0.95) {
         gsap.fromTo(
-          row,
-          { y: 28 },
+          topRule,
+          { scaleX: 0 },
           {
-            y: 0,
-            duration: 0.85,
+            scaleX: 1,
+            duration: 0.9,
             ease: "power4.out",
-            scrollTrigger: { trigger: row, start: "top 95%", toggleActions: "play none none none" },
+            scrollTrigger: { trigger: topRule, start: "top 95%", toggleActions: "play none none none" },
           }
         );
+      }
+
+      root.querySelectorAll<HTMLElement>("[data-project-row]").forEach((row) => {
+        if (row.getBoundingClientRect().top < window.innerHeight * 0.95) return;
+        const inner = row.querySelector<HTMLElement>("[data-project-inner]");
+        const line = row.querySelector<HTMLElement>("[data-project-line]");
+
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: row, start: "top 94%", toggleActions: "play none none none" },
+        });
+        if (inner) {
+          tl.fromTo(inner, { y: 32 }, { y: 0, duration: 0.85, ease: "power4.out" }, 0);
+        }
+        if (line) {
+          tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power4.out" }, 0.08);
+        }
       });
     });
     return () => mm.revert();
@@ -58,11 +74,13 @@ export default function ProjectList({ projects, heading, showMore }: Props) {
       )}
 
       <ul className={styles.list} onPointerLeave={() => setActive(null)}>
+        <span className={styles.topRule} data-project-top-rule aria-hidden="true" />
         {projects.map((p, i) => (
           <li key={p.slug} data-project-row className={styles.item}>
             <Link
               href={`/work/${p.slug}`}
               className={styles.row}
+              data-project-inner
               data-cursor="view"
               data-cursor-text="View"
               onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
@@ -84,6 +102,7 @@ export default function ProjectList({ projects, heading, showMore }: Props) {
                 <span>{p.year}</span>
               </span>
             </Link>
+            <span className={styles.rowLine} data-project-line aria-hidden="true" />
           </li>
         ))}
       </ul>

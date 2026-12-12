@@ -35,21 +35,36 @@
 }
 
 .segBtn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
   min-height: 36px;
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--dark);
-  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  transition: color 0.25s var(--ease-out);
 }
 
 .segBtn[aria-pressed="true"] {
-  background: var(--dark);
   color: #fff;
+}
+
+.segActiveBg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--dark);
+  z-index: 0;
+}
+
+.segLabel {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .urlReadout {
@@ -158,9 +173,19 @@
   z-index: 2;
   height: 100%;
   max-width: 100%;
+  overflow: hidden;
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 16px 40px rgba(28, 29, 32, 0.12);
-  transition: width 0.35s var(--ease-out);
+  transition:
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s var(--ease-out),
+    margin 0.45s var(--ease-out);
+}
+
+.frameShell[data-device="true"] {
+  border-radius: 18px;
+  box-shadow: 0 22px 54px rgba(28, 29, 32, 0.18), 0 0 0 1px rgba(28, 29, 32, 0.12);
 }
 
 .iframe {

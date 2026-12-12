@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MapPin } from "lucide-react";
+import { ArrowDown, MapPin } from "lucide-react";
 import { site } from "@/data/site";
 import { whenIntroDone } from "@/lib/intro";
 import styles from "./Hero.module.css";
@@ -35,11 +35,11 @@ export default function Hero() {
       tl.fromTo(
         q("[data-frame]"),
         { clipPath: "inset(100% 0% 0% 0%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" }
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 1.35, ease: "expo.inOut" }
       )
-        .fromTo(q("[data-img]"), { scale: 1.24 }, { scale: 1, duration: 1.8, ease: "expo.out" }, "<")
-        .fromTo(q("[data-reveal]"), { y: 24 }, { y: 0, duration: 1.0, stagger: 0.08 }, 0.18)
-        .fromTo(q("[data-fade]"), { y: 14 }, { y: 0, duration: 0.85, stagger: 0.08 }, 0.28);
+        .fromTo(q("[data-img]"), { scale: 1.24 }, { scale: 1, duration: 1.85, ease: "expo.out" }, "<")
+        .fromTo(q("[data-reveal]"), { yPercent: 115 }, { yPercent: 0, duration: 1.05, stagger: 0.08 }, 0.16)
+        .fromTo(q("[data-fade]"), { y: 18 }, { y: 0, duration: 0.9, stagger: 0.08 }, 0.28);
       const stopWaiting = whenIntroDone(() => tl.play());
 
       // --- Scroll-linked motion ---
@@ -52,12 +52,19 @@ export default function Hero() {
       };
 
       gsap.to(q("[data-parallax]"), {
-        y: () => window.innerHeight * 0.18,
+        y: () => window.innerHeight * 0.2,
+        scale: 1.04,
         ease: "none",
         scrollTrigger,
       });
       gsap.to(q('[data-row="1"]'), {
         x: () => -window.innerWidth * 0.35,
+        ease: "none",
+        scrollTrigger,
+      });
+      gsap.to(q("[data-hero-aside]"), {
+        y: -36,
+        opacity: 0.25,
         ease: "none",
         scrollTrigger,
       });
@@ -96,20 +103,26 @@ export default function Hero() {
         </span>
       </h1>
 
-      <div className={`${styles.aside} ${styles.left}`} data-fade>
-        <span className={styles.badge}>
+      <div className={`${styles.aside} ${styles.left}`} data-hero-aside>
+        <span className={styles.badge} data-fade>
           <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
           {site.badge}
         </span>
       </div>
 
-      <p className={`${styles.aside} ${styles.right}`}>
-        {site.roleLines.map((line) => (
-          <span className={styles.roleMask} key={line}>
-            <span className={styles.roleInner} data-reveal>{line}</span>
-          </span>
-        ))}
-      </p>
+      <div className={`${styles.aside} ${styles.right}`} data-hero-aside>
+        <p className={styles.roleCopy}>
+          {site.roleLines.map((line) => (
+            <span className={styles.roleMask} key={line}>
+              <span className={styles.roleInner} data-reveal>{line}</span>
+            </span>
+          ))}
+        </p>
+        <span className={styles.scrollCue} data-fade aria-hidden="true">
+          <span className={styles.scrollLabel}>Scroll</span>
+          <ArrowDown size={14} strokeWidth={1.6} className={styles.scrollArrow} />
+        </span>
+      </div>
     </section>
   );
 }
