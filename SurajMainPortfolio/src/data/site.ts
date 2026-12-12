@@ -32,6 +32,35 @@ export interface Project {
 
 const projects: Project[] = [
   {
+    slug: "urbannest",
+    title: "UrbanNest Real Estate",
+    category: "Real Estate Portal",
+    group: "apps",
+    year: "2026",
+    role: "Frontend Portal & Interactive Tools",
+    kind: "Concept project",
+    problem: "Property buyers need to compare likely monthly costs alongside location and amenities before arranging a viewing.",
+    solution: "I brought listing comparison, a mortgage estimate and the tour request into one browsing flow. An agent could use the shortlist to prepare a more focused viewing.",
+    demoScope: "Listings, finance estimates and tour requests are examples. Requests do not book a viewing with an agent.",
+    description:
+      "Luxury residential property portal featuring multi-criteria search filters, side-by-side listing comparisons, an interactive mortgage calculator, tour booking, and an admin listing manager.",
+    highlights: [
+      "Rich property dossiers with RERA details, architectural specs, amenities, and multi-room galleries.",
+      "Side-by-side Compare Modal and real-time EMI / down-payment Mortgage Calculator.",
+      "Authenticated admin console for managing listings, tour requests, and featured stock.",
+    ],
+    image: "/images/projects/urbannest.png",
+    gallery: [
+      { src: "/images/projects/gallery/urbannest-2.png", alt: "UrbanNest curated real estate catalog" },
+      { src: "/images/projects/gallery/urbannest-3.png", alt: "UrbanNest admin portal authentication view" },
+    ],
+    tags: ["React", "Vite", "Tailwind CSS", "SPA"],
+    architecture: "Vite + React SPA with multi-criterion client filtering, interactive EMI calculations, and SPA fallback routing for deep property/admin URLs.",
+    link: "https://urbannest-estates.vercel.app/",
+    adminLink: "https://urbannest-estates.vercel.app/admin",
+    repo: "https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/urbannest",
+  },
+  {
     slug: "helios-home",
     title: "Helios Home",
     category: "CleanTech Platform",
@@ -230,35 +259,6 @@ const projects: Project[] = [
     tags: ["Next.js App Router", "PostgreSQL", "PGlite", "Supabase"],
     architecture: "Next.js App Router full-stack build running embedded PGlite PostgreSQL in serverless /tmp storage with schema migrations and strict security policies.",
     link: "https://greeni-microgreens-store.vercel.app/",
-  },
-  {
-    slug: "urbannest",
-    title: "UrbanNest Real Estate",
-    category: "Real Estate Portal",
-    group: "apps",
-    year: "2026",
-    role: "Frontend Portal & Interactive Tools",
-    kind: "Concept project",
-    problem: "Property buyers need to compare likely monthly costs alongside location and amenities before arranging a viewing.",
-    solution: "I brought listing comparison, a mortgage estimate and the tour request into one browsing flow. An agent could use the shortlist to prepare a more focused viewing.",
-    demoScope: "Listings, finance estimates and tour requests are examples. Requests do not book a viewing with an agent.",
-    description:
-      "Luxury residential property portal featuring multi-criteria search filters, side-by-side listing comparisons, an interactive mortgage calculator, tour booking, and an admin listing manager.",
-    highlights: [
-      "Rich property dossiers with RERA details, architectural specs, amenities, and multi-room galleries.",
-      "Side-by-side Compare Modal and real-time EMI / down-payment Mortgage Calculator.",
-      "Authenticated admin console for managing listings, tour requests, and featured stock.",
-    ],
-    image: "/images/projects/urbannest.png",
-    gallery: [
-      { src: "/images/projects/gallery/urbannest-2.png", alt: "UrbanNest curated real estate catalog" },
-      { src: "/images/projects/gallery/urbannest-3.png", alt: "UrbanNest admin portal authentication view" },
-    ],
-    tags: ["React", "Vite", "Tailwind CSS", "SPA"],
-    architecture: "Vite + React SPA with multi-criterion client filtering, interactive EMI calculations, and SPA fallback routing for deep property/admin URLs.",
-    link: "https://urbannest-estates.vercel.app/",
-    adminLink: "https://urbannest-estates.vercel.app/admin",
-    repo: "https://github.com/SurajReddy469/FrameForge-Portfolio-/tree/main/projects/urbannest",
   },
   {
     slug: "soniq-x1-pro",
