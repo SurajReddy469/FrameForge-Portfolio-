@@ -25,10 +25,29 @@ out/
 .system_generated/
 scratch/
 .vercel/
-portfolio-monitor/data/state.json
 
 # Independent sub-repo (tracked at github.com/SurajReddy469/greeni-microgreens)
 greeni-microgreens/
+
+# Local-only extra websites & helpers (kept on disk, excluded from portfolio GitHub repo)
+CareBridge/
+VillaProject/
+FStack-Portfolio/
+all-sites-hub/
+selected-showcase/
+luxecart/
+portfolio-monitor/
+local-serve.mjs
+projects/atelierforma/
+projects/aurabotanica/
+projects/aurelia-medical/
+projects/canvascurator/
+projects/croma-flashsale/
+projects/gourmethaven/
+projects/maisoncacao/
+projects/nordicroast/
+projects/pawandcobble/
+projects/zerogravity/
 
 # Environment and Secrets
 .env

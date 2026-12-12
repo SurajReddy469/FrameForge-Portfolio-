@@ -18,7 +18,7 @@ Curated portfolio hub and live engineering showcase by **Suraj Reddy**, featurin
 | 05 | **TouchTree** | 3D Travel Atlas | https://touchtree-atlas.vercel.app/ | [Host Console](https://touchtree-atlas.vercel.app/admin/) | [`projects/touchtree`](projects/touchtree) |
 | 06 | **STRIDE Athletics** | Full-Stack Commerce (SQLite) | https://stride-athletics-store.vercel.app/ | [Store Overview](https://stride-athletics-store.vercel.app/admin) | [`projects/stride-athletics`](projects/stride-athletics) |
 | 07 | **FreshBasket** | Grocery Marketplace | https://freshbasket-market.vercel.app/ | Storefront SPA | [`projects/freshbasket`](projects/freshbasket) |
-| 08 | **Greeni Microgreens** | Farm E-Commerce (PGlite / Postgres) | https://greeni-microgreens-store.vercel.app/ | [Shop](https://greeni-microgreens-store.vercel.app/shop) | `SurajReddy469/greeni-microgreens` |
+| 08 | **Greeni Microgreens** | Farm E-Commerce (PGlite / Postgres) | https://greeni-microgreens-store.vercel.app/ | [Shop](https://greeni-microgreens-store.vercel.app/shop) | [`SurajReddy469/greeni-microgreens`](https://github.com/SurajReddy469/greeni-microgreens) |
 | 09 | **SONIQ X1 Pro** | Acoustic Hardware | https://soniq-x1-pro-audio.vercel.app/ | [Checkout](https://soniq-x1-pro-audio.vercel.app/checkout) · [Track Order](https://soniq-x1-pro-audio.vercel.app/track-order) | [`projects/soniq-x1-pro`](projects/soniq-x1-pro) |
 
 ---

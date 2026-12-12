@@ -259,6 +259,7 @@ const projects: Project[] = [
     tags: ["Next.js App Router", "PostgreSQL", "PGlite", "Supabase"],
     architecture: "Next.js App Router full-stack build running embedded PGlite PostgreSQL in serverless /tmp storage with schema migrations and strict security policies.",
     link: "https://greeni-microgreens-store.vercel.app/",
+    repo: "https://github.com/SurajReddy469/greeni-microgreens",
   },
   {
     slug: "soniq-x1-pro",
