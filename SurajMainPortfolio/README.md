@@ -1,6 +1,6 @@
-# Code by Suraj — Portfolio
+# FStack — Portfolio
 
-Personal & freelance developer portfolio for **Suraj Reddy** (`Code by Suraj`), built with Next.js App Router, TypeScript, GSAP, Framer Motion, and Lenis.
+Personal & freelance developer portfolio for **Suraj Reddy** (`FStack`), built with Next.js App Router, TypeScript, GSAP, Framer Motion, and Lenis.
 
 ## Project Structure
 

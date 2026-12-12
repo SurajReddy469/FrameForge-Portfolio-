@@ -2,7 +2,7 @@ import PageHero from "@/components/sections/PageHero";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/privacy", "Privacy", "How Code by Suraj handles project inquiries, optional WhatsApp details, visitor analytics and embedded project previews.");
+export const metadata = pageMetadata("/privacy", "Privacy", "How FStack handles project inquiries, optional WhatsApp details, visitor analytics and embedded project previews.");
 export default function PrivacyPage() {
   return <main id="main"><PageHero kicker="(Privacy)" title="Your information." />
     <article className="reading-copy">

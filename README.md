@@ -1,8 +1,8 @@
-﻿# Code by Suraj — Full-Stack Web Portfolio
+﻿# FStack — Full-Stack Web Portfolio
 
 Curated portfolio hub and live engineering showcase by **Suraj Reddy**, featuring **9 production web applications** deployed live on Vercel with interactive embedded previews.
 
-**Live Portfolio Hub:** https://code-by-suraj.vercel.app
+**Live Portfolio Hub:** https://fstack-portfolio.vercel.app
 **GitHub Pages Directory:** https://surajreddy469.github.io/FrameForge-Portfolio-/
 
 ---
