@@ -38,12 +38,12 @@ export default function Preloader() {
     const counter = { value: 0 };
 
     const ctx = gsap.context(() => {
-      const slot = 0.28;
-      const enterDur = 0.18;
-      const holdDur = 0.08;
+      const slot = 0.38;
+      const enterDur = 0.15;
+      const holdDur = 0.10;
       const exitDur = 0.11;
       const countDuration = words.length * slot + 0.06;
-      const exitAt = words.length * slot + 0.1;
+      const exitAt = words.length * slot + 0.12;
 
       const tl = gsap.timeline({
         onComplete: () => {
