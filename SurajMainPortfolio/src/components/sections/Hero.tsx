@@ -35,11 +35,11 @@ export default function Hero() {
       tl.fromTo(
         q("[data-frame]"),
         { clipPath: "inset(100% 0% 0% 0%)" },
-        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: "expo.inOut" }
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" }
       )
-        .fromTo(q("[data-img]"), { scale: 1.18 }, { scale: 1, duration: 1.15, ease: "expo.out" }, "<")
-        .fromTo(q("[data-reveal]"), { y: 18 }, { y: 0, duration: 0.65, stagger: 0.05 }, 0)
-        .fromTo(q("[data-fade]"), { y: 10 }, { y: 0, duration: 0.5, stagger: 0.06 }, 0.05);
+        .fromTo(q("[data-img]"), { scale: 1.24 }, { scale: 1, duration: 1.8, ease: "expo.out" }, "<")
+        .fromTo(q("[data-reveal]"), { y: 24 }, { y: 0, duration: 1.0, stagger: 0.08 }, 0.18)
+        .fromTo(q("[data-fade]"), { y: 14 }, { y: 0, duration: 0.85, stagger: 0.08 }, 0.28);
       const stopWaiting = whenIntroDone(() => tl.play());
 
       // --- Scroll-linked motion ---

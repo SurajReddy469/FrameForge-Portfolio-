@@ -57,6 +57,12 @@ export default function LiveSiteStage({
     setLoaded(false);
   }, [activeUrl, reloadKey, viewMode]);
 
+  useEffect(() => {
+    if (loaded || viewMode !== "live") return;
+    const timer = window.setTimeout(() => setLoaded(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, [loaded, viewMode, activeUrl, reloadKey]);
+
   if (!canEmbedConfig || !activeUrl || remoteLocalBlocked) {
     return (
       <section className={styles.wrap} aria-label={`${title} preview`}>
@@ -184,19 +190,17 @@ export default function LiveSiteStage({
         <ParallaxImage src={coverImage} alt={coverAlt} ratio="16 / 9" sizes="100vw" priority />
       ) : (
         <div className={styles.stage} data-lenis-prevent>
-          {!loaded && (
-            <div className={styles.backdrop} aria-hidden="true">
-              <Image
-                src={coverImage}
-                alt=""
-                fill
-                sizes="100vw"
-                priority
-                className={styles.backdropImg}
-              />
-              <div className={styles.loadingPill}>Loading interactive preview…</div>
-            </div>
-          )}
+          <div className={`${styles.backdrop} ${loaded ? styles.backdropDone : ""}`} aria-hidden="true">
+            <Image
+              src={coverImage}
+              alt=""
+              fill
+              sizes="100vw"
+              priority
+              className={styles.backdropImg}
+            />
+            <div className={styles.loadingPill}>Loading interactive preview…</div>
+          </div>
           <div className={styles.frameShell} style={{ width: viewport }}>
             <iframe
               key={`${activeUrl}-${reloadKey}`}

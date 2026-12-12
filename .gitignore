@@ -17,6 +17,7 @@ out/
 *.zip
 *.mp4
 *.mov
+!AAG/public/media/hero.mp4
 .impeccable/
 .stride-local/
 .greeni/

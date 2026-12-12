@@ -38,12 +38,12 @@ export default function Preloader() {
     const counter = { value: 0 };
 
     const ctx = gsap.context(() => {
-      const slot = 0.38;
-      const enterDur = 0.15;
-      const holdDur = 0.10;
-      const exitDur = 0.11;
-      const countDuration = words.length * slot + 0.06;
-      const exitAt = words.length * slot + 0.12;
+      const slot = 0.65;
+      const enterDur = 0.24;
+      const holdDur = 0.24;
+      const exitDur = 0.14;
+      const countDuration = words.length * slot + 0.08;
+      const exitAt = words.length * slot + 0.18;
 
       const tl = gsap.timeline({
         onComplete: () => {
@@ -83,14 +83,14 @@ export default function Preloader() {
       const dropHeight = curve ? curve.offsetHeight : Math.round(window.innerHeight * 0.12);
 
       tl.addLabel("exit", exitAt)
-        .to(q("[data-content]"), { autoAlpha: 0, y: -32, duration: 0.3, ease: "power2.in" }, "exit")
-        .fromTo(path, { attr: { d: FLAT } }, { attr: { d: CURVE }, duration: 0.3, ease: "power2.in" }, "exit")
+        .to(q("[data-content]"), { autoAlpha: 0, y: -36, duration: 0.42, ease: "power2.in" }, "exit")
+        .fromTo(path, { attr: { d: FLAT } }, { attr: { d: CURVE }, duration: 0.42, ease: "power2.in" }, "exit")
         .to(
           root,
-          { y: () => -(window.innerHeight + dropHeight), duration: 0.58, ease: "power4.inOut" },
-          "exit+=0.08"
+          { y: () => -(window.innerHeight + dropHeight), duration: 0.78, ease: "power4.inOut" },
+          "exit+=0.1"
         )
-        .add(() => markIntroDone(), "exit+=0.26");
+        .add(() => markIntroDone(), "exit+=0.36");
     }, root);
 
     return () => {
