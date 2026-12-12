@@ -1,23 +1,83 @@
 .section, .split, .dark { padding: clamp(3.5rem, 7.5vw, 7rem) var(--gutter); }
 .section h2, .split h2, .dark h2 { font-size: clamp(2.2rem, 4.8vw, 4.75rem); font-weight: 500; line-height: 1.03; letter-spacing: -.045em; }
 .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
+.headingLine { display: block; }
 .heading a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: underline; text-underline-offset: .25em; padding-block: .5rem; }
+
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
-.cards article { display: flex; flex-direction: column; border-top: 2px solid var(--dark); padding-top: 1.3rem; }
+.card { position: relative; display: flex; flex-direction: column; }
+.cardRule {
+  display: block;
+  height: 2px;
+  background: var(--dark);
+  transform-origin: left center;
+  transition: background-color .35s var(--ease-out);
+  will-change: transform;
+}
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 1.3rem;
+  transition: transform .45s var(--ease-out);
+  will-change: transform;
+}
+@media (hover: hover) {
+  .card:hover .cardRule { background: var(--accent); }
+  .card:hover .cardBody { transform: translateY(-4px); }
+}
+
 .cards h3, .dark h3, .steps h3 { font-size: clamp(1.4rem, 2.25vw, 2.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
-.cards p, .dark p, .steps p, .questions p { margin-top: .8rem; max-width: 55ch; line-height: 1.6; }
+.cards p, .dark p, .steps p, .faqAnswer { margin-top: .8rem; max-width: 55ch; line-height: 1.6; text-wrap: pretty; }
 .cards ul { list-style: disc; padding: 1.3rem 0 1.5rem 1.15rem; line-height: 1.8; }
 .price { margin-top: auto; padding-block: 1rem; border-block: 1px solid #c9cbcd; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
 .price strong { font-size: 1.35rem; font-weight: 550; }
 .note { margin-top: 1.3rem; color: #55585e; }
+
 .dark, .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); }
 .dark { background: var(--dark); color: white; }
 .dark p { color: #dadddf; }
 .split { border-top: 1px solid #d2d3d4; }
+
+.rowRule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #bdbfc1;
+  transform-origin: left center;
+  will-change: transform;
+}
+
 .steps { margin: 0; padding-left: 1.7rem; }
-.steps li, .questions details { border-top: 1px solid #bdbfc1; padding: 1.25rem 0; }
-.steps li { padding-left: .5rem; }
+.stepItem { position: relative; padding: 1.25rem 0 1.25rem .5rem; }
 .steps li::marker { color: #55585e; font-variant-numeric: tabular-nums; }
-.questions summary { font-size: clamp(1.15rem, 1.65vw, 1.65rem); cursor: pointer; padding-block: .4rem; }
-.questions summary:hover, .heading a:hover { color: #3346b9; }
-@media (max-width: 760px) { .cards, .dark, .split { grid-template-columns: 1fr; } .cards { gap: 2rem; } }
+
+.faqItem { position: relative; padding-bottom: .35rem; }
+.faqBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.25rem 0 .9rem;
+  font-size: clamp(1.15rem, 1.65vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  text-align: left;
+  transition: color .25s var(--ease-out);
+}
+.faqBtn:hover, .faqBtn:focus-visible, .heading a:hover { color: #3346b9; }
+.faqIcon { flex: none; display: inline-flex; opacity: .78; }
+.faqPanel { overflow: hidden; }
+.faqAnswer { margin-top: 0; padding-bottom: 1rem; opacity: .82; }
+
+@media (min-width: 761px) {
+  .stickyCol { position: sticky; top: 6.5rem; align-self: start; }
+}
+
+@media (max-width: 760px) {
+  .cards, .dark, .split { grid-template-columns: 1fr; }
+  .cards { gap: 2rem; }
+}
