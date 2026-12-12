@@ -8,8 +8,6 @@ import MaskReveal from "@/components/ui/MaskReveal";
 import LiveSiteStage from "@/components/work/LiveSiteStage";
 import ProjectActionLinks from "@/components/work/ProjectActionLinks";
 import { site } from "@/data/site";
-import measurements from "@/data/lighthouse.json";
-import { pageMetadata } from "@/lib/metadata";
 import styles from "./project.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -22,7 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = site.projects.find((p) => p.slug === slug);
   if (!project) return { title: "Project not found" };
-  return pageMetadata(`/work/${slug}`, project.title, project.problem, project.image);
+  return { title: project.title, description: project.description };
 }
 
 export default async function ProjectPage({ params }: Params) {
@@ -31,7 +29,6 @@ export default async function ProjectPage({ params }: Params) {
   if (index === -1) notFound();
 
   const project = site.projects[index];
-  const audit = measurements[project.link as keyof typeof measurements];
   const total = site.projects.length;
   const next = total > 1 ? site.projects[(index + 1) % total] : null;
   const num = (n: number) => String(n).padStart(2, "0");
@@ -45,7 +42,7 @@ export default async function ProjectPage({ params }: Params) {
           <div><dt>Category</dt><dd>{project.category}</dd></div>
           <div><dt>Year</dt><dd>{project.year}</dd></div>
           <div><dt>Role</dt><dd>{project.role}</dd></div>
-          <div><dt>Project type</dt><dd>{project.kind}</dd></div>
+          <div><dt>Status</dt><dd>{project.status}</dd></div>
           {project.tags.length > 0 && (
             <div><dt>Stack</dt><dd>{project.tags.join(", ")}</dd></div>
           )}
@@ -56,12 +53,6 @@ export default async function ProjectPage({ params }: Params) {
           repo={project.repo}
           embeddable={project.embeddable}
         />
-      </section>
-
-      <section className={styles.caseBrief} aria-label="Case study">
-        <div><h2>The business problem</h2><p>{project.problem}</p></div>
-        <div><h2>What I built</h2><p>{project.solution}</p></div>
-        <div><h2>Inside the demo</h2><p>{project.demoScope}</p></div>
       </section>
 
       <LiveSiteStage
@@ -84,10 +75,6 @@ export default async function ProjectPage({ params }: Params) {
               ))}
             </ul>
           )}
-          {audit && <div className={styles.archNote}>
-            <h3>Mobile Lighthouse performance</h3>
-            <p><strong>{audit.score}/100</strong> on the live demo homepage. One mobile lab run on {audit.testedAt.slice(0, 10)}, using Lighthouse {audit.version} with simulated throttling.</p>
-          </div>}
           {project.architecture && (
             <div className={styles.archNote}>
               <h3>Engineering architecture</h3>
@@ -113,8 +100,6 @@ export default async function ProjectPage({ params }: Params) {
           ))}
         </section>
       )}
-
-      <div className={styles.inquiry}><Link href="/contact">Start a project like this <ArrowUpRight aria-hidden="true" /></Link></div>
 
       {next && (
         <section className={styles.next} aria-label="Next project">

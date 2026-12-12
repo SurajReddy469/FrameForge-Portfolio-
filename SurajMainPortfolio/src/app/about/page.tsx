@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/metadata";
+import type { Metadata } from "next";
 import PageHero from "@/components/sections/PageHero";
 import ParallaxImage from "@/components/ui/ParallaxImage";
 import MaskReveal from "@/components/ui/MaskReveal";
@@ -7,7 +7,10 @@ import { site } from "@/data/site";
 import { aboutPage } from "@/data/pages";
 import styles from "./about.module.css";
 
-export const metadata = pageMetadata("/about", "About Suraj", "Meet Suraj Reddy, an independent web developer in India. Learn how he works with founders and small teams from the first sketch to launch.");
+export const metadata: Metadata = {
+  title: "About",
+  description: `About ${site.name}: freelance services, skills, and background.`,
+};
 
 export default function AboutPage() {
   return (
@@ -17,8 +20,8 @@ export default function AboutPage() {
       <section className={styles.intro}>
         <div className={styles.photo}>
           <ParallaxImage
-            src={process.env.ABOUT_PHOTO_PATH || site.portrait.src}
-            alt={process.env.ABOUT_PHOTO_PATH ? site.name : site.portrait.alt}
+            src={site.portrait.src}
+            alt={site.portrait.alt}
             ratio="3 / 4"
             sizes="(max-width: 899px) 92vw, 40vw"
             priority
@@ -57,6 +60,19 @@ export default function AboutPage() {
             Browse {site.projects.length} builds
           </MagneticButton>
         </div>
+      </section>
+
+      <section className={styles.education} aria-labelledby="edu-heading" style={{ borderTop: "1px solid rgba(28, 29, 32, 0.14)" }}>
+        <h2 id="edu-heading" className={styles.sectionTitle}>Education</h2>
+        <ol className={styles.timeline}>
+          {site.education.map((item, i) => (
+            <li key={i} className={styles.entry}>
+              <span className={styles.period}>{item.period}</span>
+              <span className={styles.entryTitle}>{item.title}</span>
+              <span className={styles.place}>{item.place}</span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className={styles.skills}>

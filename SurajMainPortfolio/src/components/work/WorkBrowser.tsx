@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { LayoutGrid, List } from "lucide-react";
-import type { ProjectCard, ProjectGroup } from "@/data/site";
+import type { Project, ProjectGroup } from "@/data/site";
 import ProjectPreview from "./ProjectPreview";
 import styles from "./WorkBrowser.module.css";
 
@@ -22,13 +22,16 @@ const FILTERS: { id: Filter; label: string }[] = [
 const ease = [0.76, 0, 0.24, 1] as const;
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
-export default function WorkBrowser({ projects }: { projects: ProjectCard[] }) {
+export default function WorkBrowser({ projects }: { projects: Project[] }) {
   const [view, setView] = useState<View>("list");
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<number | null>(null);
   const reduce = useReducedMotion();
 
-  const filtered = filter === "all" ? projects : projects.filter(p => p.group === filter);
+  const filtered = useMemo(
+    () => (filter === "all" ? projects : projects.filter((p) => p.group === filter)),
+    [projects, filter]
+  );
 
   const layoutT = { duration: reduce ? 0 : 0.75, ease };
   const pillT = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 420, damping: 34 };
@@ -134,7 +137,7 @@ export default function WorkBrowser({ projects }: { projects: ProjectCard[] }) {
             key={p.slug}
             layout
             className={styles.item}
-            initial={false}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               layout: layoutT,
@@ -165,7 +168,7 @@ export default function WorkBrowser({ projects }: { projects: ProjectCard[] }) {
               <motion.span layout="position" className={styles.title}>{p.title}</motion.span>
               <motion.span layout="position" className={styles.meta}>
                 <span>{p.category}</span>
-                <span>{p.kind}</span>
+                <span>{p.year}</span>
               </motion.span>
             </Link>
           </motion.li>

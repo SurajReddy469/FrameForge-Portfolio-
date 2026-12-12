@@ -67,13 +67,3 @@ img { display: block; max-width: 100%; }
   font-size: clamp(1.25rem, 2.5vw, 2rem);
   letter-spacing: -0.02em;
 }
-
-.reading-copy { max-width: 52rem; margin-inline: var(--gutter); padding-bottom: clamp(4rem, 8vw, 8rem); line-height: 1.65; overflow-wrap: anywhere; }
-.reading-copy h2 { font-size: clamp(1.4rem, 2.1vw, 2.1rem); margin: 2rem 0 .5rem; font-weight: 500; letter-spacing: -.025em; }
-.reading-copy p + p { margin-top: 1rem; }
-.reading-copy a { text-decoration: underline; text-underline-offset: .2em; }
-:where(a, button, summary, input, select, textarea, [id]) { scroll-margin-top: 6rem; }
-:where(a, button, summary):active { opacity: .8; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}

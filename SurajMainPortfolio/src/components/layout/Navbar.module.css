@@ -98,7 +98,3 @@ a:focus-visible .roll > span { transform: translateY(-100%); }
   .burger { display: none; }
   .overlay { display: none; }
 }
-
-.closeMenu { position: absolute; right: var(--gutter); top: 1.5rem; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
-.overlay { z-index: 110; }
-.link { display: inline-flex; align-items: center; min-height: 44px; }

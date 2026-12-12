@@ -5,14 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { ProjectCard } from "@/data/site";
+import type { Project } from "@/data/site";
 import MaskReveal from "@/components/ui/MaskReveal";
 import MagneticButton from "@/components/ui/MagneticButton";
 import ProjectPreview from "@/components/work/ProjectPreview";
 import styles from "./ProjectList.module.css";
 
 type Props = {
-  projects: ProjectCard[];
+  projects: Project[];
   heading?: string;
   showMore?: boolean;
 };
@@ -65,7 +65,7 @@ export default function ProjectList({ projects, heading, showMore }: Props) {
   if (projects.length === 0) return null;
 
   return (
-    <section id="featured-work" ref={rootRef} className={styles.work} aria-label={heading ?? "Projects"}>
+    <section ref={rootRef} className={styles.work} aria-label={heading ?? "Projects"}>
       {heading && (
         <header className={styles.head}>
           <MaskReveal as="h2" className={styles.heading} text={heading} />
@@ -73,8 +73,8 @@ export default function ProjectList({ projects, heading, showMore }: Props) {
         </header>
       )}
 
-      <span className={styles.topRule} data-project-top-rule aria-hidden="true" />
       <ul className={styles.list} onPointerLeave={() => setActive(null)}>
+        <span className={styles.topRule} data-project-top-rule aria-hidden="true" />
         {projects.map((p, i) => (
           <li key={p.slug} data-project-row className={styles.item}>
             <Link
@@ -99,7 +99,7 @@ export default function ProjectList({ projects, heading, showMore }: Props) {
               <span className={styles.title}>{p.title}</span>
               <span className={styles.meta}>
                 <span>{p.category}</span>
-                <span>{p.kind}</span>
+                <span>{p.year}</span>
               </span>
             </Link>
             <span className={styles.rowLine} data-project-line aria-hidden="true" />
@@ -110,7 +110,7 @@ export default function ProjectList({ projects, heading, showMore }: Props) {
       {showMore && (
         <div className={styles.more}>
           <MagneticButton href="/work" variant="outline" shape="pill">
-            Explore all nine projects
+            More work
           </MagneticButton>
         </div>
       )}

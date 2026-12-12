@@ -1,15 +1,28 @@
+/**
+ * EDITABLE PAGE COPY
+ * Personal facts (name, email, skills, services, education, projects) stay in site.ts.
+ */
+
 export const aboutPage = {
-  kicker: "(About Suraj)",
-  heading: "The person building your site.",
+  kicker: "(About)",
+  heading: "Code, craft, and products built to ship.",
   bio: [
-    "I’m Suraj Reddy, a freelance web developer in India. I build sites for people with a clear idea of what their business needs, even when they’re still figuring out the technical part.",
-    "I start with a task your customer needs to finish. We sketch it together, try it in a working preview and talk through the trade-offs in plain language. You can send feedback directly to me at each milestone.",
-    "I use React and Next.js for the interface and add a database when your team needs to manage orders, bookings or content. I’m available for freelance projects and agree on a communication schedule with you at kickoff.",
+    "I’m Suraj Reddy Chalamalla, a freelance web developer and computer science student based in India. I build fast, responsive websites and full-stack web applications using Next.js, React, TypeScript, and modern databases.",
+    "From responsive brand sites with smooth motion to custom full-stack web applications and dashboards, I focus on visual clarity, performance, and reliable engineering.",
   ],
 };
-export const workPage = { kicker: "(Work)", heading: "Selected work" };
+
+export const workPage = {
+  kicker: "(Work)",
+  heading: "Selected work",
+};
+
 export const contactPage = {
-  kicker: "(Start a project)",
-  heading: "What are you building?",
-  intro: "Tell me who the site is for and what you want it to help them do. I aim to reply within one business day with questions or a next step.",
+  kicker: "(Start a Project)",
+  heading: "Let’s build together.",
+  intro:
+    "Looking for a developer to build your website, web app, or interactive frontend? Share a few details below and I’ll get back to you promptly.",
+  // Form endpoint, e.g. a Formspree URL. Set it in .env.local (see .env.local.example).
+  // While empty, the form is shown but disabled, and nothing is ever reported as "sent".
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
 };

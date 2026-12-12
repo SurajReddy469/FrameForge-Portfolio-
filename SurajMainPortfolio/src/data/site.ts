@@ -1,5 +1,3 @@
-import { profile } from "./profile";
-
 /**
  * CENTRAL EDITABLE DATA
  * Personal details, services, and featured freelance/engineering projects.
@@ -14,10 +12,7 @@ export interface Project {
   group: ProjectGroup;
   year: string;
   role: string;
-  kind: "Concept project" | "Commissioned project";
-  problem: string;
-  solution: string;
-  demoScope: string;
+  status: string;
   description: string;
   highlights: string[];
   image: string;
@@ -38,15 +33,12 @@ const projects: Project[] = [
     group: "apps",
     year: "2026",
     role: "UI Architecture & Frontend Engineering",
-    kind: "Concept project",
-    problem: "Homeowners need to understand how a battery changes their evening energy use before asking an installer for a survey.",
-    solution: "I connected the household load controls to a day-long energy simulation and a survey request. An installer can use the same scenario to explain a proposed system.",
-    demoScope: "The calculator uses illustrative assumptions. Survey requests stay in the browser, and the demo does not dispatch an installer.",
+    status: "Live",
     description:
-      "Nordic daylight residential solar, battery storage, and EV energy configurator with an interactive 24-hour energy flow studio, illustrative savings calculator, and a site-survey dispatch demo.",
+      "Nordic daylight residential solar, battery storage, and EV energy configurator with an interactive 24-hour energy flow studio, 30% Federal ITC ROI calculator, and live site-survey dispatch console.",
     highlights: [
       "Animated 24-hour solar, battery, grid, and EV flow telemetry with interactive time scrubber and blackout simulation.",
-      "Illustrative payback model with an adjustable household load and a fixed incentive assumption.",
+      "Live 30% Federal ITC ROI and monthly payback calculator calibrated to household energy load.",
       "Connected site-survey request drawer paired with an operational dispatch view on /admin.",
     ],
     image: "/images/projects/helios-home.jpg",
@@ -67,10 +59,7 @@ const projects: Project[] = [
     group: "spatial",
     year: "2026",
     role: "Creative Direction & Motion Engineering",
-    kind: "Concept project",
-    problem: "A diner choosing a tasting menu needs to understand the food and find a suitable table in the same visit.",
-    solution: "I designed the menu filters and seating flow together. A guest can narrow the menu by dietary preference, then choose a table while the meal is still in mind.",
-    demoScope: "The guest and host views demonstrate a reservation workflow. Requests do not reserve a table at a restaurant.",
+    status: "Live",
     description:
       "Atmospheric Indian hearth-dining showcase featuring a choreographed video hero, 15-dish seasonal signature menu, tasting courses, interactive seating reservation drawer, and Maître d’ operations console.",
     highlights: [
@@ -96,10 +85,7 @@ const projects: Project[] = [
     group: "commerce",
     year: "2026",
     role: "Editorial UI & E-Commerce Engineering",
-    kind: "Concept project",
-    problem: "Buying an unfamiliar garment online raises two questions: how will it fit, and what goes with it?",
-    solution: "I built fabric inspection, a fit quiz and a look builder around the same catalog so shoppers can compare pieces before adding a look to the bag.",
-    demoScope: "The catalog manager, bag and checkout demonstrate store operations. Orders are examples and no payments are collected.",
+    status: "Live",
     description:
       "12-piece editorial fashion atelier storefront with pointer-driven zoom inspection, colorway variants, Look Builder styling, interactive Fit Quiz, slide-out shopping bag, and live catalog manager.",
     highlights: [
@@ -125,10 +111,7 @@ const projects: Project[] = [
     group: "spatial",
     year: "2026",
     role: "Spatial 3D & Next.js Engineering",
-    kind: "Concept project",
-    problem: "Guests often know the atmosphere they want before they know which destination to search for.",
-    solution: "I paired a navigable globe with mood and date filters. Guests can move from an idea for a trip to a shortlist of stays and an estimated reservation.",
-    demoScope: "The atlas and host console use a curated sample inventory. Dates and estimates do not represent live availability.",
+    status: "Live",
     description:
       "Interactive 3D architectural stays atlas with spatial globe navigation, mood and date discovery, curated global destination dossiers, and a synchronized host reservation console.",
     highlights: [
@@ -154,10 +137,7 @@ const projects: Project[] = [
     group: "commerce",
     year: "2026",
     role: "Full-Stack Storefront & Database Engineering",
-    kind: "Concept project",
-    problem: "Footwear shoppers need size-level availability, and the shop team needs a way to keep it current.",
-    solution: "I connected size selection, stock checks and order handling to the same SQLite catalog. The owner view shows how a stock adjustment carries through to the storefront.",
-    demoScope: "The catalog and orders are demo data. A commercial launch would need durable hosted storage, protected operations and a payment provider.",
+    status: "Live on Vercel",
     description:
       "Performance footwear e-commerce storefront backed by a Node.js and SQLite persistence layer with synchronized stock controls, order fulfillment workflows, and an owner catalog console.",
     highlights: [
@@ -183,10 +163,7 @@ const projects: Project[] = [
     group: "commerce",
     year: "2026",
     role: "Full-Stack Commerce & State Architecture",
-    kind: "Concept project",
-    problem: "Building a weekly grocery basket item by item makes repeat buying tedious.",
-    solution: "I connected recipes to their ingredients and built a delivery-slot checkout. Shoppers can assemble a meal in one action and choose when they want it.",
-    demoScope: "The public storefront demonstrates the shopping journey. The repository includes a separate commerce API. The demo does not collect payment or schedule deliveries.",
+    status: "Live",
     description:
       "Full-stack organic grocery storefront featuring a 68-product catalog, shoppable recipe bundles, delivery-slot checkout, recurring subscriptions, and a connected store administration backend.",
     highlights: [
@@ -211,10 +188,7 @@ const projects: Project[] = [
     group: "commerce",
     year: "2026",
     role: "Full-Stack Next.js & PostgreSQL Engineering",
-    kind: "Concept project",
-    problem: "A local farm needs to tell people whether it serves their address before they commit to a recurring order.",
-    solution: "I connected delivery-zone pricing, subscription options and order tracking. A customer can check the delivery terms while choosing a plan.",
-    demoScope: "The showcase uses a development catalog and illustrative orders. Do not enter payment details or expect a delivery.",
+    status: "Live on Vercel",
     description:
       "Hyderabad microgreens farm storefront with a 14-product catalog, three recurring subscription plans, PIN-code delivery zone pricing, order timeline tracking, and a PostgreSQL-backed admin dashboard.",
     highlights: [
@@ -238,10 +212,7 @@ const projects: Project[] = [
     group: "apps",
     year: "2026",
     role: "Frontend Portal & Interactive Tools",
-    kind: "Concept project",
-    problem: "Property buyers need to compare likely monthly costs alongside location and amenities before arranging a viewing.",
-    solution: "I brought listing comparison, a mortgage estimate and the tour request into one browsing flow. An agent could use the shortlist to prepare a more focused viewing.",
-    demoScope: "Listings, finance estimates and tour requests are examples. Requests do not book a viewing with an agent.",
+    status: "Live",
     description:
       "Luxury residential property portal featuring multi-criteria search filters, side-by-side listing comparisons, an interactive mortgage calculator, tour booking, and an admin listing manager.",
     highlights: [
@@ -267,10 +238,7 @@ const projects: Project[] = [
     group: "commerce",
     year: "2026",
     role: "Product Launch UI & Interactive Specs",
-    kind: "Concept project",
-    problem: "A headphone launch page needs to explain differences between editions before a shopper chooses a finish.",
-    solution: "I linked the color selector to product imagery and designed an interactive frequency-response display, then carried the selected edition into checkout.",
-    demoScope: "The bag, checkout and tracking views simulate an order. They do not charge a card or send a shipment.",
+    status: "Live",
     description:
       "Flagship noise-canceling headphone launch site with interactive colorway editions, frequency-response acoustic storytelling, express checkout, and live order tracking.",
     highlights: [
@@ -290,11 +258,90 @@ const projects: Project[] = [
   },
 ];
 
-export const site = { ...profile, projects };
+export const site = {
+  name: "Suraj Reddy Chalamalla",
+  displayName: "Suraj Reddy",
+  brand: "Code by Suraj",
+  roleLines: ["Freelance", "Web Developer"],
+  location: "India",
+  badge: "Available for freelance · India",
+  description:
+    "Portfolio of Suraj Reddy Chalamalla (Code by Suraj) — freelance web developer building fast, interactive websites and full-stack web applications.",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3005"),
 
-export function projectCard({ slug, title, category, group, image, kind }: Project) {
-  return { slug, title, category, group, image, kind };
-}
+  // Preloader greetings (last one stays on screen until the exit)
+  greetings: ["Hello", "నమస్కారం", "नमस्ते", "Bonjour"],
 
-export type ProjectCard = ReturnType<typeof projectCard>;
+  // Abstract sculptural artwork displayed in Hero and About
+  portrait: {
+    src: "/images/hero-artwork.jpg",
+    alt: "Minimalist 3D abstract architectural sculpture in slate, charcoal, and cobalt blue",
+  },
+
+  // Large editorial paragraph on the homepage.
+  intro:
+    "I design and build fast, interactive websites and full-stack web applications for startups, founders, and growing brands — from concept to deployed product.",
+
+  nav: [
+    { label: "Work", href: "/work" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ],
+
+  contact: {
+    email: "surajreddychalamalla@gmail.com",
+    phone: "",
+    socials: [
+      { label: "GitHub", href: "https://github.com/SurajReddy469" },
+    ],
+  },
+
+  resumeUrl: "", // Set to "/resume.pdf" once you add public/resume.pdf
+
+  skills: [
+    "Next.js & React",
+    "TypeScript & JavaScript",
+    "GSAP & Framer Motion",
+    "Full-Stack APIs & Databases",
+    "Responsive UI & Design Systems",
+    "Vercel & Git Deployment",
+  ],
+  services: [
+    "Custom Portfolio & Brand Sites",
+    "Full-Stack Next.js Web Apps",
+    "Interactive Landing Pages",
+    "E-Commerce & Admin Dashboards",
+    "UI Engineering & Redesigns",
+  ],
+  delivery: [
+    {
+      scope: "Landing & Brand Showcase",
+      timeline: "5–7 days",
+      detail: "Custom editorial layout, responsive engineering, motion choreography, and production deployment.",
+    },
+    {
+      scope: "Custom Storefront or Booking Portal",
+      timeline: "1–2 weeks",
+      detail: "Interactive catalog or reservation flow, cart/checkout state, and an owner operations console.",
+    },
+    {
+      scope: "Full-Stack Web App & Admin Suite",
+      timeline: "2–3 weeks",
+      detail: "Next.js App Router, database schema, authentication, API routes, and automated verification.",
+    },
+  ],
+  education: [
+    {
+      period: "Ongoing",
+      title: "B.Tech in Computer Science & Engineering",
+      place: "India",
+    },
+  ],
+  projects,
+};
+
 export type Site = typeof site;

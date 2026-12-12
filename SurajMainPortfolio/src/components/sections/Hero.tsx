@@ -4,11 +4,15 @@ import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { profile as site } from "@/data/profile";
+import { ArrowDown, MapPin } from "lucide-react";
+import { site } from "@/data/site";
 import { whenIntroDone } from "@/lib/intro";
 import styles from "./Hero.module.css";
+
+// "Suraj Reddy" -> ["Suraj", "Reddy"]
+const parts = site.displayName.split(" ");
+const lastName = parts[parts.length - 1];
+const firstNames = parts.slice(0, -1).join(" ");
 
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
@@ -53,6 +57,18 @@ export default function Hero() {
         ease: "none",
         scrollTrigger,
       });
+      gsap.to(q('[data-row="1"]'), {
+        x: () => -window.innerWidth * 0.35,
+        ease: "none",
+        scrollTrigger,
+      });
+      gsap.to(q("[data-hero-aside]"), {
+        y: -36,
+        opacity: 0.25,
+        ease: "none",
+        scrollTrigger,
+      });
+
       return stopWaiting;
     });
 
@@ -69,25 +85,43 @@ export default function Hero() {
             alt={site.portrait.alt}
             fill
             priority
-            sizes="(max-width: 700px) 90vw, 43vw"
+            sizes="(max-width: 700px) 60vw, 440px"
             unoptimized={site.portrait.src.endsWith(".svg")}
             className={styles.img}
           />
         </div>
       </div>
 
-      <div className={styles.copy}>
-        <p className={styles.availability} data-fade><span aria-hidden="true" />{site.badge}</p>
-        <h1 className={styles.headline}>
-          <span className={styles.mask}><span data-reveal>Websites that</span></span>{" "}
-          <span className={styles.mask}><span data-reveal>turn interest</span></span>{" "}
-          <span className={styles.mask}><span data-reveal>into inquiries.</span></span>
-        </h1>
-        <p className={styles.summary} data-fade>I’m Suraj. I build storefronts, booking sites and web apps for independent brands and founders.</p>
-        <div className={styles.actions}>
-          <Link href="/contact" className={styles.primary}>Start a Project <ArrowUpRight aria-hidden="true" size={19} /></Link>
-          <Link href="#featured-work" className={styles.secondary}>Explore My Work <ArrowDownRight aria-hidden="true" size={18} /></Link>
-        </div>
+      <h1 className={styles.name} aria-label={site.displayName}>
+        <span className={`${styles.row} ${styles.rowInline}`} data-row="1" aria-hidden="true">
+          <span className={styles.mask}>
+            <span className={styles.inner} data-reveal>{firstNames}</span>
+          </span>
+          <span className={styles.mask}>
+            <span className={styles.inner} data-reveal>{lastName}</span>
+          </span>
+        </span>
+      </h1>
+
+      <div className={`${styles.aside} ${styles.left}`} data-hero-aside>
+        <span className={styles.badge} data-fade>
+          <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
+          {site.badge}
+        </span>
+      </div>
+
+      <div className={`${styles.aside} ${styles.right}`} data-hero-aside>
+        <p className={styles.roleCopy}>
+          {site.roleLines.map((line) => (
+            <span className={styles.roleMask} key={line}>
+              <span className={styles.roleInner} data-reveal>{line}</span>
+            </span>
+          ))}
+        </p>
+        <span className={styles.scrollCue} data-fade aria-hidden="true">
+          <span className={styles.scrollLabel}>Scroll</span>
+          <ArrowDown size={14} strokeWidth={1.6} className={styles.scrollArrow} />
+        </span>
       </div>
     </section>
   );

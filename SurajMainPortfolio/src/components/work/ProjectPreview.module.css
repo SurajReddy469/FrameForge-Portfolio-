@@ -8,8 +8,6 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   pointer-events: none;
-  visibility: hidden;
-  opacity: 0;
   background: var(--secondary);
   will-change: transform;
 }
