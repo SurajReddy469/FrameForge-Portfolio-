@@ -38,12 +38,12 @@ export default function Preloader() {
     const counter = { value: 0 };
 
     const ctx = gsap.context(() => {
-      const enterDur = 0.2;
-      const holdDur = 0.65;
-      const exitDur = 0.15;
+      const enterDur = 0.3;
+      const holdDur = 0.85;
+      const exitDur = 0.2;
       const slot = enterDur + holdDur + exitDur;
-      const countDuration = words.length * slot + 0.08;
-      const exitAt = words.length * slot + 0.18;
+      const countDuration = words.length * slot + 0.1;
+      const exitAt = words.length * slot + 0.2;
 
       const tl = gsap.timeline({
         paused: true,
@@ -86,14 +86,14 @@ export default function Preloader() {
       const dropHeight = curve ? curve.offsetHeight : Math.round(window.innerHeight * 0.12);
 
       tl.addLabel("exit", exitAt)
-        .to(q("[data-content]"), { autoAlpha: 0, y: -36, duration: 0.42, ease: "power2.in" }, "exit")
-        .fromTo(path, { attr: { d: FLAT } }, { attr: { d: CURVE }, duration: 0.42, ease: "power2.in" }, "exit")
+        .to(q("[data-content]"), { autoAlpha: 0, y: -36, duration: 0.55, ease: "power2.in" }, "exit")
+        .fromTo(path, { attr: { d: FLAT } }, { attr: { d: CURVE }, duration: 0.55, ease: "power2.in" }, "exit")
         .to(
           root,
-          { y: () => -(window.innerHeight + dropHeight), duration: 0.78, ease: "power4.inOut" },
-          "exit+=0.1"
+          { y: () => -(window.innerHeight + dropHeight), duration: 0.95, ease: "power4.inOut" },
+          "exit+=0.12"
         )
-        .add(() => markIntroDone(), "exit+=0.36");
+        .add(() => markIntroDone(), "exit+=0.48");
 
       // Start on a fresh animation frame so hydration doesn't shorten the first greeting.
       const start = gsap.ticker.add(() => { tl.play(0); }, true);
