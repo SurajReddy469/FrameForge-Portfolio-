@@ -23,7 +23,7 @@ export const profile = {
 
   // Large editorial paragraph on the homepage.
   intro:
-    "I’m Suraj, an independent developer in India. I like turning the fiddly parts of running a business into something simple, whether that’s choosing a product size or finding an open table. You’ll work with me from the first sketch through launch.",
+    "Every detail shapes how visitors trust a brand. I pair sharp visual craft, purposeful motion, and clean full-stack architecture to ship fast products from day one.",
 
   nav: [
     { label: "Work", href: "/work" },

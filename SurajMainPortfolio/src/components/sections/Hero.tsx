@@ -83,7 +83,7 @@ export default function Hero() {
           <span className={styles.mask}><span data-reveal>turn interest</span></span>{" "}
           <span className={styles.mask}><span data-reveal>into inquiries.</span></span>
         </h1>
-        <p className={styles.summary} data-fade>I’m Suraj. I build storefronts, booking sites and web apps for independent brands and founders.</p>
+        <p className={styles.summary} data-fade>Fast, custom-engineered websites and interactive web applications crafted for founders, startups, and modern&nbsp;brands.</p>
         <div className={styles.actions}>
           <Link href="/contact" className={styles.primary}>Start a Project <ArrowUpRight aria-hidden="true" size={19} /></Link>
           <Link href="#featured-work" className={styles.secondary}>Explore My Work <ArrowDownRight aria-hidden="true" size={18} /></Link>
