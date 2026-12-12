@@ -6,7 +6,7 @@ Personal & freelance developer portfolio for **Suraj Reddy Chalamalla** (`Code b
 
 ```text
 src/
-├── app/                   # Routes: /, /work, /work/[slug], /about, /contact
+├── app/                   # Home, work, case studies, services, about, contact and privacy
 ├── components/
 │   ├── layout/            # Navbar, Footer, SmoothScroll, Preloader, CustomCursor
 │   ├── sections/          # Hero, AboutSection, ProjectList, ContactSection, PageHero
@@ -14,7 +14,9 @@ src/
 │   ├── contact/           # ContactForm
 │   └── ui/                # MagneticButton, MaskReveal, ParallaxImage
 ├── data/
-│   ├── site.ts            # Personal info, skills, services, education, projects
+│   ├── profile.ts         # Identity, contact, skills and education
+│   ├── site.ts            # Portfolio projects and case studies
+│   ├── offers.ts          # Packages, process and FAQs
 │   └── pages.ts           # Copy for /about, /work, and /contact
 └── lib/
     └── intro.ts           # Preloader → Hero animation coordination
@@ -37,5 +39,7 @@ npm run start
 ## Configuration
 
 Copy `.env.local.example` to `.env.local` and set:
-- `NEXT_PUBLIC_FORM_ENDPOINT` — Formspree endpoint URL for `/contact`
-- `NEXT_PUBLIC_SITE_URL` — Canonical site URL when deployed
+- `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`, `FORMSPREE_ENDPOINT`, or `CONTACT_WEBHOOK_URL` — configure one direct delivery provider for `/api/contact`. The existing `NEXT_PUBLIC_FORM_ENDPOINT` setting is also supported. Without a provider the form offers an email draft and a copyable brief.
+- `NEXT_PUBLIC_SITE_URL` — canonical production origin
+
+Optional photo, mailbox, LinkedIn, Search Console and analytics settings are in `.env.local.example`. Build again after changing public settings. See the [improvement tracker](IMPROVEMENT-CHECKLIST.md) for verified work and outstanding production setup.

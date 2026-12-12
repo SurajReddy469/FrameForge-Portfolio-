@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import Link from "next/link";
+import measurements from "@/data/lighthouse.json";
 import PageHero from "@/components/sections/PageHero";
 import ParallaxImage from "@/components/ui/ParallaxImage";
 import MaskReveal from "@/components/ui/MaskReveal";
@@ -7,12 +9,10 @@ import { site } from "@/data/site";
 import { aboutPage } from "@/data/pages";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `About ${site.name}: freelance services, skills, and background.`,
-};
+export const metadata = pageMetadata("/about", "About Suraj", "Meet Suraj Reddy Chalamalla, an independent web developer in India. Learn how he works with founders and small teams from the first sketch to launch.");
 
 export default function AboutPage() {
+  const soniq = measurements["https://soniq-x1-pro-audio.vercel.app/"];
   return (
     <main id="main">
       <PageHero kicker={aboutPage.kicker} title={aboutPage.heading} size="lg" />
@@ -20,8 +20,8 @@ export default function AboutPage() {
       <section className={styles.intro}>
         <div className={styles.photo}>
           <ParallaxImage
-            src={site.portrait.src}
-            alt={site.portrait.alt}
+            src={process.env.ABOUT_PHOTO_PATH || site.portrait.src}
+            alt={process.env.ABOUT_PHOTO_PATH ? site.name : site.portrait.alt}
             ratio="3 / 4"
             sizes="(max-width: 899px) 92vw, 40vw"
             priority
@@ -31,6 +31,7 @@ export default function AboutPage() {
           {aboutPage.bio.map((para, i) => (
             <MaskReveal key={i} as="p" className={i === 0 ? styles.lead : styles.para} text={para} stagger={0.015} />
           ))}
+          <p className={styles.proof}>One example of that work is SONIQ X1 Pro. Its live homepage scored {soniq.score}/100 in a mobile Lighthouse test on {soniq.testedAt.slice(0, 10)}. <Link href="/work/soniq-x1-pro">See the build and test details</Link>.</p>
           {site.resumeUrl && (
             <div className={styles.resume}>
               <MagneticButton href={site.resumeUrl} download variant="dark" shape="pill">

@@ -1,21 +1,19 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/sections/PageHero";
 import ContactForm from "@/components/contact/ContactForm";
 import { site } from "@/data/site";
 import { contactPage } from "@/data/pages";
 import styles from "./contact.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Get in touch with ${site.name}.`,
-};
+export const metadata = pageMetadata("/contact", "Start a project", "Share your project goals, budget and timeline with freelance web developer Suraj Reddy Chalamalla.");
+
+export const dynamic = "force-dynamic";
 
 export default function ContactPage() {
   const { email, phone, socials } = site.contact;
   const hasServerMail = Boolean(
-    process.env.RESEND_API_KEY || process.env.FORMSPREE_ENDPOINT || process.env.CONTACT_WEBHOOK_URL
+    process.env.RESEND_API_KEY || process.env.FORMSPREE_ENDPOINT || process.env.CONTACT_WEBHOOK_URL || process.env.NEXT_PUBLIC_FORM_ENDPOINT
   );
-  const endpoint = contactPage.formEndpoint || (hasServerMail ? "/api/contact" : "");
 
   return (
     <main id="main" className={styles.page}>
@@ -63,7 +61,7 @@ export default function ContactPage() {
           </dl>
         </div>
 
-        <ContactForm endpoint={endpoint} email={email} />
+        <ContactForm connected={hasServerMail} email={email} />
       </section>
     </main>
   );

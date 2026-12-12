@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { site } from "@/data/site";
+import { profile as site } from "@/data/profile";
 import { useLenis } from "./SmoothScroll";
 import styles from "./Navbar.module.css";
 
@@ -22,8 +22,10 @@ function Roll({ children }: { children: string }) {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const [onDark, setOnDark] = useState(pathname === "/contact");
+  const [onDark, setOnDark] = useState(pathname === "/" || pathname === "/contact");
   const reduce = useReducedMotion();
   const lenis = useLenis();
   const close = () => setOpen(false);
@@ -74,9 +76,28 @@ export default function Navbar() {
   // Escape closes the menu
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const menu = menuRef.current;
+    const toggle = toggleRef.current;
+    if (!menu || !toggle) return;
+    const links = Array.from(menu.querySelectorAll<HTMLElement>("a[href], button"));
+    links[0]?.focus({ preventScroll: true });
+    const background = Array.from(document.querySelectorAll<HTMLElement>("main, footer, .skip-link"));
+    background.forEach(el => { el.inert = true; });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab") return;
+      const edge = e.shiftKey ? links[0] : links[links.length - 1];
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        (e.shiftKey ? links[links.length - 1] : links[0])?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      background.forEach(el => { el.inert = false; });
+      toggle.focus({ preventScroll: true });
+    };
   }, [open]);
 
   // Close the overlay when the viewport grows to desktop size
@@ -92,7 +113,7 @@ export default function Navbar() {
   return (
     <>
       <header className={`${styles.header} ${onDark ? styles.onDark : ""} ${open ? styles.open : ""}`}>
-        <Link href="/" className={styles.logo} onClick={close} aria-label={`© ${site.brand}, home`}>
+        <Link prefetch={false} href="/" className={styles.logo} onClick={close} aria-label={`© ${site.brand}, home`}>
           <span aria-hidden="true">©</span>
           <Roll>{site.brand}</Roll>
         </Link>
@@ -101,7 +122,7 @@ export default function Navbar() {
           <ul>
             {site.nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={styles.link}>
+                <Link prefetch={false} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={styles.link}>
                   <Roll>{item.label}</Roll>
                 </Link>
               </li>
@@ -111,6 +132,7 @@ export default function Navbar() {
 
         <button
           type="button"
+          ref={toggleRef}
           className={styles.burger}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -125,6 +147,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={menuRef}
             id="mobile-menu"
             className={styles.overlay}
             data-lenis-prevent
@@ -136,6 +159,7 @@ export default function Navbar() {
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: d(0.8), ease }}
           >
+            <button type="button" className={styles.closeMenu} onClick={close}>Close menu</button>
             <nav aria-label="Mobile">
               <ul>
                 {site.nav.map((item, i) => (
@@ -146,7 +170,7 @@ export default function Navbar() {
                       exit={{ y: "110%" }}
                       transition={{ duration: d(0.8), ease, delay: d(0.25 + i * 0.08) }}
                     >
-                      <Link href={item.href} className={styles.bigLink} onClick={close}>
+                      <Link prefetch={false} href={item.href} className={styles.bigLink} onClick={close}>
                         <span className={styles.idx}>0{i + 1}</span>
                         {item.label}
                       </Link>

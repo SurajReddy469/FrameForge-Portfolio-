@@ -108,3 +108,10 @@
 @media (hover: hover) {
   .nextLink:hover .nextTitle { transform: translateX(1.5rem); }
 }
+
+.caseBrief { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; padding: 0 var(--gutter) 3rem; }
+.caseBrief h2 { font-size: 1.25rem; font-weight: 550; margin-bottom: .55rem; }
+.caseBrief p { max-width: 50ch; line-height: 1.55; }
+.inquiry { padding: 1.5rem var(--gutter) 3.5rem; }
+.inquiry a { display: inline-flex; align-items: center; gap: .75rem; padding: .95rem 1.3rem; border-radius: 100px; color: white; background: var(--accent); }
+.inquiry a:hover { background: var(--dark); }
