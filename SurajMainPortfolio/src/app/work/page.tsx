@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import PageHero from "@/components/sections/PageHero";
 import WorkBrowser from "@/components/work/WorkBrowser";
+import ContactSection from "@/components/sections/ContactSection";
 import { projectCard, site } from "@/data/site";
 import { workPage } from "@/data/pages";
 
@@ -11,6 +12,7 @@ export default function WorkPage() {
     <main id="main">
       <PageHero kicker={workPage.kicker} title={workPage.heading} size="lg" />
       <WorkBrowser projects={site.projects.map(projectCard)} />
+      <ContactSection />
     </main>
   );
 }

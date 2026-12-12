@@ -38,14 +38,15 @@ export default function Preloader() {
     const counter = { value: 0 };
 
     const ctx = gsap.context(() => {
-      const slot = 0.26;
-      const enterDur = 0.12;
-      const holdDur = 0.06;
-      const exitDur = 0.08;
+      const enterDur = 0.2;
+      const holdDur = 0.65;
+      const exitDur = 0.15;
+      const slot = enterDur + holdDur + exitDur;
       const countDuration = words.length * slot + 0.08;
       const exitAt = words.length * slot + 0.18;
 
       const tl = gsap.timeline({
+        paused: true,
         onComplete: () => {
           playedThisLoad = true;
           html.classList.remove("is-loading");
@@ -53,7 +54,7 @@ export default function Preloader() {
         },
       });
 
-      gsap.set(words, { yPercent: 120, autoAlpha: 0 });
+      gsap.set(words.slice(1), { yPercent: 120, autoAlpha: 0 });
 
       tl.to(
         counter,
@@ -70,7 +71,9 @@ export default function Preloader() {
 
       words.forEach((word, i) => {
         const start = i * slot + 0.03;
-        tl.to(word, { yPercent: 0, autoAlpha: 1, duration: enterDur, ease: "power4.out" }, start);
+        if (i > 0) {
+          tl.to(word, { yPercent: 0, autoAlpha: 1, duration: enterDur, ease: "power4.out" }, start);
+        }
         if (i < words.length - 1) {
           tl.to(
             word,
@@ -91,6 +94,10 @@ export default function Preloader() {
           "exit+=0.1"
         )
         .add(() => markIntroDone(), "exit+=0.36");
+
+      // Start on a fresh animation frame so hydration doesn't shorten the first greeting.
+      const start = gsap.ticker.add(() => { tl.play(0); }, true);
+      return () => gsap.ticker.remove(start);
     }, root);
 
     return () => {

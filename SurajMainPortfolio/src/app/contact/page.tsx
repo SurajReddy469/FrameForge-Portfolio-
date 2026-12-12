@@ -10,7 +10,7 @@ export const metadata = pageMetadata("/contact", "Start a project", "Share your 
 export const dynamic = "force-dynamic";
 
 export default function ContactPage() {
-  const { email, phone, socials } = site.contact;
+  const { email, phone, whatsapp, responseTime, socials } = site.contact;
   const hasServerMail = Boolean(
     process.env.RESEND_API_KEY || process.env.FORMSPREE_ENDPOINT || process.env.CONTACT_WEBHOOK_URL || process.env.NEXT_PUBLIC_FORM_ENDPOINT
   );
@@ -30,6 +30,27 @@ export default function ContactPage() {
                 <dd><a className={styles.link} href={`mailto:${email}`}>{email}</a></dd>
               </div>
             )}
+            <div>
+              <dt>Response time</dt>
+              <dd>{responseTime}</dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd>
+                {whatsapp ? (
+                  <a
+                    className={styles.link}
+                    href={`https://wa.me/${whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Message on WhatsApp
+                  </a>
+                ) : (
+                  <span>Include your WhatsApp number in the brief for a direct chat reply.</span>
+                )}
+              </dd>
+            </div>
             {phone && (
               <div>
                 <dt>Phone</dt>

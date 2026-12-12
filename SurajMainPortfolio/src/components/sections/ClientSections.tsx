@@ -113,7 +113,19 @@ export function Services({ overview = false }: { overview?: boolean }) {
           </article>
         ))}
       </div>
-      <p className={styles.note}>Indicative budgets in USD. I confirm scope and timing with you before work begins.</p>
+      <p className={styles.note}>Indicative budgets in USD. I confirm scope, milestones, and timing in writing before work&nbsp;begins.</p>
+      {!overview && (
+        <div className={styles.policyGrid} aria-label="Handover and post-launch support">
+          <div className={styles.policyCard}>
+            <h3>Project handover</h3>
+            <p>Full GitHub source ownership, deployment to your Vercel or custom domain, environment setup docs, and a recorded walkthrough for routine content updates.</p>
+          </div>
+          <div className={styles.policyCard}>
+            <h3>Post-launch support</h3>
+            <p>30 days of included post-launch bug fixes after go-live, plus optional monthly retainer plans for feature additions, dependency updates, and performance tuning.</p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -121,10 +133,10 @@ export function Services({ overview = false }: { overview?: boolean }) {
 export function WorkingTogether() {
   return (
     <section className={styles.dark} aria-labelledby="together-heading">
-      <h2 id="together-heading">Why work with me?</h2>
+      <h2 id="together-heading">Why work with FStack?</h2>
       <div>
-        <h3>One person from sketch to launch.</h3>
-        <p>You speak directly with the developer making the decisions. I’ll show you where a customer might get stuck, suggest a simpler route and give you a working preview to try.</p>
+        <h3>Senior product focus from sketch to launch.</h3>
+        <p>You work directly with the engineer writing the code — no handoff layers. Every project includes clear weekly staging previews, performance checks, full repository ownership, and 30 days of post-launch bug support.</p>
       </div>
     </section>
   );

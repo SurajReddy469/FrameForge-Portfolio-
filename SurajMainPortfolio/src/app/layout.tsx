@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import Navbar from "@/components/layout/Navbar";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Preloader from "@/components/layout/Preloader";
-import RouteTransition from "@/components/layout/RouteTransition";
 import CustomCursor from "@/components/layout/CustomCursor";
 import VisitorAnalytics from "@/components/layout/VisitorAnalytics";
 import Footer from "@/components/layout/Footer";
@@ -57,7 +56,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         }).replace(/</g, "\\u003c") }} />
         <SmoothScroll>
           <Preloader />
-          <RouteTransition titles={Object.fromEntries(site.projects.map(p => [p.slug, p.title]))} />
           <CustomCursor />
           <Navbar />
           {children}

@@ -31,6 +31,8 @@ export const profile = {
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "surajreddychalamalla@gmail.com",
     phone: "",
+    whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
+    responseTime: "Replies within 1 business day",
     socials: [
       { label: "GitHub", href: "https://github.com/SurajReddy469" },
       { label: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://in.linkedin.com/in/suraj-reddy-chalamalla-520a23386" },

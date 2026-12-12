@@ -3,6 +3,7 @@ import PageHero from "@/components/sections/PageHero";
 import ParallaxImage from "@/components/ui/ParallaxImage";
 import MaskReveal from "@/components/ui/MaskReveal";
 import MagneticButton from "@/components/ui/MagneticButton";
+import ContactSection from "@/components/sections/ContactSection";
 import { site } from "@/data/site";
 import { aboutPage } from "@/data/pages";
 import styles from "./about.module.css";
@@ -85,6 +86,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <ContactSection />
     </main>
   );
 }

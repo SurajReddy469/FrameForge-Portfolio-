@@ -27,12 +27,23 @@
   .card:hover .cardBody { transform: translateY(-4px); }
 }
 
-.cards h3, .dark h3, .steps h3 { font-size: clamp(1.4rem, 2.25vw, 2.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
+.cards h3, .steps h3 { font-size: clamp(1.4rem, 2.25vw, 2.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
+.dark h3 { font-size: clamp(1.4rem, 2.25vw, 2.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
 .cards p, .dark p, .steps p, .faqAnswer { margin-top: .8rem; max-width: 55ch; line-height: 1.6; text-wrap: pretty; }
 .cards ul { list-style: disc; padding: 1.3rem 0 1.5rem 1.15rem; line-height: 1.8; }
 .price { margin-top: auto; padding-block: 1rem; border-block: 1px solid #c9cbcd; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
 .price strong { font-size: 1.35rem; font-weight: 550; }
-.note { margin-top: 1.3rem; color: #55585e; }
+.note { margin-top: 1.3rem; color: #55585e; text-wrap: pretty; }
+.policyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid #d2d3d4;
+}
+.policyCard h3 { font-size: clamp(1.25rem, 1.9vw, 1.75rem); font-weight: 500; letter-spacing: -.03em; }
+.policyCard p { margin-top: .65rem; max-width: 52ch; line-height: 1.6; text-wrap: pretty; color: #43464b; }
 
 .dark, .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); }
 .dark { background: var(--dark); color: white; }
@@ -79,6 +90,6 @@
 }
 
 @media (max-width: 760px) {
-  .cards, .dark, .split { grid-template-columns: 1fr; }
+  .cards, .dark, .split, .policyGrid { grid-template-columns: 1fr; }
   .cards { gap: 2rem; }
 }

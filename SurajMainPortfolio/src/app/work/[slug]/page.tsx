@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      <div className={styles.inquiry}><Link href="/contact">Start a project like this <ArrowUpRight aria-hidden="true" /></Link></div>
+      <div className={styles.inquiry}><Link href="/contact">Want a website like this? <ArrowUpRight aria-hidden="true" /></Link></div>
 
       {next && (
         <section className={styles.next} aria-label="Next project">

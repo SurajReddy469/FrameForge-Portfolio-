@@ -96,7 +96,7 @@ export default function ContactForm({ connected, email }: { connected: boolean; 
       <input id="cf-wa" name="whatsapp" type="tel" autoComplete="tel" maxLength={30} placeholder="Include your country code" />
     </div>
     <input name="_gotcha" aria-label="Leave empty" tabIndex={-1} autoComplete="off" className={styles.hp} aria-hidden="true" />
-    <p className={styles.privacy}>I use these details to reply to your inquiry. <Link href="/privacy">Privacy policy</Link></p>
+    <p className={styles.privacy}>I use these details to reply to your&nbsp;inquiry. <Link href="/privacy">Privacy&nbsp;policy</Link></p>
     {!connected && <p>Send your brief to <a href={`mailto:${email}`}>{email}</a> using your email app, or copy it below.</p>}
     <div className={styles.actions}>
       <div className={styles.btnGroup}>

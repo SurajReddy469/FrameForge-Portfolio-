@@ -1,4 +1,5 @@
 import PageHero from "@/components/sections/PageHero";
+import ContactSection from "@/components/sections/ContactSection";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -10,5 +11,5 @@ export default function PrivacyPage() {
       <h2>Visits and project clicks</h2><p>When enabled, Vercel Web Analytics counts page visits, project clicks and successful form submissions. The portfolio sends page paths and project identifiers. Form contents and contact details are excluded from these events. The hosting provider also processes technical requests to serve and protect the site.</p>
       <h2>Live demos</h2><p>Choosing “Live site” loads a separate project inside the page. That site receives a browser request and may use its own storage. The cover image lets you view the project without opening the demo.</p>
       <h2>Questions or deletion requests</h2><p>I keep inquiry correspondence for project discussions and follow-up. To ask about a message or request its deletion, email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
-    </article></main>;
+    </article><ContactSection /></main>;
 }
